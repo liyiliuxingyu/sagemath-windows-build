@@ -88,6 +88,27 @@ scan helpers. The final build track is the native MSVC one.
 build. It contains a plan and notes on the differences from the MSVC
 track; nothing there is built or tested yet.
 
+## Full project backups (GitHub Releases)
+
+The complete development trees are archived as split 7-Zip volumes in the
+GitHub release **backups-2026-12-09**:
+https://github.com/liyiliuxingyu/sagemath-windows-build/releases/tag/backups-2026-12-09
+
+| archive | contents |
+|---|---|
+| `singular-port.7z.001` | all port scripts, logs and task artefacts (~22 GiB raw) |
+| `sage-10.10.7z.001` | Sage 10.10 sources + built tree (~5 GiB raw) |
+| `winports.7z.*` | native dependency/build trees (GAP, Givaro, FFLAS/LinBox, TeX, caches) |
+| `conda-env-sage-dev.7z.*` | the `sage-dev` conda environment (binary environment) |
+
+Extract with:
+
+    7z x <archive>.7z.001 -o<target-dir>
+
+Checksums, sizes and file lists are in `docs/BACKUPS_MANIFEST.md`. The
+repository itself (scripts, patches, reports) is the primary deliverable;
+the archives are a complete snapshot including build outputs and caches.
+
 ## License
 
 MIT (see `LICENSE`). Third-party components (SageMath, GAP, Singular,
@@ -154,6 +175,22 @@ clang-cl，MSVC ABI；最终构建不依赖 WSL/Cygwin/MSYS2/MinGW）所需的�
 
 `mingw/` 是未来 MinGW-w64 从零构建的计划占位，包含与 MSVC 路线的差异说明；
 目前没有经过构建或验证。
+
+## 完整工程备份（GitHub Releases）
+
+完整开发目录以分卷 7-Zip 形式归档在 GitHub Release **backups-2026-12-09**：
+https://github.com/liyiliuxingyu/sagemath-windows-build/releases/tag/backups-2026-12-09
+
+| 归档 | 内容 |
+|---|---|
+| `singular-port.7z.001` | 全部移植脚本、日志与任务产物（原始约 22 GiB） |
+| `sage-10.10.7z.001` | Sage 10.10 源码 + 构建树（原始约 5 GiB） |
+| `winports.7z.*` | 原生依赖/构建目录（GAP、Givaro、FFLAS/LinBox、TeX、缓存） |
+| `conda-env-sage-dev.7z.*` | `sage-dev` conda 二进制环境 |
+
+解压命令：`7z x <archive>.7z.001 -o<目标目录>`；校验和、大小与文件清单见
+`docs/BACKUPS_MANIFEST.md`。仓库本身的脚本/补丁/报告是主要交付物，
+归档是包含构建产物与缓存的完整快照。
 
 ## 许可证
 
