@@ -109,6 +109,22 @@ Checksums, sizes and file lists are in `docs/BACKUPS_MANIFEST.md`. The
 repository itself (scripts, patches, reports) is the primary deliverable;
 the archives are a complete snapshot including build outputs and caches.
 
+## Installable wheel (pip)
+
+A self-contained wheel for CPython 3.12 on Windows x64 is published in the
+GitHub release **wheel-2026-12-09**:
+https://github.com/liyiliuxingyu/sagemath-windows-build/releases/tag/wheel-2026-12-09
+
+    py -3.12 -m venv C:\SageEnv
+    C:\SageEnv\Scripts\pip install sagemath-10.10-cp312-cp312-win_amd64.whl
+    C:\SageEnv\Scripts\python -c "from sage.all import *; print(factor(2024))"
+    C:\SageEnv\Scripts\sage --version
+
+The wheel bundles Sage 10.10, its Python dependencies, the runtime DLLs,
+the share data and a GAP 4.16.1 runtime subset; no conda environment is
+needed. It is ~1.6 GB, installs into ~6-7 GB and takes a few minutes.
+Builder/test scripts: `tools/wheel/`. Details: `docs/T93_WHEEL.md`.
+
 ## License
 
 MIT (see `LICENSE`). Third-party components (SageMath, GAP, Singular,
@@ -191,6 +207,21 @@ https://github.com/liyiliuxingyu/sagemath-windows-build/releases/tag/backups-202
 解压命令：`7z x <archive>.7z.001 -o<目标目录>`；校验和、大小与文件清单见
 `docs/BACKUPS_MANIFEST.md`。仓库本身的脚本/补丁/报告是主要交付物，
 归档是包含构建产物与缓存的完整快照。
+
+## 可安装 wheel（pip）
+
+面向 CPython 3.12 / Windows x64 的自包含 wheel 发布在 GitHub Release
+**wheel-2026-12-09**：
+https://github.com/liyiliuxingyu/sagemath-windows-build/releases/tag/wheel-2026-12-09
+
+    py -3.12 -m venv C:\SageEnv
+    C:\SageEnv\Scripts\pip install sagemath-10.10-cp312-cp312-win_amd64.whl
+    C:\SageEnv\Scripts\python -c "from sage.all import *; print(factor(2024))"
+    C:\SageEnv\Scripts\sage --version
+
+wheel 内置 Sage 10.10、Python 依赖、运行时 DLL、share 数据及 GAP 4.16.1
+运行时子集，无需 conda 环境；约 1.6 GB，安装后约 6-7 GB，需数分钟。
+构建/测试脚本见 `tools/wheel/`，说明见 `docs/T93_WHEEL.md`。
 
 ## 许可证
 

@@ -60,3 +60,4 @@ languages.
 | survey | [SURVEY_REMAINING_ISSUES.md](SURVEY_REMAINING_ISSUES.md) | [SURVEY_REMAINING_ISSUES.zh-CN.md](SURVEY_REMAINING_ISSUES.zh-CN.md) | 剩余问题调查与 multi-modular LLP64 修复 / remaining-issues sweep and multi-modular LLP64 fix |
 | fflas-linbox | [FFLAS_LINBOX_PORT_PROGRESS.md](FFLAS_LINBOX_PORT_PROGRESS.md) | [FFLAS_LINBOX_PORT_PROGRESS.zh-CN.md](FFLAS_LINBOX_PORT_PROGRESS.zh-CN.md) | FFLAS/LinBox 原生移植进展（头文件 clang-cl 编译通过） / FFLAS/LinBox native port progress |
 | T92 | [T92_FFLAS_LINBOX_MODULES.md](T92_FFLAS_LINBOX_MODULES.md) | [T92_FFLAS_LINBOX_MODULES.zh-CN.md](T92_FFLAS_LINBOX_MODULES.zh-CN.md) | 原生 FFLAS/LinBox 模块完成 / native FFLAS/LinBox modules completed |
+| T93 | [T93_WHEEL.md](T93_WHEEL.md) | [T93_WHEEL.zh-CN.md](T93_WHEEL.zh-CN.md) | 自包含 Windows wheel / self-contained Windows wheel |
