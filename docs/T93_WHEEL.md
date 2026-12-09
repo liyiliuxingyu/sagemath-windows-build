@@ -2,22 +2,24 @@
 
 Date: 2026-12-09.
 
-## Release
+## Release assets
 
 - GitHub release: https://github.com/liyiliuxingyu/sagemath-windows-build/releases/tag/wheel-2026-12-09
-- asset: `sagemath-10.10-cp312-cp312-win_amd64.whl` (1590 MiB)
-- SHA-256: `75d309695826bf710cd9cf94d9676f832ce5bdc641309623e9ae055ba9e02814`
+- `sagemath-10.10-cp312-cp312-win_amd64.whl` (1857.3 MiB) - single-file
+  pip-installable wheel with the full GAP package collection;
+  SHA-256 `ab548c3b81d3cbc46a92eb451ad082c44fddad796946a94413dae1086d8f0f0c`
+- `sagemath-10.10-fullgap.7z.001` (1500.0 MiB) + `.002` (763.9 MiB) -
+  complete wheel including the Cremona database; extract with 7-Zip then
+  `pip install sagemath-10.10-cp312-cp312-win_amd64.whl`;
+  SHA-256 `34ea83afe7d051918f87f02cd1595b0237fe84f3333755c1f1454384f45b1b45` /
+  `559a04eabdbed9471833b51daa4b497bb14198614618279b9750eb4a8bc21e9f`
 
-- Final validation (fresh venv, clean PATH): functional test all OK,
-  `sage --version` -> `10.10`, `sage -c "print(factor(123456))"` ->
-  `2^6 * 3 * 643`.
-
-## Goal
-Produce a `.whl` for the native Windows SageMath 10.10 build that can be
-installed with `pip install sagemath-10.10-cp312-cp312-win_amd64.whl` into a
-plain Python 3.12 environment and used directly (`from sage.all import *`,
-matrices, groups, calculus, ...) without the original `D:\sn` trees.
-
+- Final validation (fresh venv, clean PATH): full wheel functional test OK
+  (Sage 10.10, factor/polynomial/matrix/groups/sparse rational det/rank);
+  GAP 4.16.1 with GAPDoc/SmallGrp/guava loading;
+  `sage --version` -> `10.10`, `sage -c "print(factor(123456))"` -> `2^6 * 3 * 643`.
+- Slim wheel extracted-tree validation: import 127.6 s, all functional
+  checks OK, GAPDoc/SmallGrp/guava -> true.
 ## Build
 1. `meson install -C build/cp312 --no-rebuild --skip-subprojects --destdir
    D:\sn\wheel-stage` stages the Sage install tree. The three manually built
@@ -85,3 +87,32 @@ Result (all checks pass):
 - `tools/wheel/test_wheel.py` (functional test).
 - Requires the staged install tree (`D:\sn\wheel-stage`) and the
   `sage-dev` environment of the native Windows port.
+
+## Full GAP runtime (2026-12-09 update)
+
+Two wheel flavours are published in the release:
+
+1. `sagemath-10.10-cp312-cp312-win_amd64.whl` (1.86 GB) - single-file,
+   pip-installable, includes the **complete GAP 4.16.1 runtime including
+   the optional package collection** (`runtime/gap/pkg`, 54618 files).
+   The optional Cremona elliptic-curve database and a few build-only
+   packages (cmake, imageio_ffmpeg, PySide6, database_knotinfo) are omitted
+   to stay below GitHub's 2 GB asset limit.
+2. `sagemath-10.10-fullgap.7z.001` + `.002` - the complete wheel
+   (2264 MiB) including the Cremona database; extract with 7-Zip and run
+   `pip install sagemath-10.10-cp312-cp312-win_amd64.whl`.
+
+GAP package checks (inside a clean venv, native Windows):
+- `LoadPackage("GAPDoc")` -> true
+- `LoadPackage("SmallGrp")` -> true
+- `LoadPackage("guava")` -> true
+- `atlasrep`, `hap`, `io` fail to load their Cygwin-compiled kernel modules
+  (`orb.so` etc.); this is the pre-existing native-Windows limitation for
+  compiled GAP packages, all pure-GAP packages load.
+
+Note: pip prints `RECORD line has more than three elements` warnings while
+installing because some GAP package filenames contain commas; this is
+cosmetic (installation completes and SageMath works).
+
+CPython 3.7-3.11 and 3.13-3.15 wheels: see `WHEEL_VERSIONS.md` - only
+CPython 3.12 is supported/built by this port.

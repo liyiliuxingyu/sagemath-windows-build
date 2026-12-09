@@ -2,22 +2,24 @@
 
 日期：2026-12-09。
 
-## 发布
+## 发布资产
 
 - GitHub Release：https://github.com/liyiliuxingyu/sagemath-windows-build/releases/tag/wheel-2026-12-09
-- 资产：`sagemath-10.10-cp312-cp312-win_amd64.whl`（1590 MiB）
-- SHA-256：`75d309695826bf710cd9cf94d9676f832ce5bdc641309623e9ae055ba9e02814`
+- `sagemath-10.10-cp312-cp312-win_amd64.whl`（1857.3 MiB）——单文件、可直接 pip
+  安装，含完整 GAP 包集合；SHA-256
+  `ab548c3b81d3cbc46a92eb451ad082c44fddad796946a94413dae1086d8f0f0c`
+- `sagemath-10.10-fullgap.7z.001`（1500.0 MiB）+ `.002`（763.9 MiB）——完整
+  wheel（含 Cremona 数据库）；用 7-Zip 解压后
+  `pip install sagemath-10.10-cp312-cp312-win_amd64.whl`；SHA-256
+  `34ea83afe7d051918f87f02cd1595b0237fe84f3333755c1f1454384f45b1b45` /
+  `559a04eabdbed9471833b51daa4b497bb14198614618279b9750eb4a8bc21e9f`
 
-- 最终验证（干净 venv、精简 PATH）：功能测试全部通过，
-  `sage --version` -> `10.10`，`sage -c "print(factor(123456))"` ->
+- 最终验证（干净 venv、精简 PATH）：完整 wheel 功能测试通过（Sage 10.10、
+  因式分解/多项式/矩阵/群/稀疏有理矩阵）；GAP 4.16.1，GAPDoc/SmallGrp/guava
+  可加载；`sage --version` -> `10.10`，`sage -c "print(factor(123456))"` ->
   `2^6 * 3 * 643`。
-
-## 目标
-为原生 Windows SageMath 10.10 构建提供一个 `.whl`：在普通 Python 3.12
-环境里 `pip install sagemath-10.10-cp312-cp312-win_amd64.whl` 后即可直接
-使用（`from sage.all import *`、矩阵、群、微积分等），不依赖原来的
-`D:\sn` 目录树。
-
+- 精简 wheel 解压树验证：导入 127.6 秒，功能检查全部通过，GAPDoc/SmallGrp/guava
+  返回 true。
 ## 构建方法
 1. 用 `meson install -C build/cp312 --no-rebuild --skip-subprojects
    --destdir D:\sn\wheel-stage` 生成 Sage 安装树；手工构建的三个 LinBox
@@ -79,3 +81,27 @@
 - `tools/wheel/build_mega_wheel.py`（构建脚本，路径可配置）；
 - `tools/wheel/test_wheel.py`（功能测试）。
 - 需要本移植的 stage 目录（`D:\sn\wheel-stage`）和 `sage-dev` 环境。
+
+## 完整 GAP 运行时（2026-12-09 更新）
+
+Release 中发布两种 wheel：
+
+1. `sagemath-10.10-cp312-cp312-win_amd64.whl`（1.86 GB）——单文件、可直接 pip 安装，
+   包含 **完整 GAP 4.16.1 运行时及可选包集合**（`runtime/gap/pkg`，54618 个文件）。
+   为保证 GitHub 2 GB 资产限制，省略了可选 Cremona 椭圆曲线数据库和少数仅构建用包
+   （cmake、imageio_ffmpeg、PySide6、database_knotinfo）。
+2. `sagemath-10.10-fullgap.7z.001` + `.002`——完整 wheel（2264 MiB，含 Cremona
+   数据库）；用 7-Zip 解压后 `pip install sagemath-10.10-cp312-cp312-win_amd64.whl`。
+
+GAP 包检查（干净 venv、原生 Windows）：
+- `LoadPackage("GAPDoc")` -> true
+- `LoadPackage("SmallGrp")` -> true
+- `LoadPackage("guava")` -> true
+- `atlasrep`、`hap`、`io` 因加载 Cygwin 编译的内核模块（`orb.so` 等）失败；
+  这是原生 Windows 的既有平台限制，纯 GAP 包均可加载。
+
+注意：由于部分 GAP 包文件名含逗号，pip 安装时会打印 `RECORD line has more than three
+elements` 警告；仅是提示，安装完成且 SageMath 功能正常。
+
+CPython 3.7-3.11、3.13-3.15 的 wheel：见 `WHEEL_VERSIONS.zh-CN.md`——本移植仅支持
+并构建 CPython 3.12。
