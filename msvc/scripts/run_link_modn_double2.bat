@@ -1,0 +1,9 @@
+@echo off
+call "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Auxiliary\Build\vcvars64.bat" >nul
+call "D:\sn\singular-port\env_sage_dev.bat" >nul
+set "ENVLIB=%CONDA_PREFIX%\Library"
+set "CYS=%CONDA_PREFIX%\Lib\site-packages\cysignals"
+cd /d D:\sn\winports\linbox-modules
+clang-cl /nologo /LD /MD /O2 matrix_modn_dense_double.obj /link /LIBPATH:D:\sn\winports\linbox-msvc /LIBPATH:"%CONDA_PREFIX%\libs" /LIBPATH:"%ENVLIB%\lib" /LIBPATH:"%CYS%" /OUT:matrix_modn_dense_double.pyd python312.lib linbox.lib gmp.lib flint.lib mpfr.lib ntl.lib signals.cp312-win_amd64.lib > D:\sn\singular-port\link_modn_double2.log 2>&1
+echo LINK_RC=%ERRORLEVEL% >> D:\sn\singular-port\link_modn_double2.log
+type D:\sn\singular-port\link_modn_double2.log

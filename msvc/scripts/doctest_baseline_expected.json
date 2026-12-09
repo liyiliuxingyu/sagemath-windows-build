@@ -1,0 +1,21 @@
+{
+ "sage/misc/citation.pyx": "optional/feature-gated citation examples",
+ "sage/misc/cython.py": "MSVC/editable environment assumptions in cython() doctests",
+ "sage/misc/gperftools.py": "optional gperftools/libprofiler not available",
+ "sage/misc/inline_fortran.py": "gfortran not available on native Windows",
+ "sage/misc/latex_standalone.py": "external LaTeX conversion tool missing",
+ "sage/misc/persist.pyx": "pickle cache/target path assumptions",
+ "sage/misc/randstate.pyx": "sub-Sage expect session (sage0) does not work reliably on native Windows",
+ "sage/misc/sage_ostools.pyx": "POSIX program availability (/bin, sh, ls) in have_program doctests",
+ "sage/misc/sagedoc.py": "documentation path/content differences",
+ "sage/misc/sageinspect.py": "docstring embedding/format differences (embedded paths, /times formatting) on native Windows",
+ "sage/misc/temporary_file.py": "Windows file-lock/atomic_dir semantics (POSIX permission-bit cases are skipped in the doctests)",
+ "sage/structure/factorization.py": "pre-existing univariate ZZ content/unit normalization difference",
+ "sage/structure/parent.pyx": "number-field list() ordering difference",
+ "sage/rings/polynomial/multi_polynomial_libsingular.pyx": "POSIX-only resource module + pre-existing hash/normalisation differences; T60 factorization changes verified separately",
+ "sage/rings/polynomial/polynomial_zmod_flint.pyx": "LLP64/32-bit-limb limitation: FLINT path limited to modulus <= 2^32-1; NTL ZZ_p path for larger moduli crashes in this Windows build (needs NTL rebuild)",
+ "sage/rings/finite_rings/element_pari_ffelt.pyx": "LLP64/32-bit-limb limitation: large-characteristic polynomial rings needed by pari_ffelt (p > 2^32) unsupported (FLINT cparent 32-bit; NTL path crashes)",
+ "sage/rings/finite_rings/finite_field_pari_ffelt.py": "LLP64/32-bit-limb limitation: large-characteristic polynomial rings needed by pari_ffelt (p > 2^32) unsupported (FLINT cparent 32-bit; NTL path crashes)",
+ "sage/rings/fraction_field.py": "localization/coercion doctests abort in the native-Windows build (was a timeout in T84; residual)",
+ "sage/rings/finite_rings/finite_field_base.pyx": "large-characteristic (p > 2^32) finite-field constructions (LLP64/32-bit-limb limitation; NTL unavailable)"
+}

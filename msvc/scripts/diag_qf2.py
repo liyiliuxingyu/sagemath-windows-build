@@ -1,0 +1,8 @@
+import subprocess, sys, json
+tests = json.loads("[[\"root_from_approx_lazy\",\"from sage.all import QQ\\nfrom sage.rings.real_lazy import RLF\\nfrom sage.rings.number_field.number_field_morphisms import root_from_approx\\nR=QQ['x']; f=R([-QQ(5),0,1])\\na=RLF(5).sqrt()\\nprint(type(a))\\nr=root_from_approx(f,a)\\nprint('root:', r)\"],[\"lazy_algebraic_lazy\",\"from sage.all import QQ\\nfrom sage.rings.real_lazy import RLF, LazyAlgebraic\\nR=QQ['x']; f=R([-QQ(5),0,1])\\na=RLF(5).sqrt()\\nprint('a:', a, type(a))\\nr=LazyAlgebraic(RLF,f,a,prec=0)\\nprint('r:', r)\"],[\"lazy_algebraic_rr\",\"from sage.all import QQ, RR\\nfrom sage.rings.real_lazy import RLF, LazyAlgebraic\\nR=QQ['x']; f=R([-QQ(5),0,1])\\na=RR(2.23606797749979)\\nr=LazyAlgebraic(RLF,f,a,prec=0)\\nprint('r:', r)\"],[\"root_from_approx_float\",\"from sage.all import QQ, RR\\nfrom sage.rings.number_field.number_field_morphisms import root_from_approx\\nR=QQ['x']; f=R([-QQ(5),0,1])\\na=RR(2.23606797749979)\\nprint(root_from_approx(f,a), type(root_from_approx(f,a)))\"],[\"aa_embedding\",\"from sage.all import QQ, AA, NumberField\\nR=QQ['x']; f=R([-QQ(5),0,1])\\nemb=AA(5).sqrt()\\nprint('emb:', emb)\\nK=NumberField(f,'a',check=False,embedding=emb)\\nprint(K)\"]]")
+for name, code in tests:
+    p = subprocess.run([sys.executable, '-u', '-X', 'faulthandler', '-c', code], capture_output=True, text=True, cwd=r'D:\sn\sage-10.10', timeout=300)
+    out=(p.stdout or '').strip().splitlines(); err=(p.stderr or '').strip().splitlines()
+    print('===', name, 'rc=', p.returncode)
+    for l in out[-2:]: print('  out:', l[:150])
+    for l in err[-8:]: print('  err:', l[:150])

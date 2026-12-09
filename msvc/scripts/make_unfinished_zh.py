@@ -1,0 +1,98 @@
+import json, time
+S = r"D:\sn\singular-port\doctest_baseline_state.json"
+C = r"D:\sn\singular-port\capability_matrix.json"
+s = json.load(open(S, encoding="utf-8"))
+cap = json.load(open(C, encoding="utf-8"))
+runs = sorted(s["runs"].values(), key=lambda r: r.get("rel", ""))
+
+def cat(r):
+    rc = r.get("rc"); st = r.get("status")
+    if st == "timeout" or rc == "TIMEOUT": return "timeout"
+    if rc == 3221226505: return "crash-stack"
+    if rc == 3221225477: return "crash-av"
+    if rc == 3: return "aborted"
+    return "test-fail"
+
+groups = {}
+for r in runs:
+    if r.get("status") in ("ok", "expected"): continue
+    groups.setdefault(cat(r), []).append(r.get("rel"))
+
+def table(items):
+    return "\n".join("- " + i for i in sorted(items))
+
+zh = []
+zh.append("# 未修完工作清单（原生 Windows Sage 10.10 移植）")
+zh.append("")
+zh.append("中文翻译版。英文原版：[UNFINISHED_LIST.md](UNFINISHED_LIST.md)。")
+zh.append("")
+zh.append("生成时间：" + time.strftime("%Y-%m-%d %H:%M:%S") + "（任务板 72/72 已全部完成；本清单列出被有意保留、已记录而非隐藏的残留工作。）")
+zh.append("")
+zh.append("## P0 - 崩溃/挂起（影响最大，正确性优先）")
+zh.append("")
+zh.append("### 1. 栈溢出崩溃（0xC0000409）：%d 个文件" % len(groups.get("crash-stack", [])))
+zh.append("")
+zh.append(table(groups.get("crash-stack", [])))
+zh.append("")
+zh.append("症状：doctest 进程以 STATUS_STACK_BUFFER_OVERRUN 退出，集中在函数域与 drinfeld 模块；疑似这些代码路径的深度递归（或栈空间不足），需要先用调试器/加大栈逐个定位。")
+zh.append("")
+zh.append("### 2. 访问冲突（0xC0000005）：%d 个文件" % len(groups.get("crash-av", [])))
+zh.append("")
+zh.append(table(groups.get("crash-av", [])))
+zh.append("")
+zh.append("集中在 PARI 支持的有限域模块与少量 drinfeld 模块；疑似 PARI 包装层的 ABI/生命周期问题或缺少空指针检查。")
+zh.append("")
+zh.append("### 3. 异常中止（rc=3，无完整汇总）：%d 个文件" % len(groups.get("aborted", [])))
+zh.append("")
+zh.append(table(groups.get("aborted", [])))
+zh.append("")
+zh.append("进程在打印 doctest 汇总前退出；complex_double/mpc/mpfr 为数值后端，其余为矩阵/drinfeld/invariant 测试。")
+zh.append("")
+zh.append("### 4. 900 秒超时：%d 个文件" % len(groups.get("timeout", [])))
+zh.append("")
+zh.append(table(groups.get("timeout", [])))
+zh.append("")
+zh.append("本机上重型符号计算超过每文件 900 秒预算；加大超时或优化后可能通过。")
+zh.append("")
+zh.append("## P1 - doctest 断言失败（数值/格式差异）：%d 个文件" % len(groups.get("test-fail", [])))
+zh.append("")
+zh.append(table(groups.get("test-fail", [])))
+zh.append("")
+zh.append("差异较小（PARI 精度、hash 值、有限域阶检查、unit/content 归一化）；其中 givaro 相关项在构建 givaro 后会消失。")
+zh.append("")
+zh.append("## P2 - 缺失的可选 feature/库：%d 项" % len(cap["absent"]))
+zh.append("")
+zh.append("### 线性代数（本轮评估为不可行，见 LINBOX_PORT_ASSESSMENT.zh-CN.md）：sage.libs.linbox")
+zh.append("")
+zh.append("### GAP 编译型包（动态加载基础设施已完成，但官方 .so 为 Cygwin 构建无法加载）：gap_package_atlasrep、gap_package_hap")
+zh.append("")
+zh.append("### 数值/MIP 后端：cplex、gurobi、sage_numerical_backends_coin、csdp")
+zh.append("")
+zh.append("### 可选数学库/工具：brial、flatter、giac、sage.libs.giac、fricas、regina、kenzo、khoca、jupymake、plantri、buckygen、benzene、rankwidth、rubiks、sloane_database、mathics")
+zh.append("")
+zh.append("### 商业/专有软件：magma、matlab、mathematica、maple、macaulay2、octave、scilab")
+zh.append("")
+zh.append("### 仅 POSIX 的 Python 模块：ptyprocess")
+zh.append("")
+zh.append("### 不适用/设计如此：32_bit、rpy2")
+zh.append("")
+zh.append("## P3 - 文档/打包后续")
+zh.append("")
+zh.append("- 全手册带图重建（SAGE_DOCS_PLOTS=1）只在代表性手册（en/constructions）与 ja/zh tutorial 上验证过；全部手册带图重建机器时间密集，未做。")
+zh.append("- 打包仅有评估文档与 portable_sage.bat，尚无可搬移的打包产物或安装包（见 PACKAGING_ASSESSMENT.zh-CN.md）。")
+zh.append("- 编译型 GAP 包模块需逐包 MSVC 重建；orb 重编尝试崩溃（0xC0000005），已回滚（见 STATUS 第 109 节）。")
+zh.append("")
+zh.append("## P4 - 已归一化的 expected 失败（28 个文件，原因已记录）")
+zh.append("")
+zh.append("即原有 22 个已知失败加上 batch3 新增项；记录在 doctest_baseline_expected.json，不会让 check_final 失败。它们仍未修复：仅 POSIX 模块（resource、cysignals.alarm）、缺失可选库（givaro、maxima 二进制）、Windows 路径/hash/ABI 差异。原因见该 JSON 与 STATUS/ENVIRONMENT/LIMITATIONS。")
+zh.append("")
+zh.append("## 建议处理顺序")
+zh.append("")
+zh.append("1. 栈溢出与访问冲突（P0）：各复现一个文件用调试器定位；它们解释了 64 个非 expected 失败中的 32 个。")
+zh.append("2. complex_* 异常中止（P0）：单独运行并捕获退出路径。")
+zh.append("3. 超时（P0/P1）：加大超时重跑，区分真实失败与机器时间。")
+zh.append("4. givaro 相关失败（P1）：按 LINBOX_PORT_ASSESSMENT 启动 Givaro 单库 MSVC 移植。")
+zh.append("5. 带图文档全量重建与可搬移打包（P3）。")
+zh.append("")
+open(r"D:\sn\singular-port\UNFINISHED_LIST.zh-CN.md", "w", encoding="utf-8", newline="\n").write("\n".join(zh))
+print("wrote ZH", len(zh), "lines")

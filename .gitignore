@@ -1,0 +1,32 @@
+# build outputs / artefacts
+*.log
+*.obj
+*.pyd
+*.dll
+*.lib
+*.exp
+*.map
+*.exe
+*.i
+*.o
+*.a
+*.so
+*.dylib
+*.pyc
+__pycache__/
+build/
+dist/
+*.egg-info/
+# local data
+.sage/
+.mypy_cache/
+.pytest_cache/
+.DS_Store
+Thumbs.db
+# large local trees that must not be committed
+_docsrecon_tmp/
+survey_rerun*/
+doctest_baseline_logs/
+doctests/
+T78_logs/
+t91trace/

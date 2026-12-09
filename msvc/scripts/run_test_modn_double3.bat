@@ -1,0 +1,5 @@
+@echo off
+call "D:\sn\singular-port\env_sage_dev.bat" >nul
+cd /d D:\sn\sage-10.10
+"%CONDA_PREFIX%\python.exe" -X faulthandler -u D:\sn\singular-port\test_modn_double3.py > D:\sn\singular-port\test_modn_double3.log 2>&1
+echo RC=%ERRORLEVEL% >> D:\sn\singular-port\test_modn_double3.log

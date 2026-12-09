@@ -1,0 +1,14 @@
+@echo off
+call "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Auxiliary\Build\vcvars64.bat" >nul
+call "D:\Users\liyi\Documents\deepseek-harness\sagemath\native\miniforge3\condabin\activate.bat" sage-dev
+set "PYTHONUTF8=1"
+set "PYTHONIOENCODING=utf-8"
+set "SAGE_NUM_THREADS=1"
+set "SAGE_LATEX_ENGINE=pdflatex"
+set "SAGE_DOC=D:\sn\sage-10.10\build\cp312\src\doc"
+set "SAGE_DOC_SRC=D:\sn\sage-10.10\build\cp312\src\doc"
+set "SAGE_DOCBUILD_SKIP_SOURCES=1"
+cd /d D:\sn\sage-10.10
+python -u D:\sn\singular-port\build_docs_batch.py pdf en/faq
+echo PDF_EXIT=%ERRORLEVEL%
+echo PDF_DONE

@@ -1,0 +1,28 @@
+print('A0', flush=True)
+import sage.all as sage
+print('A1 sage.all ok', flush=True)
+print('A2 EllipticCurve:', sage.EllipticCurve, flush=True)
+print('A3 NumberField:', sage.NumberField, flush=True)
+R = sage.PolynomialRing(sage.QQ, 'x,y,z')
+x,y,z = R.gens()
+I = R.ideal([x**2+y**2+z**2-1, x*y-z, x+y])
+print('A4 GB:', I.groebner_basis(), flush=True)
+from sage.libs.singular.function import singular_function
+print('A5 std:', singular_function('std')(I), flush=True)
+E = sage.EllipticCurve([0,0,1,-1,0])
+print('A6 E:', E, 'rank:', E.rank(), 'torsion:', E.torsion_order(), flush=True)
+K = sage.NumberField(sage.PolynomialRing(sage.QQ,'t').gen()**3 - 2, 'a')
+print('A7 NF:', K.integral_basis(), K.class_group(), flush=True)
+F = sage.GF(2**8, 'b'); b = F.gen()
+RF = sage.PolynomialRing(F, 'u,v')
+u,v = RF.gens()
+IF = RF.ideal([u**2 + b*u*v + v**2 + 1, u*v + b])
+print('A8 GF2^8 GB:', IF.groebner_basis(), flush=True)
+from sage.matrix.matrix_space import MatrixSpace
+from sage.rings.integer_ring import ZZ
+M = MatrixSpace(ZZ, 3, sparse=True)([[1,0,2],[0,3,0],[4,0,5]])
+print('A9 sparse det:', M.det(), 'rank:', M.rank(), flush=True)
+G = sage.GF(32003)
+MG = MatrixSpace(G, 3)([[1,2,3],[4,5,6],[7,8,10]])
+print('A10 GF(p) det:', MG.det(), 'rank:', MG.rank(), flush=True)
+print('A11 ALL OK', flush=True)

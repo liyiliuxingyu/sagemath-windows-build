@@ -1,0 +1,22 @@
+print('G0', flush=True)
+import sage.all as sage
+from sage.rings.finite_rings.finite_field_constructor import GF
+F = GF(32003)
+print('G1 GF32003 ok', flush=True)
+R = sage.PolynomialRing(F, 'x,y')
+x,y = R.gens()
+print('G2 ring ok', flush=True)
+I = R.ideal([x**2 + y**2 - 1, x*y - 2])
+print('G3 ideal ok', flush=True)
+print('G4 gb:', I.groebner_basis(), flush=True)
+print('G5 factor:', (x**2 - 1).factor(), flush=True)
+from sage.rings.finite_rings.finite_field_constructor import GF as GF2
+F2 = GF2(2**8, 'b')
+print('G6 GF2^8 ok:', F2, flush=True)
+R2 = sage.PolynomialRing(F2, 'u,v')
+print('G7 ring over GF2^8 ok', flush=True)
+u,v = R2.gens()
+I2 = R2.ideal([u**2 + F2.gen()*u*v + v**2 + 1, u*v + F2.gen()])
+print('G8 ideal ok', flush=True)
+print('G9 gb:', I2.groebner_basis(), flush=True)
+print('G10 OK', flush=True)

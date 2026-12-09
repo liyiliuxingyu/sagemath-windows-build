@@ -1,0 +1,17 @@
+
+from sage.all import *
+pc = PointConfiguration([[0,0],[0,1],[1,0],[1,1],[-1,-1]])
+tri = pc.triangulate()
+print("tri:", tri, "type:", type(tri))
+print("tri == ((1,3,4),(2,3,4)):", tri == ((1, 3, 4), (2, 3, 4)))
+print("str(tri):", str(tri))
+P = polytopes.cube()
+v = P.polar().volume()
+print("polar volume:", v, type(v), "== 4/3:", v == Rational(4,3), "float(v):", float(v))
+P2 = Polyhedron(vertices=[[0,0,0],[1,0,0],[0,1,0],[0,0,1]], backend='ppl')
+print("simplex volume:", P2.volume(), type(P2.volume()))
+m = MixedIntegerLinearProgram(solver='PPL')
+v0 = m.new_variable(integer=True, nonnegative=True)
+m.set_objective(v0[0] + v0[1])
+m.add_constraint(v0[0] + 2*v0[1] <= 4)
+print("solve:", m.solve(), "obj:", m.get_objective_value())

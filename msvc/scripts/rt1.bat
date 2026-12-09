@@ -1,0 +1,8 @@
+@echo off
+call "D:\Users\liyi\Documents\deepseek-harness\sagemath\native\miniforge3\condabin\activate.bat" sage-dev
+set "LIB=%CONDA_PREFIX%\Library\lib;%LIB%"
+set "PATH=%CONDA_PREFIX%\Library\bin;%PATH%"
+set "MESONPY_EDITABLE_SKIP=D:\sn\sage-10.10\build\cp312"
+cd /d D:\sn\sage-10.10
+python -u "D:\sn\singular-port\t1.py"
+echo EXIT_1=%ERRORLEVEL%

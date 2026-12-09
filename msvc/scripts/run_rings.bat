@@ -1,0 +1,10 @@
+@echo off
+call "D:\Users\liyi\Documents\deepseek-harness\sagemath\native\miniforge3\condabin\activate.bat" sage-dev
+set "LIB=%CONDA_PREFIX%\Library\lib;%LIB%"
+set "PATH=%CONDA_PREFIX%\Library\bin;%PATH%"
+set "MESONPY_EDITABLE_SKIP=D:\sn\sage-10.10\build\cp312"
+set "SINGULARPATH=D:\sn\singular-port\install\share\singular\LIB"
+set "SINGULAR_ROOT_DIR=D:\sn\singular-port\install"
+cd /d D:\sn\sage-10.10
+python -X faulthandler -u "D:\sn\singular-port\t_rings.py" > "D:\sn\singular-port\t_rings.log" 2>&1
+echo EXIT=%ERRORLEVEL%

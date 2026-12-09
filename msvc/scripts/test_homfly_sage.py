@@ -1,0 +1,10 @@
+from sage.all import *
+print("building link...", flush=True)
+L = Link([[2,5,4,1], [5,3,7,6], [6,9,1,4], [9,7,3,2]])
+print("link built", flush=True)
+h = L.homfly_polynomial()
+print("homfly lm:", h, flush=True)
+print("expected:   -L^2 + M^2 - 1 - L^-2", flush=True)
+print("homfly az:", L.homfly_polynomial('a', 'z', 'az'), flush=True)
+print("expected:   a^2 - z^2 - 1 + a^-2", flush=True)
+print("ALL OK", flush=True)

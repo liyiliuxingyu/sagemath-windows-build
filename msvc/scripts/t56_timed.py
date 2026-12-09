@@ -1,0 +1,22 @@
+import time, sys
+def log(msg):
+    print("%8.1fs %s" % (time.time()-t0, msg), flush=True)
+t0 = time.time()
+log("start")
+import sage.all as sage
+log("imported sage.all")
+x = sage.var('x')
+log("created var")
+e = ((x+1)**3).expand()
+log("expand: %s" % e)
+d = sage.diff(x**3, x)
+log("diff: %s" % d)
+s = sage.sin(x).subs(x=1).n()
+log("sin: %s" % s)
+g = sage.gamma(5)
+log("gamma: %s" % g)
+b = sage.bessel_J(1,2).n()
+log("bessel: %s" % b)
+z = sage.zeta(2)
+log("zeta: %s" % z)
+log("DONE")

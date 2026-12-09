@@ -1,0 +1,13 @@
+@echo off
+call "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Auxiliary\Build\vcvars64.bat" >nul
+set W=D:\sn\winports\gap-msvc
+set GMP=D:\Users\liyi\Documents\deepseek-harness\sagemath\native\miniforge3\envs\sage-dev\Library
+set CC=D:\Users\liyi\Documents\deepseek-harness\sagemath\native\miniforge3\envs\sage-dev\Library\bin\clang-cl.exe
+set FLAGS=/nologo /c /MD /O2 /w /D_CRT_SECURE_NO_WARNINGS /FI"%W%\include\gap_msvc_compat.h" /I "%W%\include" /I "%W%\build" /I "%GMP%\include"
+for %%f in (gap shims) do call :one %%f
+exit /b 0
+:one
+set NAME=%~1
+"%CC%" %FLAGS% /Fo"%W%\obj\%NAME%.clang.obj" "%W%\src\%NAME%.c" > "%W%\logs_full\%NAME%.relink2.log" 2>&1
+if errorlevel 1 (echo "%NAME% FAIL" >> "%W%\logs_full\relink2.txt") else (echo "%NAME% OK" >> "%W%\logs_full\relink2.txt")
+exit /b 0

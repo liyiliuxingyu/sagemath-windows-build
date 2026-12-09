@@ -1,0 +1,607 @@
+{
+ "missing_features": [
+  {
+   "name": "32_bit",
+   "type": "Is32Bit",
+   "detail": "FeatureTestResult('32_bit', False)"
+  },
+  {
+   "name": "bliss",
+   "type": "Bliss",
+   "detail": "FeatureTestResult('bliss', False)"
+  },
+  {
+   "name": "brial",
+   "type": "Brial",
+   "detail": "FeatureTestResult('brial', False)"
+  },
+  {
+   "name": "cddexec_gmp",
+   "type": "CddExecutable",
+   "detail": "FeatureTestResult('cddexec_gmp', False)"
+  },
+  {
+   "name": "coxeter3",
+   "type": "Coxeter3",
+   "detail": "FeatureTestResult('coxeter3', False)"
+  },
+  {
+   "name": "csdp",
+   "type": "CSDP",
+   "detail": "FeatureTestResult('csdp', False)"
+  },
+  {
+   "name": "database_cremona_ellcurve",
+   "type": "DatabaseCremona",
+   "detail": "FeatureTestResult('database_cremona_ellcurve', False)"
+  },
+  {
+   "name": "database_jones_numfield",
+   "type": "DatabaseJones",
+   "detail": "FeatureTestResult('database_jones_numfield', False)"
+  },
+  {
+   "name": "database_knotinfo",
+   "type": "DatabaseKnotInfo",
+   "detail": "FeatureTestResult('database_knotinfo', False)"
+  },
+  {
+   "name": "matroid_database",
+   "type": "DatabaseMatroids",
+   "detail": "FeatureTestResult('matroid_database', False)"
+  },
+  {
+   "name": "database_cubic_hecke",
+   "type": "DatabaseCubicHecke",
+   "detail": "FeatureTestResult('database_cubic_hecke', False)"
+  },
+  {
+   "name": "polytopes_db_4d",
+   "type": "DatabaseReflexivePolytopes",
+   "detail": "FeatureTestResult('polytopes_db_4d', False)"
+  },
+  {
+   "name": "dot2tex",
+   "type": "dot2tex",
+   "detail": "FeatureTestResult('dot2tex', False)"
+  },
+  {
+   "name": "dvipng",
+   "type": "dvipng",
+   "detail": "FeatureTestResult('dvipng', False)"
+  },
+  {
+   "name": "ecm",
+   "type": "Ecm",
+   "detail": "FeatureTestResult('ecm', False)"
+  },
+  {
+   "name": "ffmpeg",
+   "type": "FFmpeg",
+   "detail": "FeatureTestResult('ffmpeg', False)"
+  },
+  {
+   "name": "flatter",
+   "type": "flatter",
+   "detail": "FeatureTestResult('flatter', False)"
+  },
+  {
+   "name": "4ti2",
+   "type": "FourTi2",
+   "detail": "FeatureTestResult('4ti2-hilbert', False)"
+  },
+  {
+   "name": "fricas",
+   "type": "FriCAS",
+   "detail": "FeatureTestResult('fricas', False)"
+  },
+  {
+   "name": "gap_package_atlasrep",
+   "type": "GapPackage",
+   "detail": "FeatureTestResult('gap_package_atlasrep', False)"
+  },
+  {
+   "name": "gap_package_design",
+   "type": "GapPackage",
+   "detail": "FeatureTestResult('gap_package_design', False)"
+  },
+  {
+   "name": "gap_package_grape",
+   "type": "GapPackage",
+   "detail": "FeatureTestResult('gap_package_grape', False)"
+  },
+  {
+   "name": "gap_package_guava",
+   "type": "GapPackage",
+   "detail": "FeatureTestResult('gap_package_guava', False)"
+  },
+  {
+   "name": "gap_package_hap",
+   "type": "GapPackage",
+   "detail": "FeatureTestResult('gap_package_hap', False)"
+  },
+  {
+   "name": "gap_package_polenta",
+   "type": "GapPackage",
+   "detail": "FeatureTestResult('gap_package_polenta', False)"
+  },
+  {
+   "name": "gap_package_polycyclic",
+   "type": "GapPackage",
+   "detail": "FeatureTestResult('gap_package_polycyclic', False)"
+  },
+  {
+   "name": "gap_package_qpa",
+   "type": "GapPackage",
+   "detail": "FeatureTestResult('gap_package_qpa', False)"
+  },
+  {
+   "name": "gap_package_quagroup",
+   "type": "GapPackage",
+   "detail": "FeatureTestResult('gap_package_quagroup', False)"
+  },
+  {
+   "name": "gfan",
+   "type": "GfanExecutable",
+   "detail": "FeatureTestResult('gfan', False)"
+  },
+  {
+   "name": "giac",
+   "type": "Giac",
+   "detail": "FeatureTestResult('giac', False)"
+  },
+  {
+   "name": "plantri",
+   "type": "Plantri",
+   "detail": "FeatureTestResult('plantri', False)"
+  },
+  {
+   "name": "buckygen",
+   "type": "Buckygen",
+   "detail": "FeatureTestResult('buckygen', False)"
+  },
+  {
+   "name": "benzene",
+   "type": "Benzene",
+   "detail": "FeatureTestResult('benzene', False)"
+  },
+  {
+   "name": "graph_genus",
+   "type": "GraphGenus",
+   "detail": "FeatureTestResult('graph_genus', False)"
+  },
+  {
+   "name": "graphviz",
+   "type": "Graphviz",
+   "detail": "FeatureTestResult('dot', False)"
+  },
+  {
+   "name": "python_igraph",
+   "type": "python_igraph",
+   "detail": "FeatureTestResult('igraph', False)"
+  },
+  {
+   "name": "imagemagick",
+   "type": "ImageMagick",
+   "detail": "FeatureTestResult('magick', False)"
+  },
+  {
+   "name": "info",
+   "type": "Info",
+   "detail": "FeatureTestResult('info', False)"
+  },
+  {
+   "name": "magma",
+   "type": "Magma",
+   "detail": "FeatureTestResult('magma', False)"
+  },
+  {
+   "name": "matlab",
+   "type": "Matlab",
+   "detail": "FeatureTestResult('matlab', False)"
+  },
+  {
+   "name": "mathematica",
+   "type": "Mathematica",
+   "detail": "FeatureTestResult('mathematica', False)"
+  },
+  {
+   "name": "maple",
+   "type": "Maple",
+   "detail": "FeatureTestResult('maple', False)"
+  },
+  {
+   "name": "macaulay2",
+   "type": "Macaulay2",
+   "detail": "FeatureTestResult('macaulay2', False)"
+  },
+  {
+   "name": "octave",
+   "type": "Octave",
+   "detail": "FeatureTestResult('octave', False)"
+  },
+  {
+   "name": "scilab",
+   "type": "Scilab",
+   "detail": "FeatureTestResult('scilab', False)"
+  },
+  {
+   "name": "mathics",
+   "type": "PythonModule",
+   "detail": "FeatureTestResult('mathics', False)"
+  },
+  {
+   "name": "regina",
+   "type": "PythonModule",
+   "detail": "FeatureTestResult('regina', False)"
+  },
+  {
+   "name": "snappy",
+   "type": "PythonModule",
+   "detail": "FeatureTestResult('snappy', False)"
+  },
+  {
+   "name": "jmol",
+   "type": "JmolDataJar",
+   "detail": "FeatureTestResult('jmol', False)"
+  },
+  {
+   "name": "kenzo",
+   "type": "Kenzo",
+   "detail": "FeatureTestResult('kenzo', False)"
+  },
+  {
+   "name": "khoca",
+   "type": "Khoca",
+   "detail": "FeatureTestResult('khoca', False)"
+  },
+  {
+   "name": "latex",
+   "type": "latex",
+   "detail": "FeatureTestResult('latex', False)"
+  },
+  {
+   "name": "pdflatex",
+   "type": "pdflatex",
+   "detail": "FeatureTestResult('pdflatex', False)"
+  },
+  {
+   "name": "xelatex",
+   "type": "xelatex",
+   "detail": "FeatureTestResult('xelatex', False)"
+  },
+  {
+   "name": "lualatex",
+   "type": "lualatex",
+   "detail": "FeatureTestResult('lualatex', False)"
+  },
+  {
+   "name": "dvips",
+   "type": "dvips",
+   "detail": "FeatureTestResult('dvips', False)"
+  },
+  {
+   "name": "latex_package_tkz_graph",
+   "type": "LaTeXPackage",
+   "detail": "FeatureTestResult('latex', False)"
+  },
+  {
+   "name": "latte_int",
+   "type": "Latte",
+   "detail": "FeatureTestResult('count', False)"
+  },
+  {
+   "name": "libbraiding",
+   "type": "Libbraiding",
+   "detail": "FeatureTestResult('libbraiding', False)"
+  },
+  {
+   "name": "libhomfly",
+   "type": "Libhomfly",
+   "detail": "FeatureTestResult('libhomfly', False)"
+  },
+  {
+   "name": "lrslib",
+   "type": "Lrslib",
+   "detail": "FeatureTestResult('lrs', False)"
+  },
+  {
+   "name": "mcqd",
+   "type": "Mcqd",
+   "detail": "FeatureTestResult('mcqd', False)"
+  },
+  {
+   "name": "meataxe",
+   "type": "Meataxe",
+   "detail": "FeatureTestResult('meataxe', False)"
+  },
+  {
+   "name": "cplex",
+   "type": "CPLEX",
+   "detail": "FeatureTestResult('cplex', False)"
+  },
+  {
+   "name": "gurobi",
+   "type": "Gurobi",
+   "detail": "FeatureTestResult('gurobi', False)"
+  },
+  {
+   "name": "sage_numerical_backends_coin",
+   "type": "COIN",
+   "detail": "FeatureTestResult('coin', False)"
+  },
+  {
+   "name": "cvxopt",
+   "type": "CVXOPT",
+   "detail": "FeatureTestResult('cvxopt', False)"
+  },
+  {
+   "name": "msolve",
+   "type": "msolve",
+   "detail": "FeatureTestResult('msolve', False)"
+  },
+  {
+   "name": "nauty",
+   "type": "Nauty",
+   "detail": "FeatureTestResult('nauty_genktreeg', False)"
+  },
+  {
+   "name": "pynormaliz",
+   "type": "PyNormaliz",
+   "detail": "FeatureTestResult('PyNormaliz', False)"
+  },
+  {
+   "name": "palp",
+   "type": "Palp",
+   "detail": "FeatureTestResult('palp_poly', False)"
+  },
+  {
+   "name": "phitigra",
+   "type": "Phitigra",
+   "detail": "FeatureTestResult('phitigra', False)"
+  },
+  {
+   "name": "jupymake",
+   "type": "JuPyMake",
+   "detail": "FeatureTestResult('JuPyMake', False)"
+  },
+  {
+   "name": "pdftocairo",
+   "type": "pdftocairo",
+   "detail": "FeatureTestResult('pdftocairo', False)"
+  },
+  {
+   "name": "rankwidth",
+   "type": "RankWidth",
+   "detail": "FeatureTestResult('rankwidth', False)"
+  },
+  {
+   "name": "rubiks",
+   "type": "Rubiks",
+   "detail": "FeatureTestResult('cu2', False)"
+  },
+  {
+   "name": "sagemath_doc_html",
+   "type": "sagemath_doc_html",
+   "detail": "FeatureTestResult('sagemath_doc_html', False)"
+  },
+  {
+   "name": "sage.groups",
+   "type": "sage__groups",
+   "detail": "FeatureTestResult('sage.groups.perm_gps.permgroup', False)"
+  },
+  {
+   "name": "sage.libs.gap",
+   "type": "sage__libs__gap",
+   "detail": "FeatureTestResult('sage.libs.gap.libgap', False)"
+  },
+  {
+   "name": "sage.libs.giac",
+   "type": "sage__libs__giac",
+   "detail": "FeatureTestResult('sage.libs.giac.giac', False)"
+  },
+  {
+   "name": "sage.libs.linbox",
+   "type": "sage__libs__linbox",
+   "detail": "FeatureTestResult('sage.rings.finite_rings.element_givaro', False)"
+  },
+  {
+   "name": "sage.libs.m4ri",
+   "type": "sage__libs__m4ri",
+   "detail": "FeatureTestResult('sage.matrix.matrix_gf2e_dense', False)"
+  },
+  {
+   "name": "sage.symbolic",
+   "type": "sage__symbolic",
+   "detail": "FeatureTestResult('sage.libs.ecl', False)"
+  },
+  {
+   "name": "glucose",
+   "type": "Glucose",
+   "detail": "FeatureTestResult('glucose', False)"
+  },
+  {
+   "name": "kissat",
+   "type": "Kissat",
+   "detail": "FeatureTestResult('kissat', False)"
+  },
+  {
+   "name": "pycosat",
+   "type": "Pycosat",
+   "detail": "FeatureTestResult('pycosat', False)"
+  },
+  {
+   "name": "pycryptosat",
+   "type": "Pycryptosat",
+   "detail": "FeatureTestResult('pycryptosat', False)"
+  },
+  {
+   "name": "singular",
+   "type": "Singular",
+   "detail": "FeatureTestResult('singular', False)"
+  },
+  {
+   "name": "sirocco",
+   "type": "Sirocco",
+   "detail": "FeatureTestResult('sirocco', False)"
+  },
+  {
+   "name": "sloane_database",
+   "type": "SloaneOEIS",
+   "detail": "FeatureTestResult('sloane_database', False)"
+  },
+  {
+   "name": "cvxopt",
+   "type": "PythonModule",
+   "detail": "FeatureTestResult('cvxopt', False)"
+  },
+  {
+   "name": "fpylll",
+   "type": "PythonModule",
+   "detail": "FeatureTestResult('fpylll', False)"
+  },
+  {
+   "name": "lrcalc_python",
+   "type": "JoinFeature",
+   "detail": "FeatureTestResult('lrcalc', False)"
+  },
+  {
+   "name": "pplpy",
+   "type": "JoinFeature",
+   "detail": "FeatureTestResult('ppl', False)"
+  },
+  {
+   "name": "primecountpy",
+   "type": "PythonModule",
+   "detail": "FeatureTestResult('primecountpy', False)"
+  },
+  {
+   "name": "ptyprocess",
+   "type": "PythonModule",
+   "detail": "FeatureTestResult('ptyprocess', False)"
+  },
+  {
+   "name": "rpy2",
+   "type": "PythonModule",
+   "detail": "FeatureTestResult('rpy2', False)"
+  },
+  {
+   "name": "tdlib",
+   "type": "Tdlib",
+   "detail": "FeatureTestResult('tdlib', False)"
+  },
+  {
+   "name": "threejs",
+   "type": "Threejs",
+   "detail": "FeatureTestResult('threejs', False)"
+  },
+  {
+   "name": "topcom",
+   "type": "TOPCOM",
+   "detail": "FeatureTestResult('topcom_points2allfinetriangs', False)"
+  }
+ ],
+ "present_features": [
+  "sage.misc.cython",
+  "conway_polynomials",
+  "database_cremona_mini_ellcurve",
+  "database_ellcurves",
+  "database_graphs",
+  "polytopes_db",
+  "internet",
+  "meson_editable",
+  "pandoc",
+  "sage.combinat",
+  "sage.geometry.polyhedron",
+  "sage.graphs",
+  "sage.libs.flint",
+  "sage.libs.ntl",
+  "sage.libs.pari",
+  "sage.libs.singular",
+  "sage.modular",
+  "sage.modules",
+  "sage.numerical.mip",
+  "sage.plot",
+  "sage.rings.complex_double",
+  "sage.rings.finite_rings",
+  "sage.rings.function_field",
+  "sage.rings.number_field",
+  "sage.rings.padics",
+  "sage.rings.real_mpfr",
+  "sage.schemes",
+  "sphinx",
+  "jupyter_sphinx",
+  "ipython",
+  "mpmath",
+  "networkx",
+  "numpy",
+  "pexpect",
+  "pillow",
+  "pyparsing",
+  "requests",
+  "scipy",
+  "sympy"
+ ],
+ "imports": {
+  "sage.libs.gap.element": "ModuleNotFoundError: No module named 'sage.libs.gap.element'",
+  "sage.interfaces.gap": "ModuleNotFoundError: No module named 'sage.libs.gap.element'",
+  "sage.libs.gap.libgap": "ModuleNotFoundError: No module named 'sage.libs.gap.element'",
+  "sage.libs.ecl": "ModuleNotFoundError: No module named 'sage.libs.ecl'",
+  "sage.interfaces.maxima": "ok",
+  "sage.interfaces.maxima_lib": "ModuleNotFoundError: No module named 'sage.libs.ecl'",
+  "sage.interfaces.maxima_abstract": "ok",
+  "sage.libs.eclib.all": "ModuleNotFoundError: No module named 'sage.libs.eclib.mwrank'",
+  "sage.libs.eclib.mwrank": "ModuleNotFoundError: No module named 'sage.libs.eclib.mwrank'",
+  "sage.libs.eclib.constructor": "ok",
+  "sage.graphs.cliquer": "ModuleNotFoundError: No module named 'sage.graphs.cliquer'",
+  "sage.graphs.bliss": "ModuleNotFoundError: No module named 'sage.graphs.bliss'",
+  "sage.graphs.igraph": "ModuleNotFoundError: No module named 'sage.graphs.igraph'",
+  "sage.libs.linbox": "ok",
+  "sage.libs.m4ri": "ModuleNotFoundError: No module named 'sage.libs.m4ri'",
+  "sage.libs.m4rie": "ModuleNotFoundError: No module named 'sage.libs.m4rie'",
+  "sage.libs.meataxe": "ModuleNotFoundError: No module named 'sage.libs.meataxe'",
+  "sage.matrix.matrix_modn_dense": "ModuleNotFoundError: No module named 'sage.matrix.matrix_modn_dense'",
+  "sage.matrix.matrix_modn_dense_float": "ModuleNotFoundError: No module named 'sage.matrix.matrix_modn_dense_float'",
+  "sage.matrix.matrix_modn_dense_double": "ModuleNotFoundError: No module named 'sage.matrix.matrix_modn_dense_double'",
+  "sage.matrix.matrix_gf2e_dense": "ModuleNotFoundError: No module named 'sage.matrix.matrix_gf2e_dense'",
+  "sage.matrix.matrix_gfpn_dense": "ModuleNotFoundError: No module named 'sage.matrix.matrix_gfpn_dense'",
+  "sage.rings.finite_rings.element_givaro": "ModuleNotFoundError: No module named 'sage.rings.finite_rings.element_givaro'",
+  "sage.rings.finite_rings.finite_field_givaro": "ModuleNotFoundError: No module named 'sage.rings.finite_rings.element_givaro'",
+  "sage.geometry.polyhedron.backend_cdd": "ok",
+  "sage.geometry.polyhedron.backend_normaliz": "ok",
+  "sage.geometry.polyhedron.backend_ppl": "ok",
+  "sage.rings.polynomial.pbori": "ModuleNotFoundError: No module named 'sage.rings.polynomial.pbori.pbori'",
+  "sage.sat.solvers.cryptominisat": "ok",
+  "sage.sat.solvers.glucose": "ModuleNotFoundError: No module named 'sage.sat.solvers.glucose'",
+  "sage.sat.solvers.lingeling": "ModuleNotFoundError: No module named 'sage.sat.solvers.lingeling'",
+  "sage.libs.gfan": "ModuleNotFoundError: No module named 'sage.libs.gfan'",
+  "sage.libs.latte.intfc_24d": "ModuleNotFoundError: No module named 'sage.libs.latte'",
+  "sage.libs.normaliz": "ModuleNotFoundError: No module named 'sage.libs.normaliz'",
+  "sage.interfaces.magma": "ok",
+  "sage.interfaces.maple": "ok",
+  "sage.interfaces.mathematica": "ok",
+  "sage.interfaces.mupad": "ok",
+  "sage.interfaces.macaulay2": "ok",
+  "sage.interfaces.fricas": "ok",
+  "sage.interfaces.giac": "ok",
+  "sage.interfaces.jsmol": "ModuleNotFoundError: No module named 'sage.interfaces.jsmol'",
+  "sage.plot.plot3d.all": "ok",
+  "sage.plot.plot3d.threejs": "ModuleNotFoundError: No module named 'sage.plot.plot3d.threejs'",
+  "sage.databases.cremona": "ok",
+  "sage.databases.odlyzko": "ok",
+  "sage.databases.conway": "ok",
+  "sage.libs.arb.all": "ModuleNotFoundError: No module named 'sage.libs.arb.all'",
+  "sage.libs.acb": "ModuleNotFoundError: No module named 'sage.libs.acb'",
+  "sage.libs.pari.all": "ok",
+  "sage.libs.flint.all": "ModuleNotFoundError: No module named 'sage.libs.flint.all'",
+  "sage.libs.ntl.all": "ok",
+  "sage.libs.mpmath.all": "ok",
+  "sage.lfunctions.dokchitser": "ok",
+  "sage.modular.abvar": "ok",
+  "sage.rings.number_field": "ok",
+  "sage.schemes.elliptic_curves.ell_rational_field": "ok",
+  "sage.libs.singular.function": "ok",
+  "sage.libs.singular.ring": "ok",
+  "sage.libs.singular.polynomial": "ok"
+ }
+}

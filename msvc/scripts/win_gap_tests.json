@@ -1,0 +1,138 @@
+{
+ "gap": {
+  "ok": false,
+  "err": "ModuleNotFoundError: No module named 'sage.libs.gap.element'"
+ },
+ "libgap": {
+  "ok": false,
+  "err": "ModuleNotFoundError: No module named 'sage.libs.gap.element'"
+ },
+ "maxima": {
+  "ok": false,
+  "err": "ModuleNotFoundError: No module named 'sage.interfaces.sagespawn'"
+ },
+ "integrate": {
+  "ok": false,
+  "err": "NameError: name 'integrate' is not defined"
+ },
+ "limit": {
+  "ok": false,
+  "err": "NameError: name 'limit' is not defined"
+ },
+ "sum_oo": {
+  "ok": false,
+  "err": "NameError: name 'oo' is not defined"
+ },
+ "solve_symbolic": {
+  "ok": false,
+  "err": "NameError: name 'solve' is not defined"
+ },
+ "simplify": {
+  "ok": false,
+  "err": "ModuleNotFoundError: No module named 'sage.libs.ecl'"
+ },
+ "diff": {
+  "ok": true,
+  "out": "3*x^2"
+ },
+ "elliptic_rank_regulator": {
+  "ok": false,
+  "err": "ModuleNotFoundError: No module named 'sage.libs.eclib.mwrank'"
+ },
+ "elliptic_saturation": {
+  "ok": false,
+  "err": "ModuleNotFoundError: No module named 'sage.libs.eclib.mwrank'"
+ },
+ "cremona_db": {
+  "ok": true,
+  "out": "4"
+ },
+ "cliquer_chromatic": {
+  "ok": false,
+  "err": "NameError: name 'graphs' is not defined"
+ },
+ "cliquer_clique": {
+  "ok": false,
+  "err": "NameError: name 'graphs' is not defined"
+ },
+ "automorphism_group": {
+  "ok": false,
+  "err": "NameError: name 'graphs' is not defined"
+ },
+ "canonical_label": {
+  "ok": false,
+  "err": "NameError: name 'graphs' is not defined"
+ },
+ "gf2e_dense_rank": {
+  "ok": true,
+  "out": "('Matrix_generic_dense', 2)"
+ },
+ "gf25_dense_rank": {
+  "ok": true,
+  "out": "('Matrix_generic_dense', 2)"
+ },
+ "gf5_element": {
+  "ok": true,
+  "out": "(1, 3)"
+ },
+ "gf2_dense_rank": {
+  "ok": true,
+  "out": "(3, 'Matrix_mod2_dense')"
+ },
+ "polyhedron": {
+  "ok": false,
+  "err": "NameError: name 'Polyhedron' is not defined"
+ },
+ "polyhedron_cdd": {
+  "ok": false,
+  "err": "NameError: name 'Polyhedron' is not defined"
+ },
+ "polyhedron_field": {
+  "ok": false,
+  "err": "NameError: name 'Polyhedron' is not defined"
+ },
+ "ehrhart_series": {
+  "ok": false,
+  "err": "NameError: name 'polytopes' is not defined"
+ },
+ "integral_points_count": {
+  "ok": false,
+  "err": "NameError: name 'Polyhedron' is not defined"
+ },
+ "pbori": {
+  "ok": false,
+  "err": "ModuleNotFoundError: No module named 'sage.rings.polynomial.pbori.pbori'"
+ },
+ "sat_solve": {
+  "ok": false,
+  "err": "NameError: name 'BooleanPolynomialRing' is not defined"
+ },
+ "lll": {
+  "ok": false,
+  "err": "ModuleNotFoundError: No module named 'fpylll'"
+ },
+ "integer_lattice": {
+  "ok": false,
+  "err": "ModuleNotFoundError: No module named 'fpylll'"
+ },
+ "cvxopt_backend": {
+  "ok": true,
+  "out": "cvxopt backend"
+ },
+ "plot3d_save_png": {
+  "ok": false,
+  "err": "TypeError: plot3d() takes 0 positional arguments but 3 were given"
+ },
+ "latex_str": {
+  "ok": false,
+  "err": "NameError: name 'latex' is not defined"
+ },
+ "have_latex": {
+  "ok": false,
+  "err": "ImportError: cannot import name 'have_latex' from 'sage.misc.latex' (D:\\sn\\sage-10.10\\src\\sage\\misc\\latex.py)"
+ },
+ "factor_ecm_like": {
+  "ok": true,
+  "out": "2305843009213693951"
+ }
+}

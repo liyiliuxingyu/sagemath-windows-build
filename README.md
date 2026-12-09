@@ -1,0 +1,161 @@
+# SageMath 10.10 - Native Windows build (MSVC / clang-cl)
+
+[中文说明见下方](#中文说明)
+
+This repository contains the scripts, patches, configuration and bilingual
+engineering reports for building **SageMath 10.10 natively on Windows 10/11
+x64** with the MSVC toolchain (MSVC 19.29 / clang-cl, MSVC ABI), without
+WSL, Cygwin, MSYS2 or MinGW in the final build.
+
+Status (2026-12-09): all porting tasks are complete (task board 94/94),
+full CI PASS, and the remaining known limitations are documented in
+`docs/LIMITATIONS.md`.
+
+## Repository layout
+
+| directory | contents |
+|---|---|
+| `msvc/` | the native MSVC/clang-cl build track: build/verification scripts, Sage source patches, winports (Givaro, GAP, FFLAS-FFPACK, LinBox) build assets |
+| `vm/` | historical Note: the early project phase tried to use a Cygwin/MSYS2-style toolchain (and a VM) - the notes and Cygwin-scan scripts are kept here; the final MSVC track does not depend on them |
+| `mingw/` | placeholder/plan for a future from-scratch MinGW-w64 build |
+| `docs/` | bilingual (EN + zh-CN) project reports, status/handoff logs, limitations, usage notes, bilingual index |
+| `tools/` | helper scripts (e.g. `make_sage_patches.py`) |
+
+## MSVC build track (quick overview)
+
+All paths below are those used on the development machine; adapt them to Your
+own disk layout (the scripts are parameterised by environment variables where
+practical).
+
+1. **Host prerequisites**: Windows 10/11 x64, Visual Studio 2019 BuildTools
+   (`cl`, `link`, `lib`), clang-cl (from the VS installation or conda),
+   a conda environment `sage-dev` with the Sage dependencies (GMP, MPFR,
+   FLINT, NTL, PARI/GP, Singular, ...), Python 3.12, meson-python.
+2. **Givaro 4.2.0** (native library): `msvc/winports/givaro-msvc/` scripts
+   build `givaro.lib` with clang-cl; used by `element_givaro` modules.
+3. **GAP 4.16.1 runtime + native MSVC GAP kernel**: see
+   `msvc/winports/` and the GAP scripts (`rebuild_gap_*.bat`,
+   `gap_link_attempt3.bat`, ...). The official Windows GAP runtime is
+   Cygwin/MSYS2-built; the native kernel (`libgap.dll`) is rebuilt with
+   clang-cl and the official GAP library tree is used for the GAP language
+   level.
+4. **FFLAS-FFPACK 2.5.0 / LinBox 1.7.0** (native headers + small library):
+   `msvc/scripts/fflas_linbox_msvc_setup.py` stages and patches the header
+   trees; `msvc/scripts/build_linbox_native.bat` builds `liblinbox.lib` and
+   the LinBox-dependent Sage modules (`matrix_modn_dense_float`,
+   `matrix_modn_dense_double`, `matrix_rational_sparse`) with clang-cl, and
+   `patch_install_plan_linbox.py` registers them in the editable install.
+5. **Sage source tree**: apply
+   `msvc/sage-patches/sagemath-10.10-native-windows.patch` to a pristine
+   `sagemath-10.10/src` tree (or use the full modified files under
+   `msvc/sage-patches/files/`). Configure/build with meson-python inside
+   the `sage-dev` environment (see `msvc/scripts/env_sage_dev.bat` for the
+   environment variables used in the project).
+6. **Post-build**: install Singular gftables, register the manually built
+   LinBox modules (see step 4), and run
+   `msvc/scripts/run_verify.bat` and `run_ci.bat --with-check-final`.
+
+Key reports:
+- `docs/STATUS.md` - full chronological engineering log (sections 1-136).
+- `docs/HANDOFF.md` - compact handoff notes.
+- `docs/BILINGUAL_INDEX.md` - index of all bilingual reports.
+- `docs/T92_FFLAS_LINBOX_MODULES.md` - native FFLAS/LinBox module build.
+- `docs/T91_GAP_FIX.md` - GAP/libgap initialization crash fix.
+- `docs/LIMITATIONS.md` - known limitations.
+
+## Patches
+
+`msvc/sage-patches/sagemath-10.10-native-windows.patch` is a unified diff
+against the official SageMath 10.10 source tree. Apply with:
+
+    git apply -p1 msvc/sage-patches/sagemath-10.10-native-windows.patch
+    # or: patch -p1 < msvc/sage-patches/sagemath-10.10-native-windows.patch
+
+`msvc/sage-patches/files/` additionally contains the complete modified
+files, and `FILES.md` lists them.
+
+## VM track
+
+The early phase of the project investigated a VM/Cygwin-style build and
+the reference Sage-on-Windows builds (MSYS2/Cygwin). Those attempts were
+blocked by the Cygwin/MSYS2 ABI of the official GAP runtime and are
+documented in `vm/notes/`; `vm/scripts/` contains the Cygwin dependency
+scan helpers. The final build track is the native MSVC one.
+
+## MinGW track (future work)
+
+`mingw/` is a placeholder for a possible future from-scratch MinGW-w64
+build. It contains a plan and notes on the differences from the MSVC
+track; nothing there is built or tested yet.
+
+## License
+
+MIT (see `LICENSE`). Third-party components (SageMath, GAP, Singular,
+Givaro, FFLAS-FFPACK, LinBox, ...) keep their own licenses; this
+repository only contains build scripts, patches and reports.
+
+---
+
+# 中文说明
+
+本仓库包含在 **Windows 10/11 x64 上原生构建 SageMath 10.10**（MSVC 19.29 /
+clang-cl，MSVC ABI；最终构建不依赖 WSL/Cygwin/MSYS2/MinGW）所需的脚本、补丁、
+配置和双语文档。
+
+状态（2026-12-09）：所有移植任务完成（任务板 94/94），完整 CI PASS；剩余已知
+限制见 `docs/LIMITATIONS.md`。
+
+## 目录结构
+
+| 目录 | 内容 |
+|---|---|
+| `msvc/` | 原生 MSVC/clang-cl 构建线：构建/验证脚本、Sage 源码补丁、winports（Givaro、GAP、FFLAS-FFPACK、LinBox）构建资料 |
+| `vm/` | 早期尝试过的 Cygwin/MSYS2/虚拟机路线的历史文档与 Cygwin 扫描脚本；最终构建线不依赖它们 |
+| `mingw/` | 未来 MinGW-w64 从零构建的计划占位 |
+| `docs/` | 双语（EN + zh-CN）工程报告、状态/交接日志、限制说明、用法说明、双语索引 |
+| `tools/` | 辅助脚本（如生成 Sage 补丁的 `make_sage_patches.py`） |
+
+## MSVC 构建线（概要）
+
+1. **主机依赖**：Windows 10/11 x64、VS2019 BuildTools、clang-cl、conda 环境
+   `sage-dev`（GMP/MPFR/FLINT/NTL/PARI/Singular 等）、Python 3.12、meson-python。
+2. **Givaro 4.2.0**：`msvc/winports/givaro-msvc/` 用 clang-cl 构建 `givaro.lib`。
+3. **GAP 4.16.1**：官方 Windows GAP runtime + 用 clang-cl 重建的原生
+   `libgap.dll`（脚本见 `msvc/winports/` 与根级 `rebuild_gap_*.bat`、
+   `gap_link_attempt3.bat` 等）。
+4. **FFLAS-FFPACK 2.5.0 / LinBox 1.7.0**：`fflas_linbox_msvc_setup.py` 生成并
+   打补丁头文件树；`build_linbox_native.bat` 构建 `liblinbox.lib` 及依赖 LinBox
+   的三个 Sage 模块（float/double 模矩阵、稀疏有理矩阵），
+   `patch_install_plan_linbox.py` 注册到 editable install。
+5. **Sage 源码树**：把 `msvc/sage-patches/sagemath-10.10-native-windows.patch`
+   应用到干净的 `sagemath-10.10/src`（或直接使用 `files/` 下的完整修改文件），
+   在 `sage-dev` 环境中用 meson-python 构建。
+6. **构建后**：安装 Singular gftables、注册手工构建的 LinBox 模块，运行
+   `msvc/scripts/run_verify.bat` 与 `run_ci.bat --with-check-final`。
+
+关键文档：`docs/STATUS.md`（完整工程日志）、`docs/HANDOFF.md`、
+`docs/BILINGUAL_INDEX.md`（双语报告索引）、`docs/T92_FFLAS_LINBOX_MODULES.md`、
+`docs/T91_GAP_FIX.md`、`docs/LIMITATIONS.md`。
+
+## 补丁
+
+`msvc/sage-patches/sagemath-10.10-native-windows.patch` 是相对官方 SageMath
+10.10 源码树的统一 diff；`files/` 另含完整修改文件，`FILES.md` 列出清单。
+
+    git apply -p1 msvc/sage-patches/sagemath-10.10-native-windows.patch
+
+## 虚拟机路线
+
+早期研究过虚拟机/Cygwin 风格构建；由于官方 GAP runtime 的 Cygwin/MSYS2 ABI
+限制而终止，相关历史文档在 `vm/notes/`，Cygwin 依赖扫描脚本在
+`vm/scripts/`。最终构建线为原生 MSVC。
+
+## MinGW 路线（尚未开始）
+
+`mingw/` 是未来 MinGW-w64 从零构建的计划占位，包含与 MSVC 路线的差异说明；
+目前没有经过构建或验证。
+
+## 许可证
+
+MIT（见 `LICENSE`）；SageMath、GAP、Singular、Givaro、FFLAS-FFPACK、LinBox
+等第三方组件保留各自许可证。本仓库只包含构建脚本、补丁与报告。

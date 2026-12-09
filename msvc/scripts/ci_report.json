@@ -1,0 +1,42 @@
+{
+ "time": "2026-12-09 10:26:23",
+ "results": [
+  {
+   "name": "doctor",
+   "rc": 0,
+   "secs": 0.2,
+   "tail": [
+    "  [OK] cl (MSVC)",
+    "  [OK] ninja",
+    "  [OK] meson",
+    "  [OK] ecm.exe -> D:\\Users\\liyi\\Documents\\deepseek-harness\\sagemath\\native\\miniforge3\\envs\\sage-dev\\Library\\bin\\ecm.exe",
+    "  [OK] dot.exe -> D:\\sn\\winports\\gap\\runtime\\bin\\dot.exe",
+    "  [OK] pdflatex.exe -> D:\\sn\\winports\\tex-alt\\Library\\miktex\\texmfs\\install\\miktex\\bin\\x64\\pdflatex.exe"
+   ]
+  },
+  {
+   "name": "verify_quick",
+   "rc": 0,
+   "secs": 6.3,
+   "tail": [
+    "+ D:\\Users\\liyi\\Documents\\deepseek-harness\\sagemath\\native\\miniforge3\\envs\\sage-dev\\python.exe -c from sage.all import *; from sage.version import version; print('Sage', version); from sage.features.libhomfly import Libhomfly; from sage.features.coxeter3 import Coxeter3; print('libhomfly:', Libhomfly().is_present().is_present); print('coxeter3:', Coxeter3().is_present().is_present)",
+    "Sage 10.10",
+    "libhomfly: True",
+    "coxeter3: True"
+   ]
+  },
+  {
+   "name": "check_final",
+   "rc": 0,
+   "secs": 93.4,
+   "tail": [
+    "elliptic_mwrank          OK        2.6s rc=0 y^2 + y = x^3 - x",
+    "graphs_cliquer           OK        2.7s rc=0 3",
+    "radical_dim1             OK        1.8s rc=0 Ideal (x) of Multivariate Polynomial Ring in x, y over Rational Field",
+    "SUMMARY total=31 passed=31 failed=0 expected=1 time=93.3s",
+    "EXPECTED: interfaces_maxima - external maxima binary not installed; maxima_lib works",
+    "FAILED: []"
+   ]
+  }
+ ]
+}

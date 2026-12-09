@@ -1,0 +1,167 @@
+[
+ {
+  "name": "32_bit",
+  "present": false,
+  "reason": ""
+ },
+ {
+  "name": "benzene",
+  "present": true,
+  "reason": ""
+ },
+ {
+  "name": "brial",
+  "present": false,
+  "reason": ""
+ },
+ {
+  "name": "buckygen",
+  "present": true,
+  "reason": ""
+ },
+ {
+  "name": "cplex",
+  "present": false,
+  "reason": ""
+ },
+ {
+  "name": "csdp",
+  "present": false,
+  "reason": "Executable 'theta' not found on PATH."
+ },
+ {
+  "name": "flatter",
+  "present": false,
+  "reason": "Executable 'flatter' not found on PATH."
+ },
+ {
+  "name": "fricas",
+  "present": false,
+  "reason": "Executable 'fricas' not found on PATH."
+ },
+ {
+  "name": "giac",
+  "present": false,
+  "reason": "Executable 'giac' not found on PATH."
+ },
+ {
+  "name": "gurobi",
+  "present": false,
+  "reason": ""
+ },
+ {
+  "name": "jupymake",
+  "present": false,
+  "reason": "Failed to import `JuPyMake`: No module named 'JuPyMake'"
+ },
+ {
+  "name": "kenzo",
+  "present": true,
+  "reason": ""
+ },
+ {
+  "name": "khoca",
+  "present": false,
+  "reason": "Failed to import `khoca`: No module named 'khoca'"
+ },
+ {
+  "name": "macaulay2",
+  "present": false,
+  "reason": "Interface Macaulay2 is not functional: [WinError 2] \u7cfb\u7edf\u627e\u4e0d\u5230\u6307\u5b9a\u7684\u6587\u4ef6\u3002"
+ },
+ {
+  "name": "magma",
+  "present": false,
+  "reason": "Interface Magma is not functional: [WinError 2] \u7cfb\u7edf\u627e\u4e0d\u5230\u6307\u5b9a\u7684\u6587\u4ef6\u3002"
+ },
+ {
+  "name": "maple",
+  "present": false,
+  "reason": "Interface Maple is not functional: [WinError 2] \u7cfb\u7edf\u627e\u4e0d\u5230\u6307\u5b9a\u7684\u6587\u4ef6\u3002"
+ },
+ {
+  "name": "mathematica",
+  "present": false,
+  "reason": "Interface Mathematica is not functional: unable to start mathematica: End Of File (EOF).\n<sage.interfaces.expect.WindowsSpawn object at 0x000000005E1B0AD0>\nsearcher: searcher_re:\n    0: re.compile(b'In\\\\[[0-9]+\\\\]:= ')"
+ },
+ {
+  "name": "mathics",
+  "present": true,
+  "reason": "Successfully imported `mathics`."
+ },
+ {
+  "name": "matlab",
+  "present": false,
+  "reason": "Interface Matlab is not functional: [WinError 2] \u7cfb\u7edf\u627e\u4e0d\u5230\u6307\u5b9a\u7684\u6587\u4ef6\u3002"
+ },
+ {
+  "name": "octave",
+  "present": false,
+  "reason": "Interface Octave is not functional: [WinError 2] \u7cfb\u7edf\u627e\u4e0d\u5230\u6307\u5b9a\u7684\u6587\u4ef6\u3002"
+ },
+ {
+  "name": "plantri",
+  "present": true,
+  "reason": ""
+ },
+ {
+  "name": "ptyprocess",
+  "present": false,
+  "reason": "Failed to import `ptyprocess`: No module named 'fcntl'"
+ },
+ {
+  "name": "rankwidth",
+  "present": false,
+  "reason": ""
+ },
+ {
+  "name": "regina",
+  "present": false,
+  "reason": "Failed to import `regina`: No module named 'regina'"
+ },
+ {
+  "name": "rpy2",
+  "present": true,
+  "reason": "Successfully imported `rpy2`."
+ },
+ {
+  "name": "rubiks",
+  "present": true,
+  "reason": ""
+ },
+ {
+  "name": "sage.libs.giac",
+  "present": false,
+  "reason": "Failed to import `sage.libs.giac.giac`: No module named 'sagemath_giac'"
+ },
+ {
+  "name": "sage.libs.linbox",
+  "present": false,
+  "reason": "Failed to import `sage.rings.finite_rings.element_givaro`: No module named 'sage.rings.finite_rings.element_givaro'"
+ },
+ {
+  "name": "sage_numerical_backends_coin",
+  "present": false,
+  "reason": ""
+ },
+ {
+  "name": "scilab",
+  "present": false,
+  "reason": "Interface Scilab is not functional: [WinError 2] \u7cfb\u7edf\u627e\u4e0d\u5230\u6307\u5b9a\u7684\u6587\u4ef6\u3002"
+ },
+ {
+  "name": "sloane_database",
+  "present": true,
+  "reason": ""
+ },
+ {
+  "name": "gap_package_atlasrep",
+  "present": false,
+  "reason": "blocked (GAP/libgap not usable in native Python, T02/T03)"
+ },
+ {
+  "name": "gap_package_hap",
+  "present": false,
+  "reason": "blocked (GAP/libgap not usable in native Python, T02/T03)"
+ }
+]

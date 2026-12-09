@@ -1,0 +1,8 @@
+@echo off
+call "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Auxiliary\Build\vcvars64.bat" >nul
+call "D:\Users\liyi\Documents\deepseek-harness\sagemath\native\miniforge3\condabin\activate.bat" sage-dev
+set "LIB=%CONDA_PREFIX%\Library\lib;%LIB%"
+set "INCLUDE=%CONDA_PREFIX%\Library\include;%INCLUDE%"
+cd /d D:\sn\sage-10.10
+ninja -C build/cp312 -j 2 "src/sage/modules/free_module_element.cp312-win_amd64.pyd" "src/sage/modules/vector_integer_dense.cp312-win_amd64.pyd" "src/sage/modules/vector_modn_dense.cp312-win_amd64.pyd" "src/sage/modules/vector_rational_dense.cp312-win_amd64.pyd" > "D:\sn\singular-port\build_vec.log" 2>&1
+echo NINJA=%ERRORLEVEL%

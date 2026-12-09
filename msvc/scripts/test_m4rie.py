@@ -1,0 +1,20 @@
+
+from sage.all import GF, MatrixSpace, matrix
+def tryit(label, fn):
+    try: print(label, "->", str(fn())[:170], flush=True)
+    except Exception as ex: print(label, "FAILED:", type(ex).__name__, str(ex)[:170], flush=True)
+F = GF(2**8, 'a')
+M = MatrixSpace(F, 3, 3)
+A = M([1,2,3,4,5,6,7,8,9])
+B = M([2,1,0,0,1,2,3,0,1])
+tryit("type", lambda: type(A).__name__)
+tryit("rank", lambda: A.rank())
+tryit("det", lambda: A.det())
+tryit("A*B", lambda: A*B)
+tryit("inverse", lambda: A.inverse())
+tryit("echelon", lambda: A.echelon_form())
+tryit("charpoly", lambda: A.charpoly())
+tryit("minpoly", lambda: A.minpoly())
+tryit("solve", lambda: A.solve_right(vector(F,[1,2,3])))
+tryit("A^2", lambda: A*A)
+print("DONE")

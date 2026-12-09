@@ -1,0 +1,8 @@
+import subprocess, sys, json
+tests = json.loads("[[\"steps\",\"from sage.all import QQ, RR\\nfrom sage.rings.real_lazy import QQx, late_import, RLF\\nR=QQ['x']; f=R([-QQ(5),0,1])\\ng=QQx()(f)\\nprint('g:', g, flush=True)\\nprint('nrr:', g.number_of_real_roots(), flush=True)\\nlate_import()\\nprint('late ok', flush=True)\\na=RR(2.23606797749979)\\nprint('RR ok:', a, flush=True)\\nb=RR(RLF(5).sqrt())\\nprint('RR(lazy) ok:', b, flush=True)\"],[\"lazy_alg_float\",\"from sage.all import QQ\\nfrom sage.rings.real_lazy import RLF, LazyAlgebraic\\nR=QQ['x']; f=R([-QQ(5),0,1])\\na=LazyAlgebraic(RLF,f,1.5)\\nprint('ok:', a)\"],[\"lazy_alg_small\",\"from sage.all import QQ\\nfrom sage.rings.real_lazy import RLF, LazyAlgebraic\\nR=QQ['x']; f=R([-QQ(2),0,1])\\na=LazyAlgebraic(RLF,f,1.5)\\nprint('ok:', a)\"],[\"lazy_alg_clf_float\",\"from sage.all import QQ\\nfrom sage.rings.real_lazy import CLF, LazyAlgebraic\\nR=QQ['x']; f=R([-QQ(5),0,1])\\na=LazyAlgebraic(CLF,f,1.5)\\nprint('ok:', a)\"],[\"aa_basic\",\"from sage.all import AA\\nprint(AA(2))\\nprint(AA(2).sqrt())\"],[\"aa_poly_root\",\"from sage.all import AA, QQ, RIF\\nR=QQ['x']; f=R([-QQ(5),0,1])\\nr=AA.polynomial_root(f, RIF(2,3))\\nprint('root:', r)\"]]")
+for name, code in tests:
+    p = subprocess.run([sys.executable, '-u', '-X', 'faulthandler', '-c', code], capture_output=True, text=True, cwd=r'D:\sn\sage-10.10', timeout=300)
+    out=(p.stdout or '').strip().splitlines(); err=(p.stderr or '').strip().splitlines()
+    print('===', name, 'rc=', p.returncode)
+    for l in out[-4:]: print('  out:', l[:150])
+    for l in err[-10:]: print('  err:', l[:150])

@@ -1,0 +1,13 @@
+from sage.all import *
+R = PolynomialRing(QQ, 'x,y')
+x, y = R.gens()
+print("QQ mv x^2-y^2:", (x**2 - y**2).factor(), flush=True)
+print("QQ[mv x^6-1:", (x**6-1).factor(), flush=True)
+print("QQ[mv (x+y)^2*(x-2*y):", ((x+y)**2*(x-2*y)).factor(), flush=True)
+Rx = PolynomialRing(QQ, 't')
+t = Rx.gen()
+print("QQ[t] t^2-1:", (t**2-1).factor(), flush=True)
+S = PolynomialRing(GF(5), 'u,v')
+u, v = S.gens()
+print("GF5[u,v] u^2-v^2:", (u**2-v**2).factor(), flush=True)
+print("DONE", flush=True)

@@ -1,0 +1,5 @@
+p = r'D:\\sn\\singular-port\\t20_pdf_all.py'.replace(chr(92)*2, chr(92))
+t = open(p, encoding='utf-8').read()
+t = t.replace('CHUNK = 6', 'CHUNK = 1')
+open(p, 'w', encoding='utf-8', newline=chr(10)).write(t)
+print('CHUNK set to 1')

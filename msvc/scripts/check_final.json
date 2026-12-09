@@ -1,0 +1,219 @@
+[
+ {
+  "name": "core_integers",
+  "ok": true,
+  "rc": 0,
+  "out": "16",
+  "err": ""
+ },
+ {
+  "name": "core_rationals",
+  "ok": true,
+  "rc": 0,
+  "out": "5/6 0.66667",
+  "err": ""
+ },
+ {
+  "name": "core_real_complex",
+  "ok": true,
+  "rc": 0,
+  "out": "3.1415926535897932384626433833 -5.0000000000000000000000000000 + 10.000000000000000000000000000*I",
+  "err": ""
+ },
+ {
+  "name": "symbolic",
+  "ok": true,
+  "rc": 0,
+  "out": "x^3 + 3*x^2 + 3*x + 1 3*x^2 0.841470984807897",
+  "err": ""
+ },
+ {
+  "name": "special_functions",
+  "ok": true,
+  "rc": 0,
+  "out": "24 0.576724807756873 1/6*pi^2",
+  "err": ""
+ },
+ {
+  "name": "poly_qq",
+  "ok": true,
+  "rc": 0,
+  "out": "(x - 1) * (x + 1) * (x^2 + 1) x - 1",
+  "err": ""
+ },
+ {
+  "name": "poly_gf2n",
+  "ok": true,
+  "rc": 0,
+  "out": "(x + 1)^4",
+  "err": "  return ConwayPolynomials().has_polynomial(p,n)"
+ },
+ {
+  "name": "poly_gf3n",
+  "ok": true,
+  "rc": 0,
+  "out": "x^2 + 1",
+  "err": "  return ConwayPolynomials().has_polynomial(p,n)"
+ },
+ {
+  "name": "singular_gb",
+  "ok": true,
+  "rc": 0,
+  "out": "[y^3 + x - y, x^2 + y^2 - 1, x*y - 1] 0",
+  "err": ""
+ },
+ {
+  "name": "singular_libs",
+  "ok": true,
+  "rc": 0,
+  "out": "[y^2]",
+  "err": ""
+ },
+ {
+  "name": "ideal_ops",
+  "ok": true,
+  "rc": 0,
+  "out": "Ideal (x^2*y) of Multivariate Polynomial Ring in x, y over Rational Field Ideal (y, x) of Multivariate Polynomial Ring in x, y over Rational Field 2",
+  "err": ""
+ },
+ {
+  "name": "radical_dim0",
+  "ok": true,
+  "rc": 0,
+  "out": "Ideal (y^4 - y^2 + 1, y^3 + x - y) of Multivariate Polynomial Ring in x, y over Rational Field",
+  "err": ""
+ },
+ {
+  "name": "number_field",
+  "ok": true,
+  "rc": 0,
+  "out": "[1, a, a^2] -108 Class group of order 1 of Number Field in a with defining polynomial t^3 - 2 Unit group with structure C2 x Z of Number Field in a with definin",
+  "err": "  Functor.__init__(self, CommutativeRings(), CommutativeAdditiveGroups())"
+ },
+ {
+  "name": "padics",
+  "ok": true,
+  "rc": 0,
+  "out": "2 + 3*5 + 5^2 + 3*5^3 + 5^4 + 3*5^5 + 5^6 + 3*5^7 + 5^8 + 3*5^9 + O(5^10)",
+  "err": ""
+ },
+ {
+  "name": "matrix_zz",
+  "ok": true,
+  "rc": 0,
+  "out": "-6 3 x^3 - 17*x^2 - 6*x + 6 (-2/3, -2/3, 1)",
+  "err": "<string>:4: UserWarning: Resolving lazy import SymbolicRing during startup"
+ },
+ {
+  "name": "matrix_zz_sparse",
+  "ok": true,
+  "rc": 0,
+  "out": "139 3 x^3 - 17*x^2 + 71*x - 139",
+  "err": ""
+ },
+ {
+  "name": "matrix_gfp",
+  "ok": true,
+  "rc": 0,
+  "out": "[0 0 1]",
+  "err": ""
+ },
+ {
+  "name": "matrix_gfp_sparse",
+  "ok": true,
+  "rc": 0,
+  "out": "42 3 (27, 84, 27)",
+  "err": "  elif isinstance(R, SymbolicRing):"
+ },
+ {
+  "name": "matrix_qq",
+  "ok": true,
+  "rc": 0,
+  "out": "[0 1]",
+  "err": ""
+ },
+ {
+  "name": "elliptic",
+  "ok": true,
+  "rc": 0,
+  "out": "37 [(0 : 1 : 0)] 3*x^4 - 6*x^2 + 3*x - 1 1 [-2, -3, -2]",
+  "err": "  Functor.__init__(self, CommutativeRings(), CommutativeAdditiveGroups())"
+ },
+ {
+  "name": "elliptic_isogeny",
+  "ok": true,
+  "rc": 0,
+  "out": "[3, 0] 4",
+  "err": "  self._pari_curve = pari(self.a_invariants()).ellinit()"
+ },
+ {
+  "name": "graphs_basic",
+  "ok": true,
+  "rc": 0,
+  "out": "[[1, 3, 2]] [1, 3] 3",
+  "err": ""
+ },
+ {
+  "name": "combinatorics",
+  "ok": true,
+  "rc": 0,
+  "out": "7",
+  "err": ""
+ },
+ {
+  "name": "plotting",
+  "ok": true,
+  "rc": 0,
+  "out": "<class 'sage.plot.graphics.Graphics'>",
+  "err": "  return x._algebraic_(QQbar)"
+ },
+ {
+  "name": "numpy",
+  "ok": true,
+  "rc": 0,
+  "out": "6",
+  "err": ""
+ },
+ {
+  "name": "pari",
+  "ok": true,
+  "rc": 0,
+  "out": "4",
+  "err": ""
+ },
+ {
+  "name": "interfaces_gap",
+  "ok": false,
+  "rc": 1,
+  "out": "",
+  "err": "ModuleNotFoundError: No module named 'sage.libs.gap.element'"
+ },
+ {
+  "name": "interfaces_maxima",
+  "ok": false,
+  "rc": 1,
+  "out": "",
+  "err": "ModuleNotFoundError: No module named 'sage.interfaces.sagespawn'"
+ },
+ {
+  "name": "elliptic_mwrank",
+  "ok": false,
+  "rc": 1,
+  "out": "",
+  "err": "ModuleNotFoundError: No module named 'sage.libs.eclib.mwrank'"
+ },
+ {
+  "name": "graphs_cliquer",
+  "ok": true,
+  "rc": 0,
+  "out": "3",
+  "err": ""
+ },
+ {
+  "name": "radical_dim1",
+  "ok": true,
+  "rc": 0,
+  "out": "Ideal (x) of Multivariate Polynomial Ring in x, y over Rational Field",
+  "err": ""
+ }
+]
