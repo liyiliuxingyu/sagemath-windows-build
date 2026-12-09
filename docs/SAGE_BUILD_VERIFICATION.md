@@ -1,0 +1,71 @@
+# SageMath 10.10 native Windows build - verification report
+
+Date: 2026-12-09. Environment: native Windows x64, MSVC 19.29 / clang-cl,
+conda env `sage-dev`, no WSL/Cygwin/MSYS2/MinGW.
+
+## 1. Build completeness
+- 569 extension modules (`.pyd`) were built.
+- Import check: 567/569 import successfully.
+- 2 failures are optional third-party backends that are not installed:
+  `sage.numerical.backends.cvxpy_backend` (cvxpy), `scip_backend` (pyscipopt).
+- Manually built FFLAS/LinBox modules are present and importable after
+  `patch_install_plan_linbox.py` re-registers them in the meson editable plan:
+  `matrix_modn_dense_float`, `matrix_modn_dense_double`,
+  `matrix_rational_sparse`.
+
+## 2. CI (doctor / verify_quick / check_final)
+```
+doctor        OK   57.2s
+verify_quick   OK  478.4s
+check_final    OK  861.2s  SUMMARY total=31 passed=31 failed=0 expected=1
+CI: PASS
+```
+Covered: integers, rationals, real/complex, symbolic, special functions,
+polynomials (QQ, GF(2^n), GF(3^n)), Singular Groebner/ideals,
+number fields, p-adics, dense/sparse matrices, elliptic curves, graphs,
+combinatorics, plotting, numpy, PARI, GAP interface, maxima_lib.
+Expected exception: external `maxima` executable is not installed
+(`maxima_lib` works).
+
+## 3. Upstream (GitHub-style) doctests
+The standard `sage -t` / `python -m sage.doctest` runner works:
+
+| file | result |
+|---|---|
+| sage/arith/multi_modular.pyx | 134 tests, all passed |
+| sage/matrix/matrix_modn_dense_float.pyx | 35/35 passed |
+| sage/matrix/matrix_modn_dense_double.pyx | 41/41 passed |
+| sage/matrix/matrix_rational_sparse.pyx | 102/102 passed |
+| sage/matrix/matrix_space.py | 475 tests, 3 failures (m4rie/GF(2^e) disabled) |
+| sage/matrix/matrix0.pyx | 990 tests, 2 failures (`__hash__` env difference) |
+| sage/arith/functions.pyx | 42 tests, passed |
+| sage/arith/long.pxd | 4 failures (`# needs !32_bit`, LLP64 C long) |
+
+### Known Windows limitation found during batch testing
+A large multi-file doctest batch (538 files under `arith`, `structure`,
+`doctest`, `libs`) aborts with exit code `0xC0000409` on
+`src/sage/arith/...` after a few files (same for the single file
+`sage/arith/misc.py`). The module itself imports fine; the crash is in the
+doctest child process on native Windows (known fail-fast issue, documented in
+`ci_check.py`: piped child stdout can crash with 0xC0000409).
+Workaround: run doctests file-by-file / in small batches, skip the crashing
+files, or use the port's resumable baseline runner.
+
+## 4. Known platform-specific test differences
+- LLP64: C `long` is 32 bit -> `# needs !32_bit` tests in `arith/long.pxd` fail.
+- m4rie / GF(2^e): `Matrix_gf2e_dense` disabled by default
+  (`SAGE_ENABLE_GF2E_DENSE=1` opt-in) -> 3 matrix_space failures.
+- `cysignals.alarm` missing -> interrupt/timeout doctests cannot run.
+- 2 matrix `__hash__` value differences (environment/version).
+- Optional external binaries/backends missing: maxima executable, cvxpy,
+  pyscipopt, etc.
+
+## 5. Reproduce
+```
+call D:\sn\singular-port\env_sage_dev.bat
+set PATH=D:\sn\winports\gap-msvc;%PATH%
+set DOT_SAGE=D:\sn\winports\sage-tmp-dot
+cd /d D:\sn\sage-10.10
+python -m sage.cli --version
+python -m sage.doctest --warn-long 60 src/sage/arith/multi_modular.pyx
+```
