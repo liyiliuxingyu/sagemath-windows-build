@@ -2,6 +2,16 @@
 
 日期：2026-12-09。
 
+## 发布
+
+- GitHub Release：https://github.com/liyiliuxingyu/sagemath-windows-build/releases/tag/wheel-2026-12-09
+- 资产：`sagemath-10.10-cp312-cp312-win_amd64.whl`（1590 MiB）
+- SHA-256：`75d309695826bf710cd9cf94d9676f832ce5bdc641309623e9ae055ba9e02814`
+
+- 最终验证（干净 venv、精简 PATH）：功能测试全部通过，
+  `sage --version` -> `10.10`，`sage -c "print(factor(123456))"` ->
+  `2^6 * 3 * 643`。
+
 ## 目标
 为原生 Windows SageMath 10.10 构建提供一个 `.whl`：在普通 Python 3.12
 环境里 `pip install sagemath-10.10-cp312-cp312-win_amd64.whl` 后即可直接

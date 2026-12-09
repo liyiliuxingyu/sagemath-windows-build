@@ -2,6 +2,16 @@
 
 Date: 2026-12-09.
 
+## Release
+
+- GitHub release: https://github.com/liyiliuxingyu/sagemath-windows-build/releases/tag/wheel-2026-12-09
+- asset: `sagemath-10.10-cp312-cp312-win_amd64.whl` (1590 MiB)
+- SHA-256: `75d309695826bf710cd9cf94d9676f832ce5bdc641309623e9ae055ba9e02814`
+
+- Final validation (fresh venv, clean PATH): functional test all OK,
+  `sage --version` -> `10.10`, `sage -c "print(factor(123456))"` ->
+  `2^6 * 3 * 643`.
+
 ## Goal
 Produce a `.whl` for the native Windows SageMath 10.10 build that can be
 installed with `pip install sagemath-10.10-cp312-cp312-win_amd64.whl` into a
