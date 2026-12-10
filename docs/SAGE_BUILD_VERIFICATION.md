@@ -76,6 +76,24 @@ Changed `result`, `exponent` and `c_hash` to `Py_ssize_t` (64-bit); the
 module was rebuilt with ninja/cl.  The OverflowError is gone (the file now
 runs further before hitting a separate, deeper crash - see report).
 
+
+### Remaining crash classes (platform/library limitations)
+- `sage/libs/ntl/error.pyx`: NTL in the conda environment is built **without**
+  `NTL_EXCEPTIONS`; `TerminalError` calls the Sage `ErrorMsgCallback` (which
+  raises NTLError) and then aborts the process (0xC0000409).  The expected
+  `NTLError` doctest therefore crashes.  A proper fix requires rebuilding NTL
+  with `NTL_EXCEPTIONS=on` (and adding C++ exception translation in the NTL
+  Cython wrappers) - not done here.
+- `sage/algebras/fusion_rings/*` and `f_matrix.py`: the multiprocessing /
+  shared-memory worker pool (`FMatrix.start_worker_pool`, WinError 6/
+  pickling local functions) is not supported on this Windows build -> fail/
+  crash; platform limitation.
+- `sage/algebras/cluster_algebra.py`: after the LLP64 hash fix it runs further
+  but crashes inside `S.mutate([2, 3, 2, 1, 0])` (Singular polynomial
+  computation); further diagnosis needed.
+- `sage/schemes/hyperelliptic_curves/jacobian_homset_ramified.py`:
+  0xC0000005 access violation during doctest; further diagnosis needed.
+
 ## 4. Known platform-specific test differences
 - LLP64: C `long` is 32 bit -> `# needs !32_bit` tests in `arith/long.pxd` fail.
 - m4rie / GF(2^e): `Matrix_gf2e_dense` disabled by default

@@ -1,6 +1,6 @@
 # Upstream Sage 10.10 doctest report (native Windows)
 
-Generated: 2026-12-10 10:25:39
+Generated: 2026-12-10 10:32:14
 
 Runner: run_upstream_doctests.py - each file runs in its own process
 with output redirected to a log file (no pipes); state is resumable.
@@ -9,10 +9,10 @@ with output redirected to a log file (no pipes); state is resumable.
 
 | status | count |
 |---|---|
-| PASS | 1073 |
+| PASS | 1139 |
 | FAIL | 10 |
 | CRASH_0xC0000409 | 2 |
-| **total** | **1095** |
+| **total** | **1161** |
 
 ## FAIL files
 
