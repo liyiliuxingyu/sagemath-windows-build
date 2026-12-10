@@ -2309,7 +2309,7 @@ Reconfigure currently regenerates all 1666 targets (~5-8 minutes on this machine
   - sage.cpp/sage.h extracted from build/pkgs/coxeter3/patches/sage.patch;
   - files.h duplicate printHeckeElt declaration removed (files.h.patch);
   - directories.h paths replaced by the absolute
-    D:/sn/winports/coxeter3/coxeter/... data locations;
+    D:/Users/liyi/Documents/deepseek-harness/sagemath/sn/winports/coxeter3/coxeter/... data locations;
   - MSVC alternative tokens (not/and/or/xor) handled via
     msvc_compat_coxeter.h force-included with /FI.
 - Build: cl /c /O2 /MD /DNDEBUG /DFAST /DALLTRUE /EHsc /I. *.cpp, then
@@ -2488,7 +2488,7 @@ pip_ffmpeg.log, STATUS 57.
   dependencies in Library\bin.
 - Meson: src/sage/libs/meson.build now provides a Windows ecl
   declare_dependency (include prefix, ecl.lib, plus
-  /FI D:/sn/singular-port/ecl_win_compat.h); the ecl extension no longer
+  /FI D:/Users/liyi/Documents/deepseek-harness/sagemath/sn/singular-port/ecl_win_compat.h); the ecl extension no longer
   requires the (unavailable) maxima dependency on Windows.
 - ecl_win_compat.h supplies struct sigaction/sigaction_t/SIGBUS, which the
   MSVC CRT lacks (eclsig.h and ecl.pyx use POSIX signal APIs); the SIGBUS
@@ -2810,7 +2810,7 @@ pip_ffmpeg.log, STATUS 57.
   and continues; at the end it logs the FAILED DOCS list.
 - A path bug introduced while patching (a literal backspace in
   "\build_docs_batch.py") was fixed by using a forward-slash path
-  ("D:/sn/singular-port/build_docs_batch.py").
+  ("D:/Users/liyi/Documents/deepseek-harness/sagemath/sn/singular-port/build_docs_batch.py").
 - Driver restarted: it skips broken manuals (currently only 2/111 PDFs exist;
   ca/intro and friends crash in the PDF build, to be investigated later),
   records them as failed and keeps going.
@@ -3356,7 +3356,7 @@ bootstraps the whole GAP library successfully.
 
 ### Next steps for T02
 1. Point the Sage meson gap dependency on Windows at the native tree
-   (headers: D:/sn/winports/gap-msvc/src, lib: .../libgap.lib) and rebuild
+   (headers: D:/Users/liyi/Documents/deepseek-harness/sagemath/sn/winports/gap-msvc/src, lib: .../libgap.lib) and rebuild
    the sage.libs.gap / groups.libgap_wrapper / matrix_gap extension modules.
 2. Make sure python.exe can load libgap.dll (copy libgap.dll + libgmp-10.dll
    + zlib.dll next to the extension modules or onto PATH), and confirm that
@@ -3367,8 +3367,8 @@ bootstraps the whole GAP library successfully.
 
 ### Done in this round (T02 progress)
 - `src/meson.build`: the Windows `gap` dependency now links
-  `D:/sn/winports/gap-msvc/libgap.lib` (was the old Cygwin import library);
-  headers still come from `D:/sn/winports/gap/include/gap` (a copy of the
+  `D:/Users/liyi/Documents/deepseek-harness/sagemath/sn/winports/gap-msvc/libgap.lib` (was the old Cygwin import library);
+  headers still come from `D:/Users/liyi/Documents/deepseek-harness/sagemath/sn/winports/gap/include/gap` (a copy of the
   patched native GAP 4.16.1 headers with config.h/version.h).
 - `libgap-api.c`: `GAP_True/GAP_False/GAP_Fail` are now real initialized
   definitions and are pinned into `gap_native_exact.def`; they are exported
@@ -3390,7 +3390,7 @@ bootstraps the whole GAP library successfully.
 - `sage/libs/gap/sage.gaprc`: autoloaded GAP packages are disabled on Windows
   (the official GAP packages contain Cygwin kernel modules and native GAP has
   no dynamic loading).
-- Cygwin runtime: `D:/sn/winports/gap/runtime/bin/cygwin1.dll` was renamed to
+- Cygwin runtime: `D:/Users/liyi/Documents/deepseek-harness/sagemath/sn/winports/gap/runtime/bin/cygwin1.dll` was renamed to
   `cygwin1.dll.bak`. Some stale library (from the old Cygwin-based GAP work)
   loads cygwin1.dll during `import sage.libs.gap.*`, and the Cygwin runtime
   then crashes/loops (thousands of access violations). With cygwin1.dll
@@ -3418,7 +3418,7 @@ whether the temporary GAP string is garbage collected (GASMAN stack scanning
 between GAP_EnterStack/GAP_LeaveStack in the Cython extension) or the method
 selection state differs inside the Sage process.
 
-### Test scripts (in D:/sn/singular-port)
+### Test scripts (in D:/Users/liyi/Documents/deepseek-harness/sagemath/sn/singular-port)
 - test_t02_gap_python.py/.bat (import + libgap eval)
 - test_import_sageall_only.py/.bat, test_groups_import.py, test_matrixgps_import.py
 - test_veh.py (vectored exception handler tracing)
@@ -3452,7 +3452,7 @@ Fix (in the native GAP headers, not in Sage):
 - `src/meson.build` gap dependency adds `-DGAP_USE_DLL_IMPORTS` (Sage modules
   only); the GAP DLL build does not define it, so the DLL still defines the
   variables normally.
-- All GAP headers copied to D:/sn/winports/gap/include/gap (include tree
+- All GAP headers copied to D:/Users/liyi/Documents/deepseek-harness/sagemath/sn/winports/gap/include/gap (include tree
   used by the Sage build).
 
 ### Rebuilt against the native libgap
@@ -3638,7 +3638,7 @@ with 0xC0000409.  Root cause: GAP's `SyIsExecutableFile()` calls
 `access(name, X_OK)`, and our POSIX shim forwarded X_OK (1) to MSVC's
 `_access()`.  `_access()` does not accept X_OK, so the MSVC invalid-parameter
 handler invoked fastfail (0xC0000409), killing the process.
-Fix (D:/sn/winports/gap-msvc/src/shims.c): the `access()` shim now drops the
+Fix (D:/Users/liyi/Documents/deepseek-harness/sagemath/sn/winports/gap-msvc/src/shims.c): the `access()` shim now drops the
 X_OK bit (Windows has no execute bit) and checks existence instead.
 After rebuilding shims.c and relinking libgap.dll:
     PathSystemProgram("cmd.exe") -> works
@@ -3804,7 +3804,7 @@ task is T28 (sage/all.py upstreamization).
 - gp.exe (conda GCC build) failed with 0xC0000139 because it imports GCC
   TLS symbols from libpari, while the env libpari.dll is the MSVC build used
   by the Sage Cython modules.
-- Created isolated dir D:/sn/winports/pari-gcc with gp.exe + GCC libpari
+- Created isolated dir D:/Users/liyi/Documents/deepseek-harness/sagemath/sn/winports/pari-gcc with gp.exe + GCC libpari
   (libpari-gmp-tls.dll copied to libpari.dll) + libgcc_s_seh-1,
   libwinpthread-1, libgmp-10.  `gp.exe --version` RC=0.
 - sage/interfaces/gp.py: on Windows use that gp.exe (SAGE_GP_COMMAND
@@ -3868,7 +3868,7 @@ proper MSVC environment (`env_sage_dev.bat`) went from:
 
 Fixes made in this round:
 1. **MSVC environment**: `sage.misc.cython` needs the MSVC/Windows-SDK
-   INCLUDE/LIB, which only `D:/sn/singular-port/env_sage_dev.bat` sets (plain
+   INCLUDE/LIB, which only `D:/Users/liyi/Documents/deepseek-harness/sagemath/sn/singular-port/env_sage_dev.bat` sets (plain
    `conda activate` leaves INCLUDE empty, so cl fails with `io.h` not found).
    Doctest runs for cython-dependent tests must use env_sage_dev.bat
    (documented).
@@ -4028,7 +4028,7 @@ are already generated) and retry the PDF build next round.
 - GAP doctests (util/element/libgap) -> All tests passed
 - `sage -t src/sage/interfaces/gp.py` -> All tests passed (after fixing the
   GP temp-file backslash escaping and providing PARI galdata at
-  D:/sn/winports/pari-data/share/pari with GP_DATA_DIR)
+  D:/Users/liyi/Documents/deepseek-harness/sagemath/sn/winports/pari-data/share/pari with GP_DATA_DIR)
 
 ### T47 - optional libraries (partial)
 - installed via pip (allowed): `lrcalc` (feature `lrcalc_python` now
@@ -4993,7 +4993,7 @@ added in both languages, with matching section structure and mutual links.
 ### Integration (T86)
 - src/meson.build: on Windows the givaro dependency is now a
   declare_dependency pointing at the T76 build
-  (D:/sn/winports/givaro-msvc): staged headers, shim dir, msvc_prelude_sage.h,
+  (D:/Users/liyi/Documents/deepseek-harness/sagemath/sn/winports/givaro-msvc): staged headers, shim dir, msvc_prelude_sage.h,
   -D__GIVARO_GMP_NO_CXX, and givaro.lib.
 - finite_rings/meson.build: givaro C++ modules use cpp_std=c++17.
 - staged givaro header givintnumtheo.inl: three unqualified member calls
@@ -5644,3 +5644,17 @@ PARI, numpy/scipy) **and** Cremona database check
 ### Release assets (verified)
 cp312/cp313/cp314 slim wheels + cp312/cp313/cp314 full split archives
 (9 assets total). Release notes updated.
+
+## 143. Migration completed: D:\sn -> <workspace>\sn
+
+All project files were moved from `D:\sn` into the workspace at
+`D:\Users\liyi\Documents\deepseek-harness\sagemath\sn` (no junction left).
+Path rewriting covered scripts, docs, meson sources, build metadata,
+conda activate hooks and the editable loader; venv launchers were regenerated;
+meson coredata paths were patched and all three build dirs (cp312/cp313/cp314)
+reconfigured successfully (570 targets, 569 pyds preserved).
+
+Validation: `sage --version` 10.10; `from sage.all import *`; factor(2024);
+Singular `2+2`; libgap 4.16.1 `2+2`; cypari2 zeta(2) in venv313/314.
+Wheels are self-contained and unaffected. Details:
+`docs/MIGRATION_2026-12-10.md`.
