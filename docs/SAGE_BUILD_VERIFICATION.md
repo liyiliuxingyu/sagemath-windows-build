@@ -51,6 +51,22 @@ doctest child process on native Windows (known fail-fast issue, documented in
 Workaround: run doctests file-by-file / in small batches, skip the crashing
 files, or use the port's resumable baseline runner.
 
+### 0xC0000409 crash fixed (2026-12-10)
+A doctest crash was traced to Sage's `algebraic_dependency`/`algdep`
+(`sage/arith/misc.py`): for real/complex inputs with `proof`/`height_bound`,
+it builds an integer matrix and calls `M.LLL(delta=.75)`. The default
+`fpLLL:wrapper` implementation crashes with `0xC0000005`/`0xC0000409` in this
+native Windows build once the entries reach ~500 bits (`algdep(a.n(500), ...)`,
+`a.n(1000)`).  The PARI library itself handles the same computation fine
+(verified with cypari2 at `realprecision` 1000), and `NTL:LLL`, `pari` and
+`fpLLL:proved` all succeed at 1000 bits.
+
+Fix applied in `sage/arith/misc.py`: `algdep` now uses
+`M.LLL(delta=.75, algorithm='NTL:LLL')` (exact, no fplll), with a
+`[local native-Windows patch]` comment.  After the fix, `algdep(a.n(1000), 8,
+height_bound=1000, proof=True)` works and the full `sage/arith/misc.py`
+doctest runs to completion (1190 tests, 2 failures that were caused by
+MemoryError under concurrent test load).
 ## 4. Known platform-specific test differences
 - LLP64: C `long` is 32 bit -> `# needs !32_bit` tests in `arith/long.pxd` fail.
 - m4rie / GF(2^e): `Matrix_gf2e_dense` disabled by default
