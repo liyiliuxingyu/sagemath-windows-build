@@ -1,7 +1,7 @@
 @echo off
-call "D:\sn\singular-port\env_sage_dev.bat"
-set S=D:\sn\winports\pkgs\sirocco\src\libsirocco-2.1.1
-set B=D:\sn\winports\build\sirocco
+call "D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\env_sage_dev.bat"
+set S=D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\pkgs\sirocco\src\libsirocco-2.1.1
+set B=D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\build\sirocco
 if not exist "%B%" mkdir "%B%"
 copy /Y "%S%\lib\*.cpp" "%B%\" >nul
 copy /Y "%S%\include\*.hpp" "%B%\" >nul

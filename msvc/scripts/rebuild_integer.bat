@@ -1,10 +1,10 @@
 @echo off
 call "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Auxiliary\Build\vcvars64.bat" >nul
-set W=D:\sn\winports\gap-msvc
+set W=D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc
 set GMP=D:\Users\liyi\Documents\deepseek-harness\sagemath\native\miniforge3\envs\sage-dev\Library
 set CC=D:\Users\liyi\Documents\deepseek-harness\sagemath\native\miniforge3\envs\sage-dev\Library\bin\clang-cl.exe
 for %%f in (integer) do call :one %%f
-call "D:\sn\singular-port\gap_link_exe.bat" >nul 2>&1
+call "D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\gap_link_exe.bat" >nul 2>&1
 echo LINK_RC=%ERRORLEVEL% >> "%W%\logs_full\integer2.log"
 exit /b 0
 :one

@@ -1,6 +1,6 @@
 import os, re, shutil
 
-base = r"D:\sn\winports\gap-msvc\src"
+base = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\src"
 
 def rd(p):
     with open(p, encoding="utf-8", errors="replace") as f:
@@ -148,7 +148,7 @@ wr(p, "\n".join(lines))
 print("libgap-api.c lines:", len(t.split("\n")), "->", len(lines))
 
 # 8) GAP library type.g restore
-g = r"D:\sn\winports\gap\runtime\opt\gap-4.16.1\lib\type.g"
+g = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap\runtime\opt\gap-4.16.1\lib\type.g"
 bak = g + ".orig"
 if os.path.exists(bak):
     shutil.copy(bak, g)

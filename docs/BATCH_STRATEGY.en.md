@@ -28,7 +28,7 @@ Machine: 4 GB RAM, Windows 10/11 x64, no WSL/Cygwin/MSYS2/MinGW, MSVC 2019 + cla
   rerun_failed_docs.py.
 
 ## 3. PDF documentation
-- Toolchain: MiKTeX 24.4 portable (D:\sn\winports\tex-alt) +
+- Toolchain: MiKTeX 24.4 portable (D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\tex-alt) +
   latexmk_lite.py, SAGE_LATEX_ENGINE=pdflatex (lualatex for languages needing
   it).
 - Build one manual per run: python build_docs_batch.py pdf <manual>;
@@ -45,11 +45,11 @@ Machine: 4 GB RAM, Windows 10/11 x64, no WSL/Cygwin/MSYS2/MinGW, MSVC 2019 + cla
   runner problem.
 
 ## 5. Data and tool locations
-- graphviz: D:\sn\winports\graphviz (PATH injected by activate.d)
-- MiKTeX: D:\sn\winports\tex-alt
-- pthreads-win32: D:\sn\winports\pthreads
-- conda unpack root: D:\sn\winports\ (pkgs, build, perl, tex-alt...)
-- 4d polytopes data (11 GB): D:\sn\winports\sage-data\reflexive_polytopes,
+- graphviz: D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\graphviz (PATH injected by activate.d)
+- MiKTeX: D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\tex-alt
+- pthreads-win32: D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\pthreads
+- conda unpack root: D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\ (pkgs, build, perl, tex-alt...)
+- 4d polytopes data (11 GB): D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\sage-data\reflexive_polytopes,
   pointed to by POLYTOPE_DATA_DIR in activate.d (no longer inside env\share).
 - MathJax: env\share\mathjax (23 MB), copied to doc html/_static/mathjax.
 
@@ -71,4 +71,4 @@ Machine: 4 GB RAM, Windows 10/11 x64, no WSL/Cygwin/MSYS2/MinGW, MSVC 2019 + cla
   gmp/flint/ntl/pari in the env).
 - Long tasks go to background jobs; on 4 GB at most 2 heavy processes.
 - Write docs/data to D:; keep the env small (externalise data to
-  D:\sn\winports\sage-data).
+  D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\sage-data).

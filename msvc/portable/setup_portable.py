@@ -48,11 +48,11 @@ PROJECT = "native Windows SageMath port (Sage 10.10)"
 # Default source locations on the current development machine.  Override them
 # with the --*-root options when preparing a bundle from another source tree.
 DEFAULT_SOURCE = {
-    "sage": r"D:\sn\sage-10.10",
+    "sage": r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10",
     "env": r"D:\Users\liyi\Documents\deepseek-harness\sagemath\native\miniforge3\envs\sage-dev",
-    "winports": r"D:\sn\winports",
-    "ports": r"D:\sn\singular-port",
-    "data": r"D:\sn\winports\sage-data",
+    "winports": r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports",
+    "ports": r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port",
+    "data": r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\sage-data",
 }
 
 # Bundle-relative layout defaults (relative to the bundle root).

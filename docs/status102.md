@@ -9,7 +9,7 @@
   (`\IfDocumentMetadataT`); the local MiKTeX kernel is older and
   `french.ldf` aborted at line 124.  Added a local fallback in french.ldf:
   `\providecommand\IfDocumentMetadataT[1]{}` (kept the old-kernel template
-  path).  Patch script: `D:\sn\singular-port\patch_french_ldf.py`.
+  path).  Patch script: `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\patch_french_ldf.py`.
 
 ### Result
 - `python build_docs_batch.py pdf fr/tutorial` -> **ok**, produced

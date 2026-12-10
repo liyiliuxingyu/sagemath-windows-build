@@ -1,5 +1,5 @@
 import os
-root = r"D:\sn\sage-10.10\src\sage\libs\pari"
+root = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\libs\pari"
 for f in os.listdir(root):
     if not f.endswith((".pxd", ".pyx")):
         continue

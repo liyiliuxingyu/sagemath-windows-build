@@ -9,16 +9,16 @@ port patch `try: singular = Singular() except: singular = None`.
 ### Native Singular.exe (self-contained static build)
 - Upstream sources: the CLI program is `bin_PROGRAMS = Singular` with
   sources `tesths.cc` + `utils.cc` in
-  D:\sn\sage-10.10\subprojects\singular\Singular\.  (tesths.cc contains
+  D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\subprojects\singular\Singular\.  (tesths.cc contains
   the real `int main` of Singular: siInit, option parsing, REPL/yyparse.)
-- Build dir: D:\sn\singular-port\cli_build\
+- Build dir: D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\cli_build\
   scripts: build_cli_static.bat (first link), build_cli2.bat (patched
   fevoices), build_cli3.bat (patched cntrlc + install).
 - Compile (clang-cl, MSVC ABI, /MD /O1 /std:c++14 /W0):
   /FI compat.h /FI intrin.h /FI string.h /DSING_NDEBUG /DOM_NDEBUG
   /DLIBSINGULAR /DHAVE_RINGS /DHAVE_PLURAL /DHAVE_SHIFTBBA, includes:
   subprojects/singular ({,Singular,Singular/svd,kernel,libpolys,
-  libpolys/polys}), D:\sn\singular-port\{libpolys,include}, D:\sn\posixshim,
+  libpolys/polys}), D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\{libpolys,include}, D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\posixshim,
   env Library\include.
 - Link (static, self-contained exe): tesths.obj utils.obj xalloc_stubs.obj
   + dll_stage\libSingular.lib + dll_stage\libkernel.lib +
@@ -30,7 +30,7 @@ port patch `try: singular = Singular() except: singular = None`.
   cli_build\libSingular_cli.lib = dll_stage\libSingular.lib with
   fevoices.obj and cntrlc.obj replaced (see below).
 
-### Singular source patches (in D:\sn\sage-10.10\subprojects\singular)
+### Singular source patches (in D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\subprojects\singular)
 - Singular/tesths.cc: `extern "C" FILE* File_Log;` - fevoices.cc defines
   the variable with C linkage, the upstream declaration did not match.
 - Singular/fevoices.cc feInitStdin: on _WIN32 force `p->sw = BI_stdin` so

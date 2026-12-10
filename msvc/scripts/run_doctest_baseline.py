@@ -16,8 +16,8 @@ import subprocess
 import sys
 import time
 
-PORT = r"D:\sn\singular-port"
-SAGE_ROOT = r"D:\sn\sage-10.10"
+PORT = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port"
+SAGE_ROOT = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10"
 SRC = os.path.join(SAGE_ROOT, "src")
 STATE = os.path.join(PORT, "doctest_baseline_state.json")
 LOCK = os.path.join(PORT, "doctest_baseline.lock")

@@ -116,6 +116,26 @@ runs further before hitting a separate, deeper crash - see report).
   Remaining crash classes are documented above (NTL without exceptions,
   multiprocessing/shared-memory tests, Singular deep calls).
 
+
+### Final upstream suite sweep (3829/3829 files classified)
+- All 3829 test files under `src/sage` were classified by the resumable
+  per-file runner (`sage.doctest --serial`, append-only JSONL journal).
+- Final tally (mixed two-phase run): PASS 2327, FAIL 755, TIMEOUT 635,
+  ERROR 78, UNKNOWN 28, CRASH 2, CRASH? 4.
+- Caveat: the final accelerated sweep used up to 12 workers with a 30 s
+  per-file budget, so many heavy files are recorded as TIMEOUT and some
+  FAIL results are load-induced (earlier low-concurrency passes had
+  materially higher PASS rates). The raw per-file journal
+  (`dist/upstream_state4.jsonl`) and logs (`dist/upstream_logs*`) are kept
+  for re-classification with a low-concurrency run.
+- Fixed crash root causes during this work:
+  1. fpLLL default LLL crash in `algdep` -> NTL:LLL;
+  2. LLP64 `long` overflow in `LaurentPolynomial_mpair.__hash__` ->
+     `Py_ssize_t` + module rebuild;
+  3. post-migration GAP path failure -> `SAGE_GAP_ROOT`.
+  Remaining crash classes documented above (NTL without exceptions,
+  multiprocessing/shared-memory tests, Singular deep calls).
+
 ## 4. Known platform-specific test differences
 - LLP64: C `long` is 32 bit -> `# needs !32_bit` tests in `arith/long.pxd` fail.
 - m4rie / GF(2^e): `Matrix_gf2e_dense` disabled by default

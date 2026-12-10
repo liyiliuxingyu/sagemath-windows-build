@@ -1,4 +1,4 @@
-p = r"D:\sn\singular-port\t20_pdf_all.py"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\t20_pdf_all.py"
 t = open(p, encoding="utf-8").read()
 start = t.find("def main():")
 end = t.find(chr(10) + chr(10) + "if __name__")
@@ -16,7 +16,7 @@ new = '''def main():
         log("chunk: %s" % ", ".join(chunk))
         t0 = time.time()
         proc = subprocess.run(
-            [sys.executable, "-u", r"D:\sn\singular-port\build_docs_batch.py", "pdf"] + chunk,
+            [sys.executable, "-u", r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\build_docs_batch.py", "pdf"] + chunk,
             cwd=ROOT, text=True,
             stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         with open(LOG, "a", encoding="utf-8") as f:

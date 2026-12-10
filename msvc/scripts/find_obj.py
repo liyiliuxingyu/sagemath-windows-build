@@ -1,6 +1,6 @@
 import subprocess, glob, os
 vc = r'C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Auxiliary\Build\vcvars64.bat'
-objs = glob.glob(r'D:\sn\singular-port\Singular\obj\*.obj')
+objs = glob.glob(r'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\Singular\obj\*.obj')
 for o in objs:
     p = subprocess.run('call "' + vc + '" >nul 2>&1 && dumpbin /symbols "' + o + '"', shell=True, capture_output=True, text=True, errors='replace')
     out = p.stdout or ''

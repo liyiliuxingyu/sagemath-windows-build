@@ -10,7 +10,7 @@ def append(path, text):
         fh.write("\n" + text + "\n")
     print("appended:", os.path.basename(path))
 
-append(r"D:\sn\singular-port\HANDOFF.md", "- **轮7（STATUS 112，最终）**：T59 完成——doctest 基线 282 runs / 196 ok / 22 expected / 64 classified（分类见 T59_DOCTEST_CLASSIFICATION EN+zh）；能力矩阵 139/106/33/0；CI PASS（doctor+verify+check_final 115.7s）。任务板 **72/72 全部完成**（T51–T70），移植目标达成；残留缺陷与后续工作已记录（函数域/drinfeld 栈溢出、PARI 有限域 AV、若干数值/格式差异、givaro/linbox 等可选库）。")
+append(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\HANDOFF.md", "- **轮7（STATUS 112，最终）**：T59 完成——doctest 基线 282 runs / 196 ok / 22 expected / 64 classified（分类见 T59_DOCTEST_CLASSIFICATION EN+zh）；能力矩阵 139/106/33/0；CI PASS（doctor+verify+check_final 115.7s）。任务板 **72/72 全部完成**（T51–T70），移植目标达成；残留缺陷与后续工作已记录（函数域/drinfeld 栈溢出、PARI 有限域 AV、若干数值/格式差异、givaro/linbox 等可选库）。")
 
 tasks_en = """
 ### Status update: task board complete (round 7)
@@ -46,5 +46,5 @@ src/sage/structure、src/sage/rings 与 src/sage/matrix，并产出分类失败�
 - 编译型 GAP 包仍需逐包 MSVC 重建模块；
 - 全部手册带图重建为可选、机器时间密集的后续项。
 """
-append(r"D:\sn\singular-port\TASKS_REMAINING.en.md", tasks_en)
-append(r"D:\sn\singular-port\TASKS_REMAINING.md", tasks_zh)
+append(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\TASKS_REMAINING.en.md", tasks_en)
+append(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\TASKS_REMAINING.md", tasks_zh)

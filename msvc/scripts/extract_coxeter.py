@@ -1,8 +1,8 @@
 import os
 import tarfile
 
-src = r"D:\sn\winports\pkgs\coxeter3\coxeter3-1.1.spkg"
-dst = r"D:\sn\winports\pkgs\coxeter3\src"
+src = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\pkgs\coxeter3\coxeter3-1.1.spkg"
+dst = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\pkgs\coxeter3\src"
 os.makedirs(dst, exist_ok=True)
 if tarfile.is_tarfile(src):
     with tarfile.open(src, "r:*") as tar:

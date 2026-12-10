@@ -1,5 +1,5 @@
 import re
-p = r"D:\sn\winports\gap-msvc\gap_native.def"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\gap_native.def"
 t = open(p, encoding="ascii").read()
 bad = ["EXEC_STAT", "MarkBag", "ValGVar"]
 for b in bad:

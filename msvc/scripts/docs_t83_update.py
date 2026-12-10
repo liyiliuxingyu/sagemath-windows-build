@@ -62,15 +62,15 @@ givaro.lib，C++ 验收测试（Integer、ZRing<Integer>、Modular<Integer>）�
 生产级单库 1-3 天；FFLAS-FFPACK 3-7 天；LinBox 1-2 周。
 """
 
-append(r"D:\sn\singular-port\ENVIRONMENT.md", env_en)
-append(r"D:\sn\singular-port\ENVIRONMENT.zh-CN.md", env_zh)
+append(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\ENVIRONMENT.md", env_en)
+append(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\ENVIRONMENT.zh-CN.md", env_zh)
 
 port_en = """
 ### gftables post-processing
 
 After rebuilding libSingular / reinstalling the Sage build, run:
 
-    cmd /c D:\sn\singular-port\install_gftables.bat
+    cmd /c D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\install_gftables.bat
 
 or simply use run_verify.bat, which calls it before the checks.  If the tables
 are missing, GF(2^n) doctests abort with 0xC0000409 in factory/gfops.cc.
@@ -80,10 +80,10 @@ port_zh = """
 
 重建 libSingular / 重装 Sage 构建后，请运行：
 
-    cmd /c D:\sn\singular-port\install_gftables.bat
+    cmd /c D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\install_gftables.bat
 
 或直接使用 run_verify.bat（会在检查前自动调用）。若缺少这些表，GF(2^n) 的
 doctest 会在 factory/gfops.cc 处 0xC0000409 中止。
 """
-append(r"D:\sn\singular-port\PORT_BUILD.md", port_en)
-append(r"D:\sn\singular-port\PORT_BUILD.zh-CN.md", port_zh)
+append(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\PORT_BUILD.md", port_en)
+append(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\PORT_BUILD.zh-CN.md", port_zh)

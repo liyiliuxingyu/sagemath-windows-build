@@ -1,4 +1,4 @@
-p = r"D:\sn\winports\gap\runtime\opt\gap-4.16.1\lib\system.g"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap\runtime\opt\gap-4.16.1\lib\system.g"
 t = open(p, encoding="utf-8").read()
 old = '''    if IsBound(GAPInfo.SystemEnvironment.PATH) then
       j:= 1;

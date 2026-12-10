@@ -1,4 +1,4 @@
-p = r"D:\sn\winports\gap-msvc\src\error.c"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\src\error.c"
 lines = open(p, encoding="utf-8", errors="replace").read().split(chr(10))
 out = []
 i = 0

@@ -1,6 +1,6 @@
 import os, glob, json
-src = r"D:\sn\sage-10.10\src\sage"
-build = r"D:\sn\sage-10.10\build\cp312\src\sage"
+src = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage"
+build = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\build\cp312\src\sage"
 pyx = sorted(glob.glob(os.path.join(src, "**", "*.pyx"), recursive=True))
 pyd = set()
 for p in glob.glob(os.path.join(build, "**", "*.pyd"), recursive=True):
@@ -11,7 +11,7 @@ print("pyx:", len(pyx), "pyd:", len(glob.glob(os.path.join(build, "**", "*.pyd")
 for m in missing:
     print(" ", m)
 # features absent grouped
-info = json.load(open(r"D:\sn\singular-port\capability_matrix.json"))
+info = json.load(open(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\capability_matrix.json"))
 absent = sorted(set(info["absent"]))
 print("features:", info["count"], "present:", len(set(info["present"])), "absent:", len(absent))
 print("ABSENT:", ", ".join(absent))

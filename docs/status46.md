@@ -6,7 +6,7 @@
   "meson compile" even though the build tree is complete.  On this 4 GB
   machine that child stalled and blocked the import for >30 minutes.
 - env\etc\conda\activate.d\zz_offline_tools.bat now exports
-  MESONPY_EDITABLE_SKIP=D:\sn\sage-10.10\build\cp312, which makes the
+  MESONPY_EDITABLE_SKIP=D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\build\cp312, which makes the
   patched editable loader serve build/cp312/meson-info/intro-install_plan.json
   directly and never auto-rebuild.  Rebuilds are done explicitly with
   run_fullbuild.bat / reconfigure.bat.

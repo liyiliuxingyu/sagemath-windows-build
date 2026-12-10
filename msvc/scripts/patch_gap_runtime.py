@@ -8,7 +8,7 @@ that GAP prints when loading its library on the native-Windows (MSVC) build.
 import os
 import shutil
 
-GAP_RUNTIME = r"D:\sn\winports\gap\runtime\opt\gap-4.16.1"
+GAP_RUNTIME = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap\runtime\opt\gap-4.16.1"
 STREAMS = os.path.join(GAP_RUNTIME, "lib", "streams.gi")
 MARKER = "PORT: dummy binding for UNIXSelect"
 BLOCK = (

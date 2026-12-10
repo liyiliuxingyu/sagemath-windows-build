@@ -1,8 +1,8 @@
 import os
 import tarfile
 
-src = r"D:\sn\winports\pkgs\maxima\maxima-5.49.0.tar.gz"
-dst = r"D:\sn\winports\pkgs\maxima\src"
+src = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\pkgs\maxima\maxima-5.49.0.tar.gz"
+dst = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\pkgs\maxima\src"
 os.makedirs(dst, exist_ok=True)
 if not os.listdir(dst):
     with tarfile.open(src, "r:*") as tar:

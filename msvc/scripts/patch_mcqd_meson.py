@@ -1,4 +1,4 @@
-p = r"D:\sn\sage-10.10\src\sage\graphs\meson.build"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\graphs\meson.build"
 t = open(p, encoding="utf-8").read()
 old = """mcqd = disabler()
 mcqd = dependency('Mcqd', method: 'cmake', required: false, disabler: true)

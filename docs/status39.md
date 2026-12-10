@@ -5,7 +5,7 @@ All documentation of SageMath 10.10 was built natively on Windows:
 - inventories: 112 (81 reference sub-manuals + 31 main documents),
 - HTML: 112 documents plus the top-level pages; 115 index.html files in
   total, 4337 HTML/static files, ~434 MB,
-  output root: D:\sn\sage-10.10\build\cp312\src\doc\html
+  output root: D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\build\cp312\src\doc\html
   entry points: html\en\index.html (website / manual overview) and
   html\en\reference\index.html (reference manual front page).
 - All 81 reference manuals, including reference/combinat and the
@@ -27,13 +27,13 @@ All documentation of SageMath 10.10 was built natively on Windows:
   docs build, batch driver to avoid one Sage import per Meson target.)
 
 ### Build commands / logs
-- Full run: cmd /c D:\sn\singular-port\build_docs_full.bat
+- Full run: cmd /c D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\build_docs_full.bat
   (inventory + html of the wrapper) followed by
   build_docs_html2.bat (HTML stage with 8 documents per process because a
   20-document chunk reached ~1.4 GB RSS on the 4 GB machine),
   finish_docs.bat (failed-inventory rerun, reference_top, combinat HTML),
   rebuild_reftop.bat (final reference_top after the symlink patch).
-- Logs under D:\sn\singular-port\docs_build\: full2.log,
+- Logs under D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\docs_build\: full2.log,
   html_all2.log, finish.log, reftop.log, inventory_batch.log,
   html_batch.log, summary_final.txt, PROGRESS.md.
 

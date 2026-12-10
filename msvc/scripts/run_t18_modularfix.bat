@@ -1,6 +1,6 @@
 @echo off
-call "D:\sn\singular-port\env_sage_dev.bat" >nul
-set "PATH=D:\sn\winports\gap-msvc;%PATH%"
-cd /d D:\sn\sage-10.10
-sage -t --serial src/sage/misc/functional.py src/sage/misc/cachefunc.pyx > D:\sn\singular-port\t18_modularfix.log 2>&1
-echo MODFIX_RC=%ERRORLEVEL% >> D:\sn\singular-port\t18_modularfix.log
+call "D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\env_sage_dev.bat" >nul
+set "PATH=D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc;%PATH%"
+cd /d D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10
+sage -t --serial src/sage/misc/functional.py src/sage/misc/cachefunc.pyx > D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\t18_modularfix.log 2>&1
+echo MODFIX_RC=%ERRORLEVEL% >> D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\t18_modularfix.log

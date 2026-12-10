@@ -18,9 +18,9 @@ share 数据以及完整 GAP 4.16.1 运行时与可选包集合。
 
 ## 构建
 ### Python 工具链
-- CPython 3.13.17（`D:\sn\py313`）、CPython 3.14.11（`D:\sn\py314`），
+- CPython 3.13.17（`D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\py313`）、CPython 3.14.11（`D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\py314`），
   官方安装包，含头文件/导入库/pip；
-- 构建 venv：`D:\sn\venv313`、`D:\sn\venv314`。
+- 构建 venv：`D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\venv313`、`D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\venv314`。
 
 ### Python 依赖（每 ABI 独立）
 - numpy 2.5.5、scipy 1.18.1、gmpy2 2.3.2（Windows wheel）；
@@ -46,7 +46,7 @@ share 数据以及完整 GAP 4.16.1 运行时与可选包集合。
 4. `pari/paricast.h` 的 `coeff` 宏与 `NTL::coeff` 冲突；
    `src/sage/libs/ntl/ntlwrap_impl.h` 增加 `#undef coeff`；
 5. cypari2 2.2.9 源码需 MSVC 补丁（移除 `-v` 编译检查），并传
-   `-Dpari_prefix=.../Library -Dpari_datadir=D:\sn\pari-share`。
+   `-Dpari_prefix=.../Library -Dpari_datadir=D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\pari-share`。
 
 ## 验证（干净 venv、精简 PATH、无 SAGE_* 变量）
 对每个新 wheel 执行 `pip install --no-deps` 后：

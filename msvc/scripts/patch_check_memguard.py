@@ -1,4 +1,4 @@
-p = r"D:\sn\singular-port\check_final.py"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\check_final.py"
 t = open(p, encoding="utf-8").read()
 marker = "import os, subprocess, sys, json, time\nTIMEOUT"
 if marker in t and "_free_memory_gb" not in t:

@@ -1,4 +1,4 @@
-p = r"D:\sn\sage-10.10\src\sage_docbuild\conf.py"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage_docbuild\conf.py"
 lines = open(p, encoding="utf-8").read().split(chr(10))
 out = []
 i = 0

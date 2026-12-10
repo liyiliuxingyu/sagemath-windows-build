@@ -13,7 +13,7 @@ def append(path, text):
 env_en = """
 ### Japanese / Chinese PDF manuals (T64)
 
-- TinyTeX 1 (Windows) is installed at D:\\sn\\winports\\tinytex; tlmgr added
+- TinyTeX 1 (Windows) is installed at D:\\Users\\liyi\\Documents\\deepseek-harness\\sagemath\\sn\\winports\\tinytex; tlmgr added
   platex, uplatex, jsclasses, collection-langjapanese, collection-langchinese,
   collection-xetex, and gnu-freefont (FreeSerif/FreeSans/FreeMono).
 - latexmk_lite.py now supports pLaTeX/uLaTeX: with SAGE_LATEX_ENGINE=platex or
@@ -29,7 +29,7 @@ env_en = """
 env_zh = """
 ### 日语/中文 PDF 手册（T64）
 
-- 已安装 TinyTeX 1（Windows）到 D:\\sn\\winports\\tinytex；通过 tlmgr 安装 platex、
+- 已安装 TinyTeX 1（Windows）到 D:\\Users\\liyi\\Documents\\deepseek-harness\\sagemath\\sn\\winports\\tinytex；通过 tlmgr 安装 platex、
   uplatex、jsclasses、collection-langjapanese、collection-langchinese、
   collection-xetex、gnu-freefont（FreeSerif/FreeSans/FreeMono）。
 - latexmk_lite.py 已支持 pLaTeX/uLaTeX：设置 SAGE_LATEX_ENGINE=platex 或 uplatex 时
@@ -59,7 +59,7 @@ gnu-freefont）PDF 手册，使用随附的 TinyTeX；工具链见 ENVIRONMENT.m
 带图指令的全部手册构建仍是机器时间密集的可选步骤。
 """
 
-append(r"D:\sn\singular-port\ENVIRONMENT.md", env_en)
-append(r"D:\sn\singular-port\ENVIRONMENT.zh-CN.md", env_zh)
-append(r"D:\sn\singular-port\LIMITATIONS.md", lim_en)
-append(r"D:\sn\singular-port\LIMITATIONS.zh-CN.md", lim_zh)
+append(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\ENVIRONMENT.md", env_en)
+append(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\ENVIRONMENT.zh-CN.md", env_zh)
+append(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\LIMITATIONS.md", lim_en)
+append(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\LIMITATIONS.zh-CN.md", lim_zh)

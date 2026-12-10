@@ -2,8 +2,8 @@
 
 ### T62 GAP dynamic loading (implemented, limited by package binaries)
 - GAP 4.16.1 source downloaded from GitHub (606 MB release tarball) to
-  `D:\sn\winports\gsrc\gap-4.16.1`.
-- Patched `D:\sn\winports\gap-msvc\src\modules.c`: `SyLoadModule` now has a
+  `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gsrc\gap-4.16.1`.
+- Patched `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\src\modules.c`: `SyLoadModule` now has a
   `_WIN32` branch using `LoadLibraryA` + `GetProcAddress('Init__Dynamic')`;
   the `HAVE_DLOPEN` guards in `FuncIS_LOADABLE_DYN`, `FuncLOAD_DYN` and the
   workspace loader also accept `_WIN32`.

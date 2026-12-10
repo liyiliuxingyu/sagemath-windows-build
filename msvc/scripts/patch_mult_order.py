@@ -1,4 +1,4 @@
-p = r"D:\sn\sage-10.10\src\sage\rings\finite_rings\integer_mod.pyx"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\rings\finite_rings\integer_mod.pyx"
 t = open(p, encoding="utf-8").read()
 old = """        try:
             return sage.rings.integer.Integer(self.__pari__().znorder())

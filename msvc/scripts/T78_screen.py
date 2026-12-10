@@ -57,7 +57,7 @@ for n in conda_names:
                        'platforms': d.get('conda_platforms'), 'win_count': len(win),
                        'win_latest': win[-3:], 'license': (d.get('license') or '')[:60]}
 
-with open(r'D:\sn\singular-port\T78_screen.json', 'w', encoding='utf-8') as fh:
+with open(r'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\T78_screen.json', 'w', encoding='utf-8') as fh:
     json.dump(res, fh, indent=1)
 
 print('=== PyPI ===')

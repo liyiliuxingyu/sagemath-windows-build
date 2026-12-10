@@ -8,7 +8,7 @@ for l in out.splitlines():
     m = re.match(r'\s*\d+\s+[0-9A-Fa-f]+\s+[0-9A-Fa-f]+\s+(\w+)\s*$', l)
     if m: names.append(m.group(1))
 print('exports:', len(names))
-with open(r'D:\sn\singular-port\m4ri.def', 'w') as f:
+with open(r'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\m4ri.def', 'w') as f:
     f.write('LIBRARY m4ri-2\nEXPORTS\n')
     for n in names: f.write('    ' + n + '\n')
 print('def written')

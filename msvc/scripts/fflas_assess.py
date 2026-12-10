@@ -1,5 +1,5 @@
 import os
-base = r"D:\sn\winports\linalg-src"
+base = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\linalg-src"
 for pkg in ("fflas-ffpack-2.5.0", "linbox-1.7.0"):
     root = os.path.join(base, pkg)
     counts = {}

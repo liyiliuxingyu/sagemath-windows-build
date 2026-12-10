@@ -1,4 +1,4 @@
-p = r"D:\sn\winports\conpty.py"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\conpty.py"
 t = open(p, encoding="utf-8").read()
 if "class PROCESS_INFORMATION" not in t:
     t = t.replace("_k32.CreateProcessW.argtypes = [", """class PROCESS_INFORMATION(ctypes.Structure):

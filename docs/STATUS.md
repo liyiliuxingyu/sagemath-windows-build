@@ -1,6 +1,6 @@
 # Sage native-Windows port - FINAL STATUS (2026-12-03, turn 17)
 
-Workspace: D:\sn\singular-port (artifacts), D:\sn\sage-10.10 (Sage source/build)
+Workspace: D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port (artifacts), D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10 (Sage source/build)
 Environment: conda env native\miniforge3\envs\sage-dev (Python 3.12, MSVC 2019 BuildTools,
 clang-cl 19 for the Singular port). No WSL/Cygwin/MSYS2/MinGW used.
 
@@ -10,10 +10,10 @@ All Singular 4.4.0 components compile natively (clang-cl 19, MSVC ABI, /MD):
 - libpolys (57 sources), kernel (71), Singular interpreter (50), resources (4),
   factory (prebuilt by Sage meson/MSVC)
 - linked into a single shared library:
-  D:\sn\singular-port\install\lib\libSingular.dll (~4.5 MB, ~10.7k exports)
+  D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\install\lib\libSingular.dll (~4.5 MB, ~10.7k exports)
   (single shared interpreter state; static-lib multi-copy state bug fixed)
 - runtime DLL copied to the conda env Library\bin
-- Singular LIB files/gftables under D:\sn\singular-port\install\share
+- Singular LIB files/gftables under D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\install\share
 - Sage integration via src/meson.build (singular dependency, -DSINGULAR_DLL_IMPORT)
 - verified: std, slimgb, groebner_basis, primdecGTZ, elim, quotient rings,
   ideals, number field orders/class groups, elliptic curves
@@ -77,7 +77,7 @@ Fixes that unblocked the full build:
   (final_rebuild.bat regenerates exports.def, links libSingular.dll,
    copies it to env Library/bin and relinks affected Cython modules)
 - Sage: python -m mesonbuild.mesonmain compile -C build/cp312 -j 1
-- Tests/logs: D:\sn\singular-port\test_*.py / run_*.bat / *.log
+- Tests/logs: D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\test_*.py / run_*.bat / *.log
 
 
 ## 6. Verification (2026-12-03, turn 18)
@@ -344,7 +344,7 @@ meataxe/mtx (needs the MeatAxe sources; header-only detection macro
 Downloaded 4ti2 master source and built it natively with MSVC:
 - 90 objects: 66 groebner library sources + 10 program mains + zsolve
   library/main + util + 4ti2 common;
-- MSVC compatibility layer in `D:\sn\winports\build\4ti2\compat`:
+- MSVC compatibility layer in `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\build\4ti2\compat`:
   `unistd.h`, `sys/time.h`, `sys/times.h`, a `getopt.h`/`getopt.c`
   implementation (getopt + getopt_long) and an `asprintf` shim;
 - `4ti2_config.h` with GMP/version macros;
@@ -823,10 +823,10 @@ results (False for UNSAT, model for SAT).
 ## 27. P2: gfan 0.6.2 native MSVC build - DONE (2026-12-04)
 
 Native gfan.exe built with MSVC 2019 from gfan 0.6.2
-(D:\sn\winports\pkgs\gfan_ex\gfan0.6.2), installed in the conda env.
+(D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\pkgs\gfan_ex\gfan0.6.2), installed in the conda env.
 
 ### Build
-- Build dir: D:\sn\winports\build\gfan\ (build.bat = full compile,
+- Build dir: D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\build\gfan\ (build.bat = full compile,
   build_link.bat = link).
 - Object list = Makefile CATSOBJECTS (103) + APPOBJECTS (103) +
   polynomialgcd + symmetrictraversal = 207 sources (objlist.txt),
@@ -843,7 +843,7 @@ Native gfan.exe built with MSVC 2019 from gfan 0.6.2
 - Link: link /OUT:gfan.exe /STACK:268435456 /SUBSYSTEM:CONSOLE
   obj\*.obj gmp.lib cddgmp.lib -> 1.68 MB.
 
-### Compatibility layer (D:\sn\winports\build\gfan)
+### Compatibility layer (D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\build\gfan)
 - msvc_compat.h: empty __attribute__, __restrict__ -> __restrict,
   __extension__, __inline__; pre-includes <cmath> (gfan log.h defines
   macros log0..log3 which otherwise break the log2/log1p declarations
@@ -853,7 +853,7 @@ Native gfan.exe built with MSVC 2019 from gfan 0.6.2
   #include "cdd.h" resolves against lib-src).
 - 4ti2 compat POSIX headers (unistd.h etc.).
 
-### Source patches (D:\sn\winports\pkgs\gfan_ex\gfan0.6.2\src)
+### Source patches (D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\pkgs\gfan_ex\gfan0.6.2\src)
 - vektor.h: typedef signed long int int64 -> typedef long long int64
   (LLP64: long is 32-bit on Windows; the immediate encoding of the gfan
   Integer class needs 64 bits).
@@ -896,10 +896,10 @@ Native gfan.exe built with MSVC 2019 from gfan 0.6.2
 
 Native count.exe / integrate.exe / latte-maximize.exe / latte-minimize.exe
 built with MSVC 2019 from LattE integrale 1.7.6
-(D:\sn\winports\pkgs\latte_ex\latte-int-1.7.6), installed in the env.
+(D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\pkgs\latte_ex\latte-int-1.7.6), installed in the env.
 
 ### Build
-- Build dir: D:\sn\winports\build\latte\ (objmap.txt, build.bat =
+- Build dir: D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\build\latte\ (objmap.txt, build.bat =
   compile, link.bat = link).
 - 55 liblatte sources compiled (from code/latte/Makefile.am
   liblatte_la_SOURCES with the optional groups disabled: no LIDIA, no
@@ -919,7 +919,7 @@ built with MSVC 2019 from LattE integrale 1.7.6
   REDCHECK_PATH="redcheck_gmp", INSTALLPREFIX, MAPLE_SCRIPT_DIR,
   HAVE_STD_SHARED_PTR).
 
-### Windows port files (D:\sn\winports\build\latte)
+### Windows port files (D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\build\latte)
 - latte_system_win.cpp: shell_quote uses cmd.exe double quotes;
   system_with_error_check; rename; temporary-directory handling via
   GetTempPath/_mkdir; gnulib progname replacement (program_name /
@@ -977,10 +977,10 @@ built with MSVC 2019 from LattE integrale 1.7.6
 ## 29. P2: msolve 0.9.5 native MSVC build - DONE (2026-12-04)
 
 msolve.exe built with MSVC 2019 from msolve 0.9.5
-(D:\sn\winports\pkgs\msolve_ex\msolve-0.9.5).
+(D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\pkgs\msolve_ex\msolve-0.9.5).
 
 ### Build
-- Build dir: D:\sn\winports\build\msolve\ (msvc_compat.h,
+- Build dir: D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\build\msolve\ (msvc_compat.h,
   msolve_win_port.c, compat\sys\time.h, fullbuild.bat, build_link.bat,
   cleanbuild.bat).
 - 4 unity TUs (usolve.c, fglm_core.c, gb.c, main.c) plus the port file
@@ -1000,7 +1000,7 @@ msolve.exe built with MSVC 2019 from msolve 0.9.5
   _O_BINARY) so that '-h' output has no \r\n.
 
 ### Runtime patches
-- D:\sn\winports\build\4ti2\compat\getopt.c: reset nextchar = 1 for
+- D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\build\4ti2\compat\getopt.c: reset nextchar = 1 for
   separated short-option arguments (msolve -P 1 used to misparse).
 - 4ti2-compat gettimeofday had 1-second resolution, which made the
   adaptive GB loop double nbdoit until prdone % nbdoit divided by
@@ -1026,7 +1026,7 @@ Sage 10.10's optional 'tdlib' spkg is the renamed treedec library
 (src/sage/graphs/graph_decompositions/meson.build:
 cpp.has_header('treedec/combinations.hpp') then declare_dependency()).
 
-- Extracted treedec-0.9.3 into D:\sn\winports\pkgs\tdlib_ex\treedec-0.9.3
+- Extracted treedec-0.9.3 into D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\pkgs\tdlib_ex\treedec-0.9.3
   (no compilation needed).
 - Installed all 88 headers (.hpp/.h, preserving bits/, impl/,
   applications/) into env Library\include\treedec.
@@ -1057,8 +1057,8 @@ cpp.has_header('treedec/combinations.hpp') then declare_dependency()).
 Sage 10.10's PPL support is: PPL 1.2 (C++ library) + pplpy 0.9.0
 (the Python wrapper Sage actually imports).  Both built natively.
 
-### PPL 1.2 static library (D:\sn\winports\build\ppl)
-- Sources: D:\sn\winports\pkgs\ppl_ex\ppl-1.2 (71 src/*.cc).
+### PPL 1.2 static library (D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\build\ppl)
+- Sources: D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\pkgs\ppl_ex\ppl-1.2 (71 src/*.cc).
 - Hand-written include\ppl-config.h (MSVC x64 + GMP 6.3 values:
   PPL_GMP_INTEGERS, PPL_COEFFICIENT_TYPE mpz_class, sizes, no FPU control,
   no weak attributes, PPL_NDEBUG), generated include\version.hh from
@@ -1086,7 +1086,7 @@ Sage 10.10's PPL support is: PPL 1.2 (C++ library) + pplpy 0.9.0
   construction/printing, generators, MIP_Problem - works.
 
 ### pplpy 0.9.0 (env site-packages)
-- Source: D:\sn\winports\pkgs\pplpy_ex\pplpy-0.9.0, built with
+- Source: D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\pkgs\pplpy_ex\pplpy-0.9.0, built with
   'python -m pip install --no-build-isolation --no-deps .' using
   meson-python (Sage's own meson/ninja are used).
 - meson.build patches for the native build:
@@ -1141,7 +1141,7 @@ The source tree was missing the doc builder and package metadata:
 src/sage_docbuild/ and pkgs/sage-docbuild/ were empty, and
 build/sage_bootstrap, build/pkgs, build/bin did not exist.  All of them
 were restored from the official PyPI sdist sagemath-10.10.tar.gz
-(extracted under D:\sn\singular-port\_docsrecon_tmp\sdist).
+(extracted under D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\_docsrecon_tmp\sdist).
 After restoring, the Meson build dir was reconfigured with
   python -m mesonbuild.mesonmain setup --reconfigure build/cp312 -Dbuild-docs=true
 which now generates 309 doc-* targets (doc-inventory-*, doc-html-*,
@@ -1172,7 +1172,7 @@ inventories the 'undefined label' warnings are fatal via ABORT_ON_ERROR.)
 ### Verified result
 - python src/build-docs.py --use-cdns --no-prune-empty-dirs -S=-Q en/tutorial html
   -> DOCBUILD=0, 27 HTML pages in
-  D:\sn\sage-10.10\build\cp312\src\doc\html\en\tutorial
+  D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\build\cp312\src\doc\html\en\tutorial
   (index.html, afterword.html, appendix.html, bibliography.html,
   genindex*.html, _sources/_static, ...).
 - The Meson doc targets are generated and can be used for a full build:
@@ -1195,8 +1195,8 @@ inventories the 'undefined label' warnings are fatal via ABORT_ON_ERROR.)
 
 ## 33. Final integrated verification - ALL PASSED (2026-12-04)
 
-Script: D:\sn\singular-port\final_verify.py (driver
-run_final_verify.bat); full log D:\sn\singular-port\final_verify.log.
+Script: D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\final_verify.py (driver
+run_final_verify.bat); full log D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\final_verify.log.
 All checks PASS, process exit code 0:
 
 - Basic: QQ arithmetic, AA sqrt, factor, multivariate Groebner over QQ
@@ -1235,16 +1235,16 @@ port patch `try: singular = Singular() except: singular = None`.
 ### Native Singular.exe (self-contained static build)
 - Upstream sources: the CLI program is `bin_PROGRAMS = Singular` with
   sources `tesths.cc` + `utils.cc` in
-  D:\sn\sage-10.10\subprojects\singular\Singular\.  (tesths.cc contains
+  D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\subprojects\singular\Singular\.  (tesths.cc contains
   the real `int main` of Singular: siInit, option parsing, REPL/yyparse.)
-- Build dir: D:\sn\singular-port\cli_build\
+- Build dir: D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\cli_build\
   scripts: build_cli_static.bat (first link), build_cli2.bat (patched
   fevoices), build_cli3.bat (patched cntrlc + install).
 - Compile (clang-cl, MSVC ABI, /MD /O1 /std:c++14 /W0):
   /FI compat.h /FI intrin.h /FI string.h /DSING_NDEBUG /DOM_NDEBUG
   /DLIBSINGULAR /DHAVE_RINGS /DHAVE_PLURAL /DHAVE_SHIFTBBA, includes:
   subprojects/singular ({,Singular,Singular/svd,kernel,libpolys,
-  libpolys/polys}), D:\sn\singular-port\{libpolys,include}, D:\sn\posixshim,
+  libpolys/polys}), D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\{libpolys,include}, D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\posixshim,
   env Library\include.
 - Link (static, self-contained exe): tesths.obj utils.obj xalloc_stubs.obj
   + dll_stage\libSingular.lib + dll_stage\libkernel.lib +
@@ -1256,7 +1256,7 @@ port patch `try: singular = Singular() except: singular = None`.
   cli_build\libSingular_cli.lib = dll_stage\libSingular.lib with
   fevoices.obj and cntrlc.obj replaced (see below).
 
-### Singular source patches (in D:\sn\sage-10.10\subprojects\singular)
+### Singular source patches (in D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\subprojects\singular)
 - Singular/tesths.cc: `extern "C" FILE* File_Log;` - fevoices.cc defines
   the variable with C linkage, the upstream declaration did not match.
 - Singular/fevoices.cc feInitStdin: on _WIN32 force `p->sw = BI_stdin` so
@@ -1327,7 +1327,7 @@ before importing anything test-related (the doctest worker never starts).
 This is an upstream design limitation, not a regression of this port.
 
 ### Replacement: extended functional regression script
-D:\sn\singular-port\final_verify.py (driver run_final_verify.bat) was
+D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\final_verify.py (driver run_final_verify.bat) was
 extended with checks that mirror the doctests which matter for the new
 features (the script asserts truthiness of every check now, and failures are
 collected in a list so all checks run):
@@ -1346,7 +1346,7 @@ collected in a list so all checks run):
 
 Result: ALL CHECKS PASSED (exit code 0) after the Step 1 changes
 (expect.py WindowsSpawn, point_configuration TOPCOM fallback, all.py
-sage_globals, Singular CLI).  Log: D:\sn\singular-port\final_verify.log.
+sage_globals, Singular CLI).  Log: D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\final_verify.log.
 
 ### Doctest-related documentation
 - Sage doctest command not usable on Windows: use custom scripts (this is
@@ -1358,9 +1358,9 @@ sage_globals, Singular CLI).  Log: D:\sn\singular-port\final_verify.log.
 ## 36. Full documentation build - state record (finished; final results in section 39)
 
 Started: 2026-12-05 09:1x (job pwsh-5b3f12d4519a4fab).
-Script: cmd /c D:\sn\singular-port\build_docs_full.bat
-Detail/progress: D:\sn\singular-port\docs_build\PROGRESS.md and
-D:\sn\singular-port\docs_build\full2.log.
+Script: cmd /c D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\build_docs_full.bat
+Detail/progress: D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\docs_build\PROGRESS.md and
+D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\docs_build\full2.log.
 
 Batched driver: build_docs_batch.py builds up to 40 documents per Python
 process (one Sage import per chunk), build_docs_master.py runs the chunks;
@@ -1369,7 +1369,7 @@ document is built by the official src/build-docs.py driver with
 --use-cdns --no-prune-empty-dirs --no-plot --keep-going.
 Order: inventory for reference sub-manuals (81), inventory for main
 documents (31), HTML for reference, HTML for main.
-Output: D:\sn\sage-10.10\build\cp312\src\doc\{inventory,html}.
+Output: D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\build\cp312\src\doc\{inventory,html}.
 
 Early progress: reference/references, reference/spkg, reference/manifolds
 (with --no-plot), reference/algebras inventories OK (~60-90 s each after
@@ -1386,7 +1386,7 @@ files (e.g. examples/cube_2.dat) produced "error while reading point
 configuration" and exit code 1.
 
 The bug was in the libgmpxx replacement used by the port:
-D:\sn\winports\build\topcom\win_gmpxx_stream.cpp defined
+D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\build\topcom\win_gmpxx_stream.cpp defined
     operator>>(std::istream&, mpq_ptr)
 as
     std::string s; i >> s; mpq_set_str(q, s.c_str(), 10);
@@ -1398,7 +1398,7 @@ stream state was left in a way that made Vector::read/Matrix::read fail.
 columns was read as 1 column before the fix.)
 
 ### Fix
-- Rewrote D:\sn\winports\build\topcom\win_gmpxx_stream.cpp: the
+- Rewrote D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\build\topcom\win_gmpxx_stream.cpp: the
   extraction operators now parse the numeric token character by character
   (optional sign, digits, optional '/denominator' for mpq, optional token
   for mpf) and stop exactly at the delimiter, leaving it for the next
@@ -1407,7 +1407,7 @@ columns was read as 1 column before the fix.)
   (cl /nologo /c /O2 /MD /EHsc /I <env>\Library\include win_gmpxx_stream.cpp
   /Fo"objs\win_stream.obj").
 - Relinked all TOPCOM programs
-  (D:\sn\winports\build\topcom\relink_all.bat): for every src\*.cc with a
+  (D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\build\topcom\relink_all.bat): for every src\*.cc with a
   mains\*.obj, link /STACK:268435456 bin\<prog>.exe mains\<prog>.obj
   objs\*.obj gmp.lib gmpxx.lib cddgmp.lib  -> 60/60 programs linked.
 - Installed the 60 exes into the conda env Library\bin.
@@ -1457,9 +1457,9 @@ document (~2-4 min Sage import each):
   reference sub-manuals, inventory for the 31 main documents, then HTML for
   both groups (chunk sizes 40 for inventory, 20 for HTML).
 Flags per document: --use-cdns --no-prune-empty-dirs --no-plot --keep-going.
-Logs and resume instructions: D:\sn\singular-port\docs_build\PROGRESS.md,
+Logs and resume instructions: D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\docs_build\PROGRESS.md,
 full2.log, inventory_batch.log, html_batch.log. Output:
-D:\sn\sage-10.10\build\cp312\src\doc\{inventory,html}.
+D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\build\cp312\src\doc\{inventory,html}.
 
 ### Windows portability patches needed by the docs build
 - sage_docbuild/builders.py get_module_docstring_title: some modules on this
@@ -1504,7 +1504,7 @@ pass, collect final statistics and replace this section.
 - HTML stage started; it was restarted with 8 documents per process
   (build_docs_html.bat, logs docs_build/html_all.log) to keep memory bounded
   on the 4 GB machine (a 20-document chunk reached ~1.4 GB RSS).
-- Rerun helper for failed documents: D:\sn\singular-port\rerun_failed_docs.py
+- Rerun helper for failed documents: D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\rerun_failed_docs.py
   + rerun_failed_docs.bat (parses FAIL lines from the batch logs).
 
 ### Update 2026-12-05 12:05 - HTML stage details
@@ -1526,7 +1526,7 @@ All documentation of SageMath 10.10 was built natively on Windows:
 - inventories: 112 (81 reference sub-manuals + 31 main documents),
 - HTML: 112 documents plus the top-level pages; 115 index.html files in
   total, 4337 HTML/static files, ~434 MB,
-  output root: D:\sn\sage-10.10\build\cp312\src\doc\html
+  output root: D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\build\cp312\src\doc\html
   entry points: html\en\index.html (website / manual overview) and
   html\en\reference\index.html (reference manual front page).
 - All 81 reference manuals, including reference/combinat and the
@@ -1548,13 +1548,13 @@ All documentation of SageMath 10.10 was built natively on Windows:
   docs build, batch driver to avoid one Sage import per Meson target.)
 
 ### Build commands / logs
-- Full run: cmd /c D:\sn\singular-port\build_docs_full.bat
+- Full run: cmd /c D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\build_docs_full.bat
   (inventory + html of the wrapper) followed by
   build_docs_html2.bat (HTML stage with 8 documents per process because a
   20-document chunk reached ~1.4 GB RSS on the 4 GB machine),
   finish_docs.bat (failed-inventory rerun, reference_top, combinat HTML),
   rebuild_reftop.bat (final reference_top after the symlink patch).
-- Logs under D:\sn\singular-port\docs_build\: full2.log,
+- Logs under D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\docs_build\: full2.log,
   html_all2.log, finish.log, reftop.log, inventory_batch.log,
   html_batch.log, summary_final.txt, PROGRESS.md.
 
@@ -1575,9 +1575,9 @@ All documentation of SageMath 10.10 was built natively on Windows:
 ### 40.1 graphviz dot
 - Portable Graphviz was assembled without conda/mamba: the conda-forge
   `graphviz` package and its runtime dependency closure were downloaded as
-  `.conda` files and unpacked into D:\sn\winports\graphviz (a standalone
-  prefix; see D:\sn\singular-port\conda_fetch.py).
-- D:\sn\winports\graphviz\Library\bin is added to PATH by the env
+  `.conda` files and unpacked into D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\graphviz (a standalone
+  prefix; see D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\conda_fetch.py).
+- D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\graphviz\Library\bin is added to PATH by the env
   activation hook env\etc\conda\activate.d\zz_offline_tools.bat.
 - Verified: `dot -V`; rendering of SVG/PNG/PDF test graphs works;
   `sage.features.graphviz.dot().is_present()` returns True.
@@ -1586,7 +1586,7 @@ All documentation of SageMath 10.10 was built natively on Windows:
 - MathJax 3 assets were taken from the PyPI wheel
   `sphinx-mathjax-offline-0.0.2` (106 files, including 23 font files) and
   installed into <env>\share\mathjax, which is the default MATHJAX_DIR.
-- `D:\sn\singular-port\offline_mathjax.py` copies that tree to
+- `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\offline_mathjax.py` copies that tree to
   <docs>/html/_static/mathjax and rewrites every HTML page to use a
   depth-relative local path.  Result: 1402 pages rewritten; 0 pages still
   reference the jsdelivr MathJax CDN; 3947 pages scanned.
@@ -1596,7 +1596,7 @@ All documentation of SageMath 10.10 was built natively on Windows:
 ### 40.3 Minimal LaTeX (MiKTeX portable) and PDF docs
 - A complete minimal LaTeX toolchain is available from the conda-forge
   `miktex` package (MiKTeX 24.4 Portable), unpacked into
-  D:\sn\winports\tex-alt; the engine directory
+  D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\tex-alt; the engine directory
   ...\Library\miktex\texmfs\install\miktex\bin\x64 is on PATH via
   zz_offline_tools.bat.  It provides pdflatex/lualatex/xelatex, dvipng,
   bibtex, makeindex, kpsewhich etc.
@@ -1604,7 +1604,7 @@ All documentation of SageMath 10.10 was built natively on Windows:
   (https://mirrors.tuna.tsinghua.edu.cn/CTAN/systems/win32/miktex/tm/packages/),
   configured with initexmf.
 - latexmk and xindy are Perl scripts and are not available; the port uses
-  D:\sn\winports\tex-alt\bin\latexmk_lite.py (a Python driver that runs
+  D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\tex-alt\bin\latexmk_lite.py (a Python driver that runs
   the needed engine passes plus makeindex) and sage_docbuild/builders.py was
   patched so that DocBuilder.pdf() uses it on Windows.
 - Latex engine: sage_docbuild/conf.py now honours SAGE_LATEX_ENGINE
@@ -1626,7 +1626,7 @@ All documentation of SageMath 10.10 was built natively on Windows:
   - sage/cli/__init__.py: `sage -t` / `sage --test` now dispatches to
     `sage.doctest` (adding --serial unless --parallel was requested), which
     re-enables the familiar `sage -t` command on Windows.
-- Verified: `sage -t D:\sn\singular-port\doctest_demo.py` -> 3 tests,
+- Verified: `sage -t D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\doctest_demo.py` -> 3 tests,
   all passed, exit 0; `sage -t src/sage/geometry/polyhedron/ppl_lattice_polytope.py`
   ran 176 tests (18 failures, see below).
 - Known limitations of the serial forker: no per-file timeout, no
@@ -1641,11 +1641,11 @@ All documentation of SageMath 10.10 was built natively on Windows:
 ### 40.5 glucose-syrup (pthread support)
 - POSIX threads for MSVC were taken from the conda-forge `pthreads-win32`
   package (pthread.h + pthread.lib + pthreadVSE2.dll), unpacked into
-  D:\sn\winports\pthreads.
-- Source patches in D:\sn\winports\pkgs\glucose_ex\glucose-syrup-4.1:
+  D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\pthreads.
+- Source patches in D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\pkgs\glucose_ex\glucose-syrup-4.1:
   parallel/Main.cc guards the POSIX rlimit/setrlimit block with #ifndef
   _WIN32; parallel/MultiSolvers.cc gains a Windows cpuTime() using clock().
-- Built with MSVC (D:\sn\winports\build\glucose\syrup\build_syrup.bat)
+- Built with MSVC (D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\build\glucose\syrup\build_syrup.bat)
   into glucose-syrup.exe (130 KB), installed into <env>\Library\bin
   together with pthreadVSE2.dll.
 - Verified: SAT instance -> `s SATISFIABLE` (exit code 10, model correct),
@@ -1664,7 +1664,7 @@ All documentation of SageMath 10.10 was built natively on Windows:
 - polytopes_db_4d-1.0.spkg (9.24 GB, tar.bz2) was downloaded from
   https://mirrors.aliyun.com/sagemath/spkg/huge/polytopes_db_4d-1.0.spkg and
   extracted (18 000 members, 10.8 GB) into
-  D:\sn\winports\pkgs\polytopes_4d_extract.
+  D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\pkgs\polytopes_4d_extract.
 - Its spkg-install copies src/* into $SAGE_SHARE/reflexive_polytopes; the
   Hodge4d directory (all.d000h0?? files) was copied to
   <env>\share\reflexive_polytopes\Hodge4d, next to the existing Full2d/
@@ -1744,7 +1744,7 @@ All documentation of SageMath 10.10 was built natively on Windows:
   module still wins where it is built).
 - Verified (activated sage-dev env): imports, restore_cwd, redirection
   (single and reusable with close=False), and sage.misc.cython imports OK.
-  Evidence: D:\sn\singular-port\test_t06.py, t06_t07_tests.log.
+  Evidence: D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\test_t06.py, t06_t07_tests.log.
 
 ### T07 process fallback - DONE
 - sage/interfaces/process.pyx is POSIX-only (fork/pselect) and skipped on
@@ -1779,7 +1779,7 @@ All documentation of SageMath 10.10 was built natively on Windows:
 
 ### Workflow note: adding a pure-Python fallback for a Cython module
 1. Add the .py file to the directory's meson.build install_sources list.
-2. Run meson setup --reconfigure build/cp312 (see D:\sn\singular-port\reconfigure.bat)
+2. Run meson setup --reconfigure build/cp312 (see D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\reconfigure.bat)
    and then meson compile -C build/cp312 -j 1.
 3. The meson-python editable finder reads
    build/cp312/meson-info/intro-install_plan.json, so the new .py file becomes
@@ -1813,9 +1813,9 @@ Reconfigure currently regenerates all 1666 targets (~5-8 minutes on this machine
 ### T31 4d polytopes data externalized - DONE
 - The 11 GB reflexive polytopes data was moved from
   <env>\\share\\reflexive_polytopes to
-  D:\\sn\\winports\\sage-data\\reflexive_polytopes (same-volume move, fast).
+  D:\\Users\\liyi\\Documents\\deepseek-harness\\sagemath\\sn\\winports\\sage-data\\reflexive_polytopes (same-volume move, fast).
 - env\\etc\\conda\\activate.d\\zz_offline_tools.bat now exports
-  POLYTOPE_DATA_DIR=D:\\sn\\winports\\sage-data\\reflexive_polytopes, which is
+  POLYTOPE_DATA_DIR=D:\\Users\\liyi\\Documents\\deepseek-harness\\sagemath\\sn\\winports\\sage-data\\reflexive_polytopes, which is
   exactly the override sage.features.databases uses.
 - Verified after the move: polytopes_db True, polytopes_db_4d True,
   PALPreader(2) returns 16 polygons, Reflexive4dHodge(1,101) works.
@@ -1842,7 +1842,7 @@ Reconfigure currently regenerates all 1666 targets (~5-8 minutes on this machine
     commands before argparse:
       -t/--test (serial doctests, as before), --docbuild/-docbuild,
       -sh/--sh (run a command or start COMSPEC with the Sage environment),
-      -b/--build (runs D:\\sn\\singular-port\\run_fullbuild.bat),
+      -b/--build (runs D:\\Users\\liyi\\Documents\\deepseek-harness\\sagemath\\sn\\singular-port\\run_fullbuild.bat),
       -pip/--pip, -i/--install (friendly "not supported" message, exit 1),
       --upgrade (same), --package (list is implemented, other subcommands not);
   - the --help output has an epilog listing all compatibility commands.
@@ -1879,7 +1879,7 @@ Reconfigure currently regenerates all 1666 targets (~5-8 minutes on this machine
 ## 45. Task-board execution: T20 started, T27 done (2026-12-05)
 
 ### T20 full PDF documentation build - STARTED (long running)
-- Driver: D:\sn\singular-port\t20_pdf_all.py + run_t20.bat.
+- Driver: D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\t20_pdf_all.py + run_t20.bat.
   It reads docs_build/list_main.txt and list_ref.txt (111 manuals, excluding
   reference_top), skips manuals whose PDF already exists at
   <doc>/pdf/<doc path>/<basename>.pdf, and builds the rest in chunks of 6
@@ -1899,7 +1899,7 @@ Reconfigure currently regenerates all 1666 targets (~5-8 minutes on this machine
 
 ### T27 sagemath_doc_html feature - DONE
 - activate.d\zz_offline_tools.bat now exports
-  SAGE_DOC and SAGE_DOC_SRC = D:\sn\sage-10.10\build\cp312\src\doc.
+  SAGE_DOC and SAGE_DOC_SRC = D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\build\cp312\src\doc.
 - This is exactly the search path used by the sagemath_doc_html StaticFile
   feature (checks SAGE_DOC/html).
 - Verified: sagemath_doc_html().is_present() =
@@ -1921,7 +1921,7 @@ Reconfigure currently regenerates all 1666 targets (~5-8 minutes on this machine
   "meson compile" even though the build tree is complete.  On this 4 GB
   machine that child stalled and blocked the import for >30 minutes.
 - env\etc\conda\activate.d\zz_offline_tools.bat now exports
-  MESONPY_EDITABLE_SKIP=D:\sn\sage-10.10\build\cp312, which makes the
+  MESONPY_EDITABLE_SKIP=D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\build\cp312, which makes the
   patched editable loader serve build/cp312/meson-info/intro-install_plan.json
   directly and never auto-rebuild.  Rebuilds are done explicitly with
   run_fullbuild.bat / reconfigure.bat.
@@ -2014,7 +2014,7 @@ Reconfigure currently regenerates all 1666 targets (~5-8 minutes on this machine
 
 ### T12b libhomfly port - DONE (libbraiding deferred to T13)
 - libhomfly 1.05 for MSVC was obtained from the conda-forge win-64 package
-  (unpacked with conda_fetch.py into D:\sn\winports\homfly; no conda
+  (unpacked with conda_fetch.py into D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\homfly; no conda
   installation).  Files: Library/include/homfly.h, Library/lib/homfly.lib,
   Library/bin/homfly.dll.
 - src/sage/libs/meson.build gained a Windows branch that declares a
@@ -2089,7 +2089,7 @@ Reconfigure currently regenerates all 1666 targets (~5-8 minutes on this machine
 ### Source
 - The Sage mirror https://mirrors.mit.edu/sage/spkg/optional/coxeter3-1.1.spkg
   was downloaded (227 KB) and unpacked to
-  D:\sn\winports\pkgs\coxeter3\src.
+  D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\pkgs\coxeter3\src.
 - Note: Sage 10.10 expects a newer coxeter3 fork (namespace coxeter), while
   the mirror only carries the 1.1 release (namespaces coxgroup/type).  The
   Cython declaration file was adapted (coxeter::Type -> type::Type,
@@ -2097,7 +2097,7 @@ Reconfigure currently regenerates all 1666 targets (~5-8 minutes on this machine
   differ.
 
 ### MSVC build
-- Build tree D:\sn\winports\build\coxeter3: the spkg sources plus
+- Build tree D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\build\coxeter3: the spkg sources plus
   patches/sage.cpp and patches/sage.h.
 - Necessary fixes:
   - files.h had the same default argument in two declarations of
@@ -2107,7 +2107,7 @@ Reconfigure currently regenerates all 1666 targets (~5-8 minutes on this machine
   - compile line: cl /nologo /c /O2 /MD /DNDEBUG /DFAST /DALLTRUE /EHsc /W0
     /D_CRT_SECURE_NO_WARNINGS /FImsvc_compat_coxeter.h /I. *.cpp;
     then lib /OUT:coxeter3.lib *.obj (4.3 MB static library).
-- Installed prefix D:\sn\winports\coxeter3:
+- Installed prefix D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\coxeter3:
   include/coxeter/*.h(pp) (headers included as "coxeter/..."),
   lib/coxeter3.lib, and the runtime data directories
   (coxeter_matrices, headers, messages) with directories.h patched to that
@@ -2139,8 +2139,8 @@ Reconfigure currently regenerates all 1666 targets (~5-8 minutes on this machine
 
 ### GMP-ECM 7.0.7 built with MSVC
 - Source: https://gitlab.inria.fr/-/project/24244/uploads/.../ecm-7.0.7.tar.gz
-  (download works), unpacked to D:\sn\winports\pkgs\ecm\src, copied to the
-  build tree D:\sn\winports\build\ecm.
+  (download works), unpacked to D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\pkgs\ecm\src, copied to the
+  build tree D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\build\ecm.
 - No autotools: config.h was written by hand (ECM_VERSION, PACKAGE*, HAVE_*
   for the C headers available on Windows, HAVE_SYS_TIME_H, HAVE_GMP_H,
   HAVE_APRCL, HAVE_PTHREAD, PRIdSIZE/PRIuSIZE, SIZEOF_*, ATTRIBUTE_HOT empty),
@@ -2158,7 +2158,7 @@ Reconfigure currently regenerates all 1666 targets (~5-8 minutes on this machine
 - Results: ecm.exe (1.8 MB) runs: "GMP-ECM 7.0.7 [configured with GMP 6.3.0]",
   and ecm -c 20 2000 on 2^67-1 finds the factor 193707721 in step 1.
   ecm.exe was installed into <env>\Library\bin (pthreadVSE2.dll too).
-- Static libecm prefix: D:\sn\winports\ecm with include/ecm.h and
+- Static libecm prefix: D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\ecm with include/ecm.h and
   lib/ecm.lib (built from objlib); src/meson.build has a Windows branch for
   the ecm dependency (include + ecm.lib + pthread.lib).
 - libecm.cp312-win_amd64.pyd was built; verification:
@@ -2229,7 +2229,7 @@ Reconfigure currently regenerates all 1666 targets (~5-8 minutes on this machine
     mcqd/mcqd-1.0.tar.bz2
     lcalc/lcalc-2.1.0.tar.xz
   so the previously "unreachable" GitHub sources are in fact available.
-  libbraiding/sirocco/mcqd were downloaded into D:\sn\winports\pkgs\
+  libbraiding/sirocco/mcqd were downloaded into D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\pkgs\
   (libbraiding, sirocco, mcqd) and recorded in T12b/T12d/T13; the correct
   coxeter tarball download needs a retry (first attempt produced a 0-byte
   file).
@@ -2253,7 +2253,7 @@ Reconfigure currently regenerates all 1666 targets (~5-8 minutes on this machine
   mcqd-1.0.tar.bz2 from the mirror upstream dirs.
 
 ### mcqd - DONE
-- Header-only library: mcqd.h installed into D:\sn\winports\mcqd\include
+- Header-only library: mcqd.h installed into D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\mcqd\include
   (and the environment include dir); sage/graphs/meson.build got a Windows
   declare_dependency with that include dir.
 - Built sage/graphs/mcqd.pyd; verification:
@@ -2262,7 +2262,7 @@ Reconfigure currently regenerates all 1666 targets (~5-8 minutes on this machine
 
 ### libbraiding - DONE (used by sage.libs.braiding)
 - lib/braiding.cpp and lib/cbraid.cpp compiled with cl into braiding.lib
-  (2.3 MB), headers and lib installed in D:\sn\winports\braiding, meson
+  (2.3 MB), headers and lib installed in D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\braiding, meson
   libs/meson.build got a Windows declare_dependency.
 - Built sage/libs/braiding.pyd (243 KB); module imports and exposes
   centralizer, conjugatingbraid, leftnormalform, rightnormalform, rigidity,
@@ -2274,7 +2274,7 @@ Reconfigure currently regenerates all 1666 targets (~5-8 minutes on this machine
   MSVC port changes: variable-length arrays in polynomial.hpp (9) and
   sirocco.cpp (16) replaced by std::vector, and the vector arguments passed
   to functions expecting T* were switched to .data() (15 places).
-  Installed prefix D:\sn\winports\sirocco (include/ + lib/sirocco.lib),
+  Installed prefix D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\sirocco (include/ + lib/sirocco.lib),
   meson libs/meson.build got a Windows declare_dependency that also links
   mpfr.lib and gmp.lib.
 - Built sage/libs/sirocco.pyd (190 KB); Sirocco().is_present() -> True;
@@ -2301,7 +2301,7 @@ Reconfigure currently regenerates all 1666 targets (~5-8 minutes on this machine
 - Sources: the Sage mirror has the tarball at
   https://mirrors.mit.edu/sage/spkg/upstream/coxeter3/coxeter-8ac9c717...tar.bz2
   (note: the directory is "coxeter3", not "coxeter"); 205876 bytes,
-  downloaded and unpacked to D:\sn\winports\pkgs\coxeter3\src2.
+  downloaded and unpacked to D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\pkgs\coxeter3\src2.
 - The new source uses namespace coxeter, so src/sage/libs/coxeter3/decl.pxd
   was restored to its upstream form (coxeter::Type, coxeter::CoxGroup); the
   1.1-era type::/coxgroup:: adaptation is no longer needed.
@@ -2315,7 +2315,7 @@ Reconfigure currently regenerates all 1666 targets (~5-8 minutes on this machine
 - Build: cl /c /O2 /MD /DNDEBUG /DFAST /DALLTRUE /EHsc /I. *.cpp, then
   lib /OUT:coxeter3.lib (4.3 MB; compiled cleanly on the first try, the old
   1.1 source had needed more fixes).  Headers and lib installed into
-  D:\sn\winports/coxeter3; the module rebuilt
+  D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports/coxeter3; the module rebuilt
   (coxeter.cp312-win_amd64.pyd, 407 KB) with the existing meson Windows
   declare_dependency branch unchanged.
 - Verification: Coxeter3().is_present() True; String/Type work;
@@ -2336,7 +2336,7 @@ Reconfigure currently regenerates all 1666 targets (~5-8 minutes on this machine
   (_run_install), replacing the previous "not implemented" stub:
   - pure-data packages (database_knotinfo, database_matroids) are installed
     with pip if necessary and registered in
-    D:\sn\winports\installed_spkgs.json (JSON with installed_at and
+    D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\installed_spkgs.json (JSON with installed_at and
     method fields);
   - compiled or unknown package names produce a friendly error that points
     to the MSVC / conda_fetch.py workflow instead of trying to build;
@@ -2361,7 +2361,7 @@ Reconfigure currently regenerates all 1666 targets (~5-8 minutes on this machine
 - libLfunction 2.1.0 (from the Sage mirror upstream/lcalc tarball) built with
   MSVC from its 7 .cc files; a hand-written config.h was used, with
   -DPRECISION_DOUBLE (the "double" precision default of lcalc's configure).
-- Static library lcalc.lib (2.6 MB) installed in D:\sn\winports\lcalc with
+- Static library lcalc.lib (2.6 MB) installed in D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\lcalc with
   headers under include/lcalc/ (so that Sage's lcalc_sage.h, which includes
   "lcalc/L.h", resolves).
 - src/sage/libs/lcalc/meson.build got a Windows declare_dependency with
@@ -2399,12 +2399,12 @@ Newly available (feature -> True):
   package ships libmpg123-0.dll, and after aliasing it further transitive
   deps remained broken).  Instead the self-contained static ffmpeg 9.0.2 from
   the imageio-ffmpeg wheel was installed as
-  D:\sn\winports\ffmpeg\Library\bin\ffmpeg.exe (the broken conda exe is
+  D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\ffmpeg\Library\bin\ffmpeg.exe (the broken conda exe is
   kept as ffmpeg-conda.exe); "ffmpeg -version" prints 9.0.2 and the Sage
   FFmpeg feature is True.
 - imagemagick: conda-forge win-64 package unpacked into
-  D:\sn\winports\imagemagick; Library\bin (magick.exe) added to PATH.
-- jmol: conda-forge package unpacked into D:\sn\winports\jmol; JMOL_DIR
+  D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\imagemagick; Library\bin (magick.exe) added to PATH.
+- jmol: conda-forge package unpacked into D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\jmol; JMOL_DIR
   set to ...\Library\share\jmol (contains JmolData.jar), so
   JmolDataJar feature is True.
 - graph_genus (pip), phitigra (pip), dot2tex (pip): installed, features True.
@@ -2483,7 +2483,7 @@ pip_ffmpeg.log, STATUS 57.
 
 ### T05 ECL / maxima_lib - IN PROGRESS (ECL itself now works)
 - conda-forge win-64 "ecl" package is exactly ECL 26.5.5 (the version Sage
-  10.10 requires); unpacked into D:\sn\winports\ecl.  Layout: ecl.dll,
+  10.10 requires); unpacked into D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\ecl.  Layout: ecl.dll,
   ecl.exe, ecl.lib and ecl/ecl.h at the prefix root, libgmp-10.dll and other
   dependencies in Library\bin.
 - Meson: src/sage/libs/meson.build now provides a Windows ecl
@@ -2659,7 +2659,7 @@ pip_ffmpeg.log, STATUS 57.
   running the installer silently (/VERYSILENT /SUPPRESSMSGBOXES /NORESTART
   /CURRENTUSER); because the distribution bundles its own MSYS2 runtime it
   went to C:\Program Files\GAP-4.16.1 regardless of /DIR, and a copy is now
-  in D:\sn\winports\gap.
+  in D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap.
 - Layout: an MSYS2 runtime tree plus a native GAP build in
   runtime\opt\gap-4.16.1 with gap.exe, libgap.dll, src/ headers
   (libgap-api.h, libgap-intern.h, gap.h, objects.h, boehm_gc.h, ...), pkg/,
@@ -2699,7 +2699,7 @@ pip_ffmpeg.log, STATUS 57.
 - Generated an import library for the official GAP 4.16.1 Windows
   libgap.dll: dumpbin listed 1598 exports -> libgap.def -> libgap.lib
   (MSVC lib.exe).
-- Headers copied into D:\sn\winports\gap\include\gap (97 headers) plus
+- Headers copied into D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap\include\gap (97 headers) plus
   shims: dlfcn.h (LoadLibrary/GetProcAddress), unistd.h, and a patched
   libgap-api.h with an MSC_VER branch using _AddressOfReturnAddress() for
   GAP_EnterStack().  /FI gap_msvc_compat.h provides __attribute__,
@@ -2824,7 +2824,7 @@ pip_ffmpeg.log, STATUS 57.
   initialized inside a native MSVC Python process.
 - To protect the working Sage build, the GAP .pyd files built in STATUS 64
   (element, libgap, util, libgap_wrapper, group_element_gap, matrix_gap) were
-  moved out of build/cp312 into D:\sn\winports\gap_built_pyd (backup of
+  moved out of build/cp312 into D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap_built_pyd (backup of
   the artifacts).  sage.all imports again (about 240 s, slower than before
   because several imports now pass through failed optional imports).
 - T02 therefore stays open with build artifacts ready; the runtime needs
@@ -2914,7 +2914,7 @@ pip_ffmpeg.log, STATUS 57.
 ### Result
 - Maxima 5.49.0 was fully compiled with the conda ECL (see STATUS 69) and
   the runtime is now wired up:
-  - D:\sn\winports\maxima_loader.lisp is used as MAXIMA_FAS: it loads
+  - D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\maxima_loader.lisp is used as MAXIMA_FAS: it loads
     defsystem, loads the maxima system, installs a placeholder
     sb-bsd-sockets package (server.lisp requires it for #+(or ecl sbcl)),
     provides the maxima system and installs the Macsyma readtable.
@@ -2965,7 +2965,7 @@ pip_ffmpeg.log, STATUS 57.
 - Final report / cleanup: keep T02/T03 documented as blocked with the
   evidence gathered (libgap.dll depends on cygwin1.dll, GAP_Initialize spins
   in a native Python process; artifacts backed up in
-  D:\sn\winports\gap_built_pyd).
+  D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap_built_pyd).
 
 ## 72. T18 batch 3, T20 driver repaired, blocked report (2026-12-06)
 
@@ -3106,7 +3106,7 @@ build is MSYS2/Cygwin-based (libgap.dll depends on cygwin1.dll); GAP_Initialize
 hangs/crashes inside the native Python process.  T02 build artifacts exist
 (libgap.lib generated from 1598 exports; element/libgap/util/libgap_wrapper/
 group_element_gap/matrix_gap built) and are backed up in
-D:\sn\winports\gap_built_pyd.  T03 (permutation groups) and T28 (upstream
+D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap_built_pyd.  T03 (permutation groups) and T28 (upstream
 all.py) depend on libgap and therefore stay blocked.
 
 ### T20 PDF build
@@ -3219,7 +3219,7 @@ DELIVERABLES.md indexes all reports, verification logs and tooling.
 A **native MSVC-built libgap.dll** now exists, completely independent of the
 MSYS2/Cygwin GAP binaries:
 
-- Workdir: D:\sn\winports\gap-msvc
+- Workdir: D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc
   - src/ (GAP 4.16.1 kernel sources copied from the installer, with local patches)
   - include/ (POSIX shim headers for MSVC/clang-cl)
   - build/ (patched config.h + version.h/version.c)
@@ -3238,7 +3238,7 @@ MSYS2/Cygwin GAP binaries:
   GAP_MarkBag, GAP_CollectBags etc.
 
 ### Porting changes (documented for future sessions)
-- POSIX shims in D:\sn\winports\gap-msvc\include (unistd.h, termios.h,
+- POSIX shims in D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\include (unistd.h, termios.h,
   dirent.h, dlfcn.h, sys/time.h, sys/resource.h, sys/wait.h, sys/mman.h,
   sys/select.h, sys/ioctl.h, pty.h, spawn.h, poll.h, sys/utsname.h) plus
   shims.c implementing them over Win32 (file I/O, directory enumeration,
@@ -3307,7 +3307,7 @@ MSYS2/Cygwin GAP binaries:
 - gap.exe is linked with /MAP (gap.map) for address resolution.
 
 ### Files
-- Native GAP build tree: D:\sn\winports\gap-msvc
+- Native GAP build tree: D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc
   (libgap.dll 2,079,232 bytes; gap.exe ~2,010,624 bytes; gap.map)
 - POSIX shim headers/impl, compat header, config.h, object dirs and logs are
   all inside that tree.
@@ -3318,7 +3318,7 @@ MSYS2/Cygwin GAP binaries:
 The native MSVC-built libgap now initializes and evaluates GAP code, with no
 Cygwin dependency at all:
 
-    loading D:\sn\winports\gap-msvc\libgap.dll
+    loading D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\libgap.dll
     initializing (with patched sage.gaprc)
     GAP_INIT_OK
     EVAL b'1+2;'             -> bag pointer
@@ -3344,7 +3344,7 @@ bootstraps the whole GAP library successfully.
   modules are Cygwin DLLs and native GAP has no dynamic loading (LoadPackage
   would abort libgap initialisation). Kept ColorPrompt and InfoLevel handling.
 - Larger 64 MB stack for native gap.exe (link with /STACK:67108864).
-- libgap.dll is linked with /MAP: D:\sn\winports\gap-msvc\libgap.map.
+- libgap.dll is linked with /MAP: D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\libgap.map.
 
 ### Debug instrumentation still in the tree (to clean up before final delivery)
 - src/plist.c, src/opers.cc, src/error.c, src/funcs.c, src/gap.c,
@@ -3483,10 +3483,10 @@ of these modules (Python does not search PATH for dependent DLLs).
   PermutationGroup, PermutationGroupElement, GL, libgap (`_failed_modules`=0).
 
 ### Settings required at runtime
-- PATH must contain D:\sn\winports\gap-msvc (libgap.dll) and the conda
-  Library\bin (libgmp-10.dll/zlib.dll); GAP_PREFIX=D:\sn\winports\gap-msvc
+- PATH must contain D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc (libgap.dll) and the conda
+  Library\bin (libgmp-10.dll/zlib.dll); GAP_PREFIX=D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc
   can be set so sage/libs/gap/__init__.py adds the DLL directory.
-- D:\sn\winports\gap\runtime\bin\cygwin1.dll renamed to cygwin1.dll.bak.
+- D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap\runtime\bin\cygwin1.dll renamed to cygwin1.dll.bak.
   Some old Cygwin-linked module still tried to load it during
   `import sage.libs.gap.*`; the Cygwin runtime then crashed with a flood of
   access violations.  Now all GAP-linked modules are native, so it is no
@@ -4130,7 +4130,7 @@ are already generated) and retry the PDF build next round.
   tagged `# not tested` with a comment (`gap.interrupt()` remains a no-op).
 
 ### Environment fix discovered
-- `D:\sn\winports\gap\runtime\bin\link.exe` (Cygwin hardlink tool) shadowed
+- `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap\runtime\bin\link.exe` (Cygwin hardlink tool) shadowed
   the MSVC linker in PATH, making meson/ninja and hand links fail with
   exit code 0xC0000135.  Renamed to `link.exe.bak`; `ninja` rebuilds work.
 
@@ -4144,7 +4144,7 @@ are already generated) and retry the PDF build next round.
   `import sage.all`.
 - Fix: cache the parsed tree with `@functools.lru_cache(maxsize=1)`
   (`_skip_rebuild_tree()`), patch kept in
-  `D:\sn\singular-port\patch_editable_loader.py` (re-apply after any
+  `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\patch_editable_loader.py` (re-apply after any
   editable-hook reinstall).  `import sage.all` now takes **~7 s**.
 - This also explains and resolves: symbolic/special_functions
   `0xC0000409`/timeouts in check_final (they were 180 s timeouts during the
@@ -4171,7 +4171,7 @@ are already generated) and retry the PDF build next round.
   (`\IfDocumentMetadataT`); the local MiKTeX kernel is older and
   `french.ldf` aborted at line 124.  Added a local fallback in french.ldf:
   `\providecommand\IfDocumentMetadataT[1]{}` (kept the old-kernel template
-  path).  Patch script: `D:\sn\singular-port\patch_french_ldf.py`.
+  path).  Patch script: `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\patch_french_ldf.py`.
 
 ### Result
 - `python build_docs_batch.py pdf fr/tutorial` -> **ok**, produced
@@ -4232,20 +4232,20 @@ are already generated) and retry the PDF build next round.
 ### T55 small libraries (complete)
 - **lrslib ported**: fetched the conda-forge win-64 package with
   `conda_fetch.py` (download+unpack allowed), extracted to
-  `D:\sn\winports\lrslib`, copied `lrs.exe`/`redund.exe`/`lrsnash.exe`/
+  `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\lrslib`, copied `lrs.exe`/`redund.exe`/`lrsnash.exe`/
   `liblrs.dll` to the env `Library\bin`; feature `lrslib` is now True.
 - Other candidates: no win-64 conda packages (rankwidth/flatter/plantri/
   buckygen/benzene/csdp/khoca absent; brial no win-64) and source downloads
   remain restricted, so lrslib is the single low-cost win.
 
 ### T57 environment/std build standardisation (complete)
-- New `D:\sn\singular-port\ENVIRONMENT.md`: activation, validation commands,
+- New `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\ENVIRONMENT.md`: activation, validation commands,
   **critical local patch list** (editable-loader import cache, factorization
   retries, NTL libSingular archives + full MSVC link path, GAP Exec, Windows
   doctest fd capture and the PIPE restriction, GP ConPTY/galdata, MiKTeX
   hyph-utf8/french.ldf/polyglossia fixes, GAP dynamic module limitation,
   optional lrslib) and known limitations.
-- New `D:\sn\singular-port\run_verify.bat` runs port.py doctor, verify
+- New `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\run_verify.bat` runs port.py doctor, verify
   --quick, check_final.py and a doctest sample.  It was executed:
   doctor/verify pass; check_final 29-30/31 (only missing external maxima
   binary fixed failure); `symbolic` once failed with FileNotFoundError in
@@ -4503,8 +4503,8 @@ added in both languages, with matching section structure and mutual links.
 
 ### T62 GAP dynamic loading (implemented, limited by package binaries)
 - GAP 4.16.1 source downloaded from GitHub (606 MB release tarball) to
-  `D:\sn\winports\gsrc\gap-4.16.1`.
-- Patched `D:\sn\winports\gap-msvc\src\modules.c`: `SyLoadModule` now has a
+  `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gsrc\gap-4.16.1`.
+- Patched `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\src\modules.c`: `SyLoadModule` now has a
   `_WIN32` branch using `LoadLibraryA` + `GetProcAddress('Init__Dynamic')`;
   the `HAVE_DLOPEN` guards in `FuncIS_LOADABLE_DYN`, `FuncLOAD_DYN` and the
   workspace loader also accept `_WIN32`.
@@ -4554,7 +4554,7 @@ added in both languages, with matching section structure and mutual links.
 
 ### T63 linbox/givaro/fflas assessment
 - Sources downloaded from GitHub (givaro-4.2.0, fflas-ffpack-2.5.0,
-  linbox-1.7.0) into `D:\sn\winports\linalg-src`; all are GNU autotools
+  linbox-1.7.0) into `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\linalg-src`; all are GNU autotools
   without MSVC support -> multi-week L+ port, not attempted.
 - Bilingual assessment: `LINBOX_PORT_ASSESSMENT.md` / `.zh-CN.md`.
 
@@ -4577,7 +4577,7 @@ added in both languages, with matching section structure and mutual links.
   (doctor 0.8s, verify_quick 38.2s).
 
 ### T64 TinyTeX / Japanese-Chinese PDFs
-- TinyTeX 1 (Windows, 73.7 MB) extracted to `D:\sn\winports\tinytex`.
+- TinyTeX 1 (Windows, 73.7 MB) extracted to `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\tinytex`.
 - `tlmgr` install of platex/jsclasses/collection-langjapanese/
   collection-langchinese/collection-xetex/collection-luatex/... in progress
   (about 1150 of 2535 packages at the time of writing).
@@ -4590,7 +4590,7 @@ added in both languages, with matching section structure and mutual links.
 ## 111. Round 6: Japanese and Chinese PDF manuals built (T64)
 
 ### Toolchain additions
-- TinyTeX 1 installed at `D:\sn\winports\tinytex`; tlmgr installed
+- TinyTeX 1 installed at `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\tinytex`; tlmgr installed
   platex, uplatex, jsclasses, collection-langjapanese, collection-langchinese,
   collection-xetex and gnu-freefont (FreeSerif/FreeSans/FreeMono).
 - `latexmk_lite.py`: pLaTeX/uLaTeX support (SAGE_LATEX_ENGINE=platex/uplatex);
@@ -4660,7 +4660,7 @@ added in both languages, with matching section structure and mutual links.
   `set_gftable_dir()` was never called on native Windows, so factory fell back
   to `feFopen("gftables/<q>")`, which could not resolve the path.
 - Fix: copied `subprojects/singular/factory/gftables` (146 files) to
-  `D:\sn\singular-port\install\share\singular\gftables` and added a
+  `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\install\share\singular\gftables` and added a
   ctypes call to the exported `set_gftable_dir()` of libSingular.dll in
   `sage/libs/singular/singular.pyx` (right after `siInit`), pointing at
   `$SINGULAR_ROOT_DIR/share/singular/`; reference to the ctypes DLL/bytes is
@@ -4739,7 +4739,7 @@ added in both languages, with matching section structure and mutual links.
 ### T76 - Givaro core MSVC build (completed by givaro-builder)
 - 36/36 translation units compile with clang-cl 19.1.7 + MSVC link.exe
   (/std:c++17 /MD /O2); static givaro.lib (847 KB) is produced in
-  `D:\sn\winports\givaro-msvc`.
+  `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\givaro-msvc`.
 - Acceptance test `test_givaro.cpp` passes (Integer add/sub/mul/div-mod/gcd/
   pow/string with 30-digit operands; ZRing<Integer>; Modular<Integer> in
   Z/1000000007Z).
@@ -4777,7 +4777,7 @@ added in both languages, with matching section structure and mutual links.
   `portable_sim_verify.log`.
 
 ### Verification (as reported by the subagent)
-1. Simulated bundle in `D:\sn\winports\portable-sim` (stub python/Sage tree,
+1. Simulated bundle in `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\portable-sim` (stub python/Sage tree,
    editable loader and install plan with real absolute paths): stage
    succeeds, patches applied, launcher dry-run resolves every root inside the
    bundle and runs `...\env\sage-dev\python.exe -m sage.cli`.
@@ -5105,7 +5105,7 @@ constructed), and various code paths selected them:
 ## 127. T90 complete: portable bundle real relocation test + verification script
 
 ### Real relocation test
-- A second bundle root D:\sn\portable-test was created with directory
+- A second bundle root D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\portable-test was created with directory
   junctions (sage-10.10, native, winports) and a real singular-port directory
   holding the launcher, layout files and the generated portable activation
   script.
@@ -5301,10 +5301,10 @@ port toolchain.
 
 ### What was rebuilt
 - Rebuilt all GAP 4.16.1 kernel sources with clang-cl/MSVC from
-  `D:\sn\winports\gap-msvc\src` (75 C units + opers.cc + libgap-api.c),
+  `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\src` (75 C units + opers.cc + libgap-api.c),
   linked a fresh `libgap.dll` (new hash 45D3D67E...) and import library
   `libgap.lib` from the regenerated export list.
-- Fixed the staged public headers: `D:\sn\winports\gap\include\gap\config.h`
+- Fixed the staged public headers: `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap\include\gap\config.h`
   was still the **Cygwin** configuration (`SIZEOF_LONG 8`, HAVE_FORK/
   HAVE_DLOPEN/HAVE_PTHREAD, no SYS_IS_MSVC) while the native kernel was built
   with the MSVC configuration (`SIZEOF_LONG 4`, `SYS_IS_MSVC`).  The MSVC
@@ -5409,8 +5409,8 @@ GAP initializer or accepting GAP as an unsupported optional interface.
   issues) and still fails Givaro `Modular<RNSIntegerMod>` instantiation.
 
 ### Work done
-- Staged `D:\sn\winports\fflas-msvc\include\fflas-ffpack` and
-  `D:\sn\winports\linbox-msvc\include\linbox`.
+- Staged `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\fflas-msvc\include\fflas-ffpack` and
+  `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\linbox-msvc\include\linbox`.
 - FFLAS patches: native `config.h`, full reference CBLAS shim in
   `config-blas.h` (no BLAS library needed), `_aligned_malloc` in
   align-allocator, MSVC-compatible `paladin/parallel.h` sequential macros,
@@ -5436,7 +5436,7 @@ GAP initializer or accepting GAP as an unsupported optional interface.
 
 ### Built
 - FFLAS-FFPACK 2.5.0 header tree (header-only) staged/patched at
-  `D:\sn\winports\fflas-msvc` (native config, reference CBLAS shim,
+  `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\fflas-msvc` (native config, reference CBLAS shim,
   MSVC parallel macros, aligned allocator, rns-double loop rewrite).
 - LinBox 1.7.0 header tree + `liblinbox.lib` from its five library sources
   (`linbox/util/{error,debug}.C`, `linbox/dummy.C`,
@@ -5551,9 +5551,9 @@ with flint class det/charpoly, sin(pi/3), SymmetricGroup(5).order()==120
 ## 140. T94: multi-ABI (3.12/3.13/3.14) wheels - started
 
 ### Toolchains
-- CPython 3.13.17 -> `D:\sn\py313`; CPython 3.14.11 -> `D:\sn\py314`
+- CPython 3.13.17 -> `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\py313`; CPython 3.14.11 -> `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\py314`
   (official installers, headers/libs + pip present).
-- venvs: `D:\sn\venv313`, `D:\sn\venv314`.
+- venvs: `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\venv313`, `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\venv314`.
 
 ### Dependencies (both new ABIs)
 - numpy 2.5.5, scipy 1.18.1, gmpy2 2.3.2, cysignals 1.13.1,
@@ -5561,7 +5561,7 @@ with flint class det/charpoly, sin(pi/3), SymmetricGroup(5).order()==120
   meson, meson-python, pkgconfig, sympy/mpmath/networkx/ipython etc.
 - cypari2 2.2.9 built from patched sdist for cp313 and cp314 against the
   existing conda PARI 2.17.3; patches: MSVC `-v` checks removed,
-  `pari_datadir=D:\sn\pari-share` (pari.desc + data dirs).
+  `pari_datadir=D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\pari-share` (pari.desc + data dirs).
 - fpylll/pplpy unavailable on Windows for these ABIs; verified sage.all
   imports without them.
 

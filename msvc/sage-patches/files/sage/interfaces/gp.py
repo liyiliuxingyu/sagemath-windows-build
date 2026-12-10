@@ -230,7 +230,7 @@ class Gp(ExtraTabCompletion, Expect):
             # libpari.dll used by the Sage Cython modules stays untouched.
             _gp_exe = os.environ.get("SAGE_GP_COMMAND")
             if not _gp_exe:
-                _candidate = r"D:\sn\winports\pari-gcc\gp.exe"
+                _candidate = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\pari-gcc\gp.exe"
                 if os.path.isfile(_candidate):
                     _gp_exe = _candidate
             if _gp_exe:

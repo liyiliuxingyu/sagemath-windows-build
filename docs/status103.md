@@ -37,20 +37,20 @@
 ### T55 small libraries (complete)
 - **lrslib ported**: fetched the conda-forge win-64 package with
   `conda_fetch.py` (download+unpack allowed), extracted to
-  `D:\sn\winports\lrslib`, copied `lrs.exe`/`redund.exe`/`lrsnash.exe`/
+  `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\lrslib`, copied `lrs.exe`/`redund.exe`/`lrsnash.exe`/
   `liblrs.dll` to the env `Library\bin`; feature `lrslib` is now True.
 - Other candidates: no win-64 conda packages (rankwidth/flatter/plantri/
   buckygen/benzene/csdp/khoca absent; brial no win-64) and source downloads
   remain restricted, so lrslib is the single low-cost win.
 
 ### T57 environment/std build standardisation (complete)
-- New `D:\sn\singular-port\ENVIRONMENT.md`: activation, validation commands,
+- New `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\ENVIRONMENT.md`: activation, validation commands,
   **critical local patch list** (editable-loader import cache, factorization
   retries, NTL libSingular archives + full MSVC link path, GAP Exec, Windows
   doctest fd capture and the PIPE restriction, GP ConPTY/galdata, MiKTeX
   hyph-utf8/french.ldf/polyglossia fixes, GAP dynamic module limitation,
   optional lrslib) and known limitations.
-- New `D:\sn\singular-port\run_verify.bat` runs port.py doctor, verify
+- New `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\run_verify.bat` runs port.py doctor, verify
   --quick, check_final.py and a doctest sample.  It was executed:
   doctor/verify pass; check_final 29-30/31 (only missing external maxima
   binary fixed failure); `symbolic` once failed with FileNotFoundError in

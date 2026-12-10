@@ -1,4 +1,4 @@
-p = r"D:\sn\winports\gap-msvc\src\iostream.c"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\src\iostream.c"
 t = open(p, encoding="utf-8").read()
 
 helper_anchor = """static HANDLE SyWinOpenNull(DWORD access)"""

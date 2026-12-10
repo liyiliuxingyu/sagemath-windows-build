@@ -4,10 +4,10 @@ call "D:\Users\liyi\Documents\deepseek-harness\sagemath\native\miniforge3\condab
 set "PYTHONUTF8=1"
 set "PYTHONIOENCODING=utf-8"
 set "SAGE_NUM_THREADS=1"
-set "SAGE_DOC=D:\sn\sage-10.10\build\cp312\src\doc"
-set "SAGE_DOC_SRC=D:\sn\sage-10.10\build\cp312\src\doc"
+set "SAGE_DOC=D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\build\cp312\src\doc"
+set "SAGE_DOC_SRC=D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\build\cp312\src\doc"
 set "SAGE_DOCBUILD_SKIP_SOURCES=1"
-cd /d D:\sn\sage-10.10
-python -u D:\sn\singular-port\build_docs_batch.py html en/reference/graphs
+cd /d D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10
+python -u D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\build_docs_batch.py html en/reference/graphs
 echo GV_HTML_EXIT=%ERRORLEVEL%
 echo GV_HTML_DONE

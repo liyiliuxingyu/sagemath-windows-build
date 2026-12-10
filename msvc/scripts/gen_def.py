@@ -1,11 +1,11 @@
 import subprocess, re, os
 vc = r'C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Auxiliary\Build\vcvars64.bat'
 libs = [
- r'D:\sn\singular-port\dll_stage\libSingular.lib',
- r'D:\sn\singular-port\dll_stage\libkernel.lib',
- r'D:\sn\singular-port\dll_stage\libpolys.lib',
- r'D:\sn\singular-port\dll_stage\factory.lib',
- r'D:\sn\singular-port\dll_stage\singular_resources.lib',
+ r'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\dll_stage\libSingular.lib',
+ r'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\dll_stage\libkernel.lib',
+ r'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\dll_stage\libpolys.lib',
+ r'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\dll_stage\factory.lib',
+ r'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\dll_stage\singular_resources.lib',
 ]
 names = set()
 for lib in libs:
@@ -26,7 +26,7 @@ for lib in libs:
             continue
         names.add(name)
 print('total external defined symbols:', len(names))
-with open(r'D:\sn\singular-port\exports.def','w') as f:
+with open(r'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\exports.def','w') as f:
     f.write('LIBRARY libSingular\nEXPORTS\n')
     for n in sorted(names):
         f.write('    ' + n + '\n')

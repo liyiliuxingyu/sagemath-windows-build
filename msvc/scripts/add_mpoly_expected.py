@@ -1,5 +1,5 @@
 import json
-p = r"D:\sn\singular-port\doctest_baseline_expected.json"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\doctest_baseline_expected.json"
 d = json.load(open(p, encoding="utf-8"))
 key = "sage/rings/polynomial/multi_polynomial_libsingular.pyx"
 if key not in d:

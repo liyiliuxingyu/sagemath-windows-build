@@ -3,7 +3,7 @@ print("import sage.all", flush=True)
 import sage.all
 import sage.libs.gap.element as el
 print("module imported", flush=True)
-src_path = r"D:\sn\sage-10.10\src\sage\libs\gap\element.pyx"
+src_path = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\libs\gap\element.pyx"
 text = open(src_path, encoding="utf-8", errors="replace").read()
 parser = doctest.DocTestParser()
 examples = parser.get_examples(text)

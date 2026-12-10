@@ -74,7 +74,7 @@ T32 (this matrix - completed with this snapshot).
 
 ## How to regenerate
 
-    call D:\sn\singular-port\env_sage_dev.bat
-    cd /d D:\sn\sage-10.10
-    python D:\sn\singular-port\build_capability.py
-    python D:\sn\singular-port\format_capability.py
+    call D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\env_sage_dev.bat
+    cd /d D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10
+    python D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\build_capability.py
+    python D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\format_capability.py

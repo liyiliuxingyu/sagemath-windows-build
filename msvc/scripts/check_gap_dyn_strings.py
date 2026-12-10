@@ -1,6 +1,6 @@
 import os
-obj = r"D:\sn\winports\gap-msvc\obj\modules.clang.obj"
-dll = r"D:\sn\winports\gap-msvc\libgap.dll"
+obj = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\obj\modules.clang.obj"
+dll = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\libgap.dll"
 for p in (obj, dll):
     b = open(p, "rb").read()
     print(os.path.basename(p), "size", len(b),

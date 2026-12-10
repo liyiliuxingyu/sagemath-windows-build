@@ -1,4 +1,4 @@
-p = r"D:\sn\sage-10.10\src\sage\libs\gap\sage.gaprc"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\libs\gap\sage.gaprc"
 t = open(p, encoding="utf-8").read()
 import re
 start = t.find("# [native-Windows port]")

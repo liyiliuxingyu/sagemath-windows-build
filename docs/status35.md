@@ -9,7 +9,7 @@ before importing anything test-related (the doctest worker never starts).
 This is an upstream design limitation, not a regression of this port.
 
 ### Replacement: extended functional regression script
-D:\sn\singular-port\final_verify.py (driver run_final_verify.bat) was
+D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\final_verify.py (driver run_final_verify.bat) was
 extended with checks that mirror the doctests which matter for the new
 features (the script asserts truthiness of every check now, and failures are
 collected in a list so all checks run):
@@ -28,7 +28,7 @@ collected in a list so all checks run):
 
 Result: ALL CHECKS PASSED (exit code 0) after the Step 1 changes
 (expect.py WindowsSpawn, point_configuration TOPCOM fallback, all.py
-sage_globals, Singular CLI).  Log: D:\sn\singular-port\final_verify.log.
+sage_globals, Singular CLI).  Log: D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\final_verify.log.
 
 ### Doctest-related documentation
 - Sage doctest command not usable on Windows: use custom scripts (this is

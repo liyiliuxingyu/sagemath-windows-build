@@ -38,7 +38,7 @@
 ## D. 环境注意事项（非产品限制）
 
 - editable loader 缓存补丁在重装 editable hook 后必须重跑（`patch_editable_loader.py`）。
-- 不要恢复 `D:\sn\winports\gap\runtime\bin\link.exe`。
+- 不要恢复 `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap\runtime\bin\link.exe`。
 - 重型 Sage 任务串行运行（共享 `~/.sage/cache`）。
 - doctest runner 必须重定向到文件，不能用 PIPE。
 

@@ -4,7 +4,7 @@
   (_run_install), replacing the previous "not implemented" stub:
   - pure-data packages (database_knotinfo, database_matroids) are installed
     with pip if necessary and registered in
-    D:\sn\winports\installed_spkgs.json (JSON with installed_at and
+    D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\installed_spkgs.json (JSON with installed_at and
     method fields);
   - compiled or unknown package names produce a friendly error that points
     to the MSVC / conda_fetch.py workflow instead of trying to build;

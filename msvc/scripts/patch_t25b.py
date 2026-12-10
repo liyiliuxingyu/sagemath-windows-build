@@ -1,4 +1,4 @@
-p = r"D:\sn\sage-10.10\src\sage\cli\__init__.py"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\cli\__init__.py"
 lines = open(p, encoding="utf-8").read().split(chr(10))
 out = []
 replaced = False
@@ -33,7 +33,7 @@ _PURE_DATA_PACKAGES = {
 }
 
 #: Where the port keeps track of the packages that sage -i registered.
-_PORT_REGISTRY = r"D:\\sn\\winports\\installed_spkgs.json"
+_PORT_REGISTRY = r"D:\\Users\\liyi\\Documents\\deepseek-harness\\sagemath\\sn\\winports\\installed_spkgs.json"
 
 
 def _load_registry():

@@ -1,5 +1,5 @@
 import os
-inc = r"D:\sn\winports\gap-msvc\include"
+inc = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\include"
 def rt(p, t):
     open(p, "w", encoding="ascii", newline=chr(10)).write(t)
 

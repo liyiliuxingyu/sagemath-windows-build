@@ -1,4 +1,4 @@
-p = r"D:\sn\sage-10.10\src\sage\libs\gap\element.pyx"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\libs\gap\element.pyx"
 t = open(p, encoding="utf-8").read()
 old = """            sage: libgap_exec = libgap.eval("Exec")
             # [local native-Windows port] GAP's Exec() needs subprocess

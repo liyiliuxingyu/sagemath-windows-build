@@ -11,8 +11,8 @@
   issues) and still fails Givaro `Modular<RNSIntegerMod>` instantiation.
 
 ### Work done
-- Staged `D:\sn\winports\fflas-msvc\include\fflas-ffpack` and
-  `D:\sn\winports\linbox-msvc\include\linbox`.
+- Staged `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\fflas-msvc\include\fflas-ffpack` and
+  `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\linbox-msvc\include\linbox`.
 - FFLAS patches: native `config.h`, full reference CBLAS shim in
   `config-blas.h` (no BLAS library needed), `_aligned_malloc` in
   align-allocator, MSVC-compatible `paladin/parallel.h` sequential macros,

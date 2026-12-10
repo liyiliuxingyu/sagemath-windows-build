@@ -5,29 +5,29 @@ Date: 2026-12-06  (board: 31/34 tasks completed; T02/T03/T28 blocked)
 ## Environment
 
 - Python env: D:\Users\liyi\Documents\deepseek-harness\sagemath\native\miniforge3\envs\sage-dev
-- Sage source / build: D:\sn\sage-10.10 (meson-python editable build in build\cp312)
-- Activate the environment with:  call D:\sn\singular-port\env_sage_dev.bat
+- Sage source / build: D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10 (meson-python editable build in build\cp312)
+- Activate the environment with:  call D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\env_sage_dev.bat
   (bypasses the unreliable mamba activate; sets MSVC, LIB/INCLUDE, GAP/Maxima
   variables, short TMP=D:\t, etc.)
-- Custom optional-library prefixes: D:\sn\winports\*  (ecl, ecm, ffmpeg,
+- Custom optional-library prefixes: D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\*  (ecl, ecm, ffmpeg,
   imagemagick, jmol, homfly, braiding, coxeter3, mcqd, sirocco, lcalc,
   maxima source tree, gap installation, tex-alt, 7zip, innoextract).
-- Maxima source + 181 ECL fasls: D:\sn\winports\pkgs\maxima\src\maxima-5.49.0
-- GAP artifacts (disabled): D:\sn\winports\gap_built_pyd (the official GAP
+- Maxima source + 181 ECL fasls: D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\pkgs\maxima\src\maxima-5.49.0
+- GAP artifacts (disabled): D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap_built_pyd (the official GAP
   Windows build is MSYS2/Cygwin-based; see BLOCKED_REPORT.md).
 
 ## How to use
 
-    call D:\sn\singular-port\env_sage_dev.bat
-    cd /d D:\sn\sage-10.10
+    call D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\env_sage_dev.bat
+    cd /d D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10
     sage --version
     sage -c "print(integral(x*x, x)); print(GF(16).order())"
     python -c "from sage.all import *; print(factor(360))"
 
     :: rebuild after C/Cython changes:
-    cmd /c D:\sn\singular-port\run_fullbuild.bat
+    cmd /c D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\run_fullbuild.bat
     :: tooling:
-    python D:\sn\singular-port\port.py doctor|verify --quick|build|clean|docs|pdf
+    python D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\port.py doctor|verify --quick|build|clean|docs|pdf
 
 ## Verified status (FINAL_VERIFY.log / CLI_TEST.log)
 

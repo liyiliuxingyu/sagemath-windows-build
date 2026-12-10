@@ -14,7 +14,7 @@ sage/all.py) all require a working in-process libgap.
 Evidence gathered over many rounds:
 1. The official GAP 4.16.1 Windows installer was obtained (via the
    gh-proxy.com GitHub proxy) and installed; a copy lives in
-   D:\sn\winports\gap.  Layout: MSYS2 runtime + native GAP build in
+   D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap.  Layout: MSYS2 runtime + native GAP build in
    runtime\opt\gap-4.16.1 (gap.exe, libgap.dll, src/ headers).
 2. dumpbin /dependents libgap.dll:
    cygwin1.dll, cyggmp-10.dll, cygreadline8.dll, cygz.dll,
@@ -32,7 +32,7 @@ Evidence gathered over many rounds:
    are not supported inside a native (non-Cygwin) process - this is the
    root cause.
 5. Mitigation: the built .pyd files were moved to
-   D:\sn\winports\gap_built_pyd so the normal Sage build keeps working;
+   D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap_built_pyd so the normal Sage build keeps working;
    sage.all imports and the port's verified feature set is unaffected.
 
 ## Persistence of the blocking condition

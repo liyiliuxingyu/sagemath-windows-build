@@ -1,9 +1,9 @@
 ## 140. T94: multi-ABI (3.12/3.13/3.14) wheels - started
 
 ### Toolchains
-- CPython 3.13.17 -> `D:\sn\py313`; CPython 3.14.11 -> `D:\sn\py314`
+- CPython 3.13.17 -> `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\py313`; CPython 3.14.11 -> `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\py314`
   (official installers, headers/libs + pip present).
-- venvs: `D:\sn\venv313`, `D:\sn\venv314`.
+- venvs: `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\venv313`, `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\venv314`.
 
 ### Dependencies (both new ABIs)
 - numpy 2.5.5, scipy 1.18.1, gmpy2 2.3.2, cysignals 1.13.1,
@@ -11,7 +11,7 @@
   meson, meson-python, pkgconfig, sympy/mpmath/networkx/ipython etc.
 - cypari2 2.2.9 built from patched sdist for cp313 and cp314 against the
   existing conda PARI 2.17.3; patches: MSVC `-v` checks removed,
-  `pari_datadir=D:\sn\pari-share` (pari.desc + data dirs).
+  `pari_datadir=D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\pari-share` (pari.desc + data dirs).
 - fpylll/pplpy unavailable on Windows for these ABIs; verified sage.all
   imports without them.
 

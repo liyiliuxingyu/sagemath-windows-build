@@ -2,12 +2,12 @@
 p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\native\miniforge3\envs\sage-dev\etc\conda\activate.d\zz_offline_tools.bat"
 t = open(p, encoding="latin-1").read()
 if "winports\\ecl" not in t:
-    t = t.rstrip() + chr(10) + 'set "PATH=D:\\sn\\winports\\ecl;%PATH%"' + chr(10)
+    t = t.rstrip() + chr(10) + 'set "PATH=D:\\Users\\liyi\\Documents\\deepseek-harness\\sagemath\\sn\\winports\\ecl;%PATH%"' + chr(10)
     open(p, "w", encoding="latin-1", newline=chr(10)).write(t)
     print("activate.d ecl PATH added")
 
 # 2) libs/meson.build: Windows ecl dependency
-p = r"D:\sn\sage-10.10\src\sage\libs\meson.build"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\libs\meson.build"
 t = open(p, encoding="utf-8").read()
 old = """use_system_ecl = false
 if is_windows

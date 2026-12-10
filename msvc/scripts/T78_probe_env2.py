@@ -12,7 +12,7 @@ for pat in ['*blas*','*lapack*','*ecl*','*gc*']:
     print(pat, [os.path.basename(x) for x in glob.glob(os.path.join(lib,pat))][:10])
 print('lib/ecl exists:', os.path.isdir(os.path.join(env,'lib','ecl')), os.listdir(os.path.join(env,'lib','ecl'))[:10] if os.path.isdir(os.path.join(env,'lib','ecl')) else '')
 # winports ecl dir
-wp = r'D:\sn\winports\ecl'
+wp = r'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\ecl'
 if os.path.isdir(wp):
     for root, dirs, files in os.walk(wp):
         for f in files:
@@ -26,5 +26,5 @@ print('env/bin sample:', [x for x in os.listdir(b) if any(k in x.lower() for k i
 print('Scripts sample:', [x for x in os.listdir(os.path.join(env,'Scripts')) if any(k in x.lower() for k in ('sage','ecl','regina','khoca'))][:20])
 # mip file
 for cand in ['mip.py','mip.pyx']:
-    p = os.path.join(r'D:\sn\sage-10.10\src\sage\numerical', cand)
+    p = os.path.join(r'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\numerical', cand)
     print(cand, os.path.isfile(p))

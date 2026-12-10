@@ -4,7 +4,7 @@
 A **native MSVC-built libgap.dll** now exists, completely independent of the
 MSYS2/Cygwin GAP binaries:
 
-- Workdir: D:\sn\winports\gap-msvc
+- Workdir: D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc
   - src/ (GAP 4.16.1 kernel sources copied from the installer, with local patches)
   - include/ (POSIX shim headers for MSVC/clang-cl)
   - build/ (patched config.h + version.h/version.c)
@@ -23,7 +23,7 @@ MSYS2/Cygwin GAP binaries:
   GAP_MarkBag, GAP_CollectBags etc.
 
 ### Porting changes (documented for future sessions)
-- POSIX shims in D:\sn\winports\gap-msvc\include (unistd.h, termios.h,
+- POSIX shims in D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\include (unistd.h, termios.h,
   dirent.h, dlfcn.h, sys/time.h, sys/resource.h, sys/wait.h, sys/mman.h,
   sys/select.h, sys/ioctl.h, pty.h, spawn.h, poll.h, sys/utsname.h) plus
   shims.c implementing them over Win32 (file I/O, directory enumeration,

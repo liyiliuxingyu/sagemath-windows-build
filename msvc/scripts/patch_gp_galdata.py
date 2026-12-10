@@ -1,4 +1,4 @@
-p = r"D:\sn\sage-10.10\src\sage\interfaces\gp.py"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\interfaces\gp.py"
 t = open(p, encoding="utf-8").read()
 old = """        Expect.__init__(self,
                         name='pari',
@@ -19,7 +19,7 @@ new = """        gp_env = {}
             # (galdata); the conda-built gp.exe has a hard-coded build prefix.
             _galdata = os.environ.get("GP_DATA_DIR")
             if not _galdata:
-                _cand = r"D:\\sn\\winports\\pari-galdata\\data\\galdata"
+                _cand = r"D:\\Users\\liyi\\Documents\\deepseek-harness\\sagemath\\sn\\winports\\pari-galdata\\data\\galdata"
                 if os.path.isdir(_cand):
                     _galdata = _cand
             if _galdata:

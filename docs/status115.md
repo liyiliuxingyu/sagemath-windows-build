@@ -19,7 +19,7 @@
 ### T76 - Givaro core MSVC build (completed by givaro-builder)
 - 36/36 translation units compile with clang-cl 19.1.7 + MSVC link.exe
   (/std:c++17 /MD /O2); static givaro.lib (847 KB) is produced in
-  `D:\sn\winports\givaro-msvc`.
+  `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\givaro-msvc`.
 - Acceptance test `test_givaro.cpp` passes (Integer add/sub/mul/div-mod/gcd/
   pow/string with 30-digit operands; ZRing<Integer>; Modular<Integer> in
   Z/1000000007Z).

@@ -5,7 +5,7 @@ remaining-issues survey (option C).
 
 ## What was built
 ### FFLAS-FFPACK 2.5.0 (header-only)
-- `D:\sn\winports\fflas-msvc\include\fflas-ffpack` staged from
+- `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\fflas-msvc\include\fflas-ffpack` staged from
   `linalg-src/fflas-ffpack-2.5.0`; patches: native `config.h`, complete
   reference CBLAS shim in `config-blas.h` (no BLAS library required),
   MSVC-compatible `paladin/parallel.h` macros, `_aligned_malloc` in
@@ -13,7 +13,7 @@ remaining-issues survey (option C).
   `field/rns-double.inl` replaced by plain loops.
 
 ### LinBox 1.7.0 (headers + 5 sources)
-- `D:\sn\winports\linbox-msvc\include\linbox` staged from
+- `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\linbox-msvc\include\linbox` staged from
   `linalg-src/linbox-1.7.0/linbox`; native `config.h` with
   `__LINBOX_SIZEOF_*`, FLINT/MPFR/NTL enabled, no POSIX/pthread/IML/OCL.
 - `liblinbox.lib` built from the five library sources

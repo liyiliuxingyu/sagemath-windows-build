@@ -4,13 +4,13 @@ English original. Chinese translation: [PACKAGING_ASSESSMENT.zh-CN.md](PACKAGING
 
 ## Current state
 The port is a working directory layout, not a relocatable package:
-- Sage source/build: `D:\sn\sage-10.10` (editable meson-python build in
+- Sage source/build: `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10` (editable meson-python build in
   `build/cp312`),
 - conda env `sage-dev`: `D:\Users\liyi\...\envs\sage-dev` (~3-4 GB),
-- native libraries/tools: `D:\sn\winports` (GAP, PARI, MiKTeX, graphviz,
+- native libraries/tools: `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports` (GAP, PARI, MiKTeX, graphviz,
   lrslib, TinyTeX ...),
-- external data: `D:\sn\winports\sage-data` (about 11 GB reflexive polytopes),
-- port scripts/docs: `D:\sn\singular-port`.
+- external data: `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\sage-data` (about 11 GB reflexive polytopes),
+- port scripts/docs: `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port`.
 Hard-coded absolute paths are used in `env_sage_dev.bat`, `activate.d` hooks,
 the editable loader and several build scripts.
 

@@ -6,8 +6,8 @@ set "INCLUDE=%CONDA_PREFIX%\Library\include;%INCLUDE%"
 set "PYTHONUTF8=1"
 set "PYTHONIOENCODING=utf-8"
 set "SAGE_NUM_THREADS=1"
-set "SAGE_DOC=D:\sn\sage-10.10\build\cp312\src\doc"
-set "SAGE_DOC_SRC=D:\sn\sage-10.10\build\cp312\src\doc"
-cd /d D:\sn\sage-10.10
-python -u D:\sn\singular-port\build_docs_master.py %* >> D:\sn\singular-port\docs_build\master.log 2>&1
-echo MASTER_EXIT=%ERRORLEVEL% >> D:\sn\singular-port\docs_build\master.log
+set "SAGE_DOC=D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\build\cp312\src\doc"
+set "SAGE_DOC_SRC=D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\build\cp312\src\doc"
+cd /d D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10
+python -u D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\build_docs_master.py %* >> D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\docs_build\master.log 2>&1
+echo MASTER_EXIT=%ERRORLEVEL% >> D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\docs_build\master.log

@@ -1,5 +1,5 @@
 import json
-p = r"D:\sn\singular-port\doctest_baseline_expected.json"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\doctest_baseline_expected.json"
 d = json.load(open(p, encoding="utf-8"))
 add = {
  "sage/rings/polynomial/polynomial_zmod_flint.pyx": "LLP64/32-bit-limb limitation: FLINT path limited to modulus <= 2^32-1; NTL ZZ_p path for larger moduli crashes in this Windows build (needs NTL rebuild)",

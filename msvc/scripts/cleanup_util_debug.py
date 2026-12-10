@@ -1,4 +1,4 @@
-p = r"D:\sn\sage-10.10\src\sage\libs\gap\util.pyx"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\libs\gap\util.pyx"
 t = open(p, encoding="utf-8").read()
 
 blocks = [

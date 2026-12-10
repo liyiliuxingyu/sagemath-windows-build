@@ -1,4 +1,4 @@
-p = r"D:\sn\singular-port\t20_pdf_all.py"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\t20_pdf_all.py"
 t = open(p, encoding="utf-8").read()
 # replace pdf_path function
 start = t.find("def pdf_path(doc):")

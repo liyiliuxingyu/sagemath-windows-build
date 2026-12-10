@@ -1,5 +1,5 @@
 import os
-b = r"D:\sn\winports\build\coxeter3"
+b = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\build\coxeter3"
 # 1) remove duplicate printHeckeElt declaration in files.h
 p = os.path.join(b, "files.h")
 lines = open(p, encoding="latin-1").read().split(chr(10))

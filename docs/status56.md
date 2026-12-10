@@ -4,7 +4,7 @@
 - libLfunction 2.1.0 (from the Sage mirror upstream/lcalc tarball) built with
   MSVC from its 7 .cc files; a hand-written config.h was used, with
   -DPRECISION_DOUBLE (the "double" precision default of lcalc's configure).
-- Static library lcalc.lib (2.6 MB) installed in D:\sn\winports\lcalc with
+- Static library lcalc.lib (2.6 MB) installed in D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\lcalc with
   headers under include/lcalc/ (so that Sage's lcalc_sage.h, which includes
   "lcalc/L.h", resolves).
 - src/sage/libs/lcalc/meson.build got a Windows declare_dependency with

@@ -47,5 +47,5 @@ lim_zh = """
 数据库文件、rpy2、Mathics3、kenzo，feature 探测均为 present；完整表格与注意
 事项见 T78_OPTIONAL_LIBS.md。
 """
-append(r"D:\sn\singular-port\LIMITATIONS.md", lim_en)
-append(r"D:\sn\singular-port\LIMITATIONS.zh-CN.md", lim_zh)
+append(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\LIMITATIONS.md", lim_en)
+append(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\LIMITATIONS.zh-CN.md", lim_zh)

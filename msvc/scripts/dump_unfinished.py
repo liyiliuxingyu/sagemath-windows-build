@@ -1,7 +1,7 @@
 import json, os, collections
-S = r"D:\sn\singular-port\doctest_baseline_state.json"
-E = r"D:\sn\singular-port\doctest_baseline_expected.json"
-C = r"D:\sn\singular-port\capability_matrix.json"
+S = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\doctest_baseline_state.json"
+E = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\doctest_baseline_expected.json"
+C = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\capability_matrix.json"
 s = json.load(open(S, encoding="utf-8"))
 exp = json.load(open(E, encoding="utf-8"))
 cap = json.load(open(C, encoding="utf-8"))

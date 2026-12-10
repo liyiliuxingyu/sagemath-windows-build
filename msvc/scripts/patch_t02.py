@@ -1,14 +1,14 @@
 import re
 
 # 1) generate libgap.def from dumpbin output
-txt = open(r"D:\sn\singular-port\libgap_exports.txt", encoding="utf-8", errors="replace").read()
+txt = open(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\libgap_exports.txt", encoding="utf-8", errors="replace").read()
 names = []
 for line in txt.split(chr(10)):
     m = re.match(r"\s+\d+\s+[0-9A-Fa-f]+\s+[0-9A-Fa-f]+\s+(\S+)\s*$", line)
     if m:
         names.append(m.group(1))
 print("export names:", len(names))
-with open(r"D:\sn\winports\gap\lib\libgap.def", "w", encoding="ascii", newline=chr(10)) as f:
+with open(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap\lib\libgap.def", "w", encoding="ascii", newline=chr(10)) as f:
     f.write("LIBRARY libgap.dll" + chr(10) + "EXPORTS" + chr(10))
     for n in names:
         f.write("  " + n + chr(10))
@@ -19,8 +19,8 @@ p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\native\miniforge3\envs\s
 t = open(p, encoding="latin-1").read()
 if "GAP_RUNTIME_BIN" not in t:
     add = '@REM [STATUS 64] GAP 4.16.1 (official Windows build, includes MSYS2 runtime)' + chr(10)
-    add += 'set "GAP_PREFIX=D:\\sn\\winports\\gap\\runtime\\opt\\gap-4.16.1"' + chr(10)
-    add += 'set "GAP_RUNTIME_BIN=D:\\sn\\winports\\gap\\runtime\\bin"' + chr(10)
+    add += 'set "GAP_PREFIX=D:\\Users\\liyi\\Documents\\deepseek-harness\\sagemath\\sn\\winports\\gap\\runtime\\opt\\gap-4.16.1"' + chr(10)
+    add += 'set "GAP_RUNTIME_BIN=D:\\Users\\liyi\\Documents\\deepseek-harness\\sagemath\\sn\\winports\\gap\\runtime\\bin"' + chr(10)
     add += 'set "PATH=%GAP_PREFIX%\\bin;%GAP_RUNTIME_BIN%;%PATH%"' + chr(10)
     t = t.rstrip() + chr(10) + add
     open(p, "w", encoding="latin-1", newline=chr(10)).write(t)
@@ -29,7 +29,7 @@ else:
     print("activate.d already")
 
 # 3) meson: Windows gap dependency
-p2 = r"D:\sn\sage-10.10\src\meson.build"
+p2 = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\meson.build"
 t2 = open(p2, encoding="utf-8").read()
 old = """gap = dependency('libgap', version: '>=4.13.0', required: false)
 if not gap.found()

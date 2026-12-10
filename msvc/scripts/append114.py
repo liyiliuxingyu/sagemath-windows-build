@@ -1,5 +1,5 @@
-﻿p = r"D:\sn\singular-port\STATUS.md"
-ad = open(r"D:\sn\singular-port\status114.md", encoding="utf-8").read()
+﻿p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\STATUS.md"
+ad = open(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\status114.md", encoding="utf-8").read()
 t = open(p, encoding="utf-8").read()
 if "## 114. T72 diagnosis" in t:
     print("already present")

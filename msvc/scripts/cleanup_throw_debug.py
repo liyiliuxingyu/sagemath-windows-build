@@ -1,5 +1,5 @@
 import re
-p = r"D:\sn\winports\gap-msvc\src\error.c"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\src\error.c"
 t = open(p, encoding="utf-8", errors="replace").read()
 blocks = [
 '''    fprintf(stderr, "[DBG-CEI] enter msg=%s quit=%d returnVoid=%d\\n", msg ? (char *)msg : "(null)", (int)justQuit, (int)mayReturnVoid);
@@ -28,7 +28,7 @@ for b in blocks:
 open(p, "w", encoding="utf-8", newline="\n").write(t)
 print("error.c removed", n, "debug blocks; leftovers:", "[DBG-" in t)
 
-p = r"D:\sn\winports\gap-msvc\src\trycatch.c"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\src\trycatch.c"
 t = open(p, encoding="utf-8", errors="replace").read()
 b = '''    fprintf(stderr, "[DBG-THROW] before longjmp: depth=%d buf=%p rsp0=%p rsp1=%p self=%p\\n",
             depth, (void *)STATE(ReadJmpError),

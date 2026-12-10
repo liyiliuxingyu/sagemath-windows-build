@@ -1,5 +1,5 @@
 import os, re
-inc = r"D:\sn\winports\gap-msvc\include"
+inc = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\include"
 
 # 1) compat header: pre-include winsock2/windows in right order
 p = os.path.join(inc, "gap_msvc_compat.h")
@@ -32,14 +32,14 @@ t = t.replace("struct pollfd { int fd; short events; short revents; };",
 open(p, "w", encoding="ascii", newline=chr(10)).write(t)
 
 # 3) shims.c mode_t
-p = r"D:\sn\winports\gap-msvc\src\shims.c"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\src\shims.c"
 t = open(p, encoding="utf-8").read()
 t = t.replace("int posix_spawn_file_actions_addopen(void *a, int fd, const char *p, int of, mode_t m)",
               "int posix_spawn_file_actions_addopen(void *a, int fd, const char *p, int of, unsigned short m)")
 open(p, "w", encoding="utf-8", newline=chr(10)).write(t)
 
 # 4) rename GAP's LoadString function in saveload.c
-p = r"D:\sn\winports\gap-msvc\src\saveload.c"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\src\saveload.c"
 t = open(p, encoding="utf-8", errors="replace").read()
 n = t.count("LoadString(")
 t = t.replace("LoadString(", "GAP_LoadString(")

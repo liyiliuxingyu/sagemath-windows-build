@@ -1,5 +1,5 @@
 import os, re
-inc = r"D:\sn\winports\gap-msvc\include"
+inc = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\include"
 os.makedirs(os.path.join(inc, "sys"), exist_ok=True)
 
 def w(name, text):

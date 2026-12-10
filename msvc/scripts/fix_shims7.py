@@ -1,5 +1,5 @@
 import os, re
-inc = r"D:\sn\winports\gap-msvc\include"
+inc = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\include"
 p = os.path.join(inc, "gap_msvc_compat.h")
 t = open(p, encoding="ascii").read()
 if "GAP_DISABLE_SUBPROCESS_CODE" not in t:
@@ -19,7 +19,7 @@ open(p, "w", encoding="ascii", newline=chr(10)).write(t)
 print("compat: subprocess disabled + S_IS macros")
 
 # patch sysfiles.c stat/lstat/mkdir
-p = r"D:\sn\winports\gap-msvc\src\sysfiles.c"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\src\sysfiles.c"
 t = open(p, encoding="utf-8", errors="replace").read()
 n1 = t.count("stat(")
 t = re.sub(r"(?<![_A-Za-z])stat\(", "_stat(", t)

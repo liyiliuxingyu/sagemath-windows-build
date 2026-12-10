@@ -1,6 +1,6 @@
 import re
 
-P = r"D:\sn\sage-10.10\src\sage\rings\polynomial\multi_polynomial_libsingular.pyx"
+P = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\rings\polynomial\multi_polynomial_libsingular.pyx"
 t = open(P, encoding="utf-8").read()
 
 if "_flint_factor_qq" in t:

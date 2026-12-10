@@ -19,9 +19,9 @@
     Got:
         <BLANKLINE>
         Traceback (most recent call last):
-          File "D:\sn\sage-10.10\src\sage\doctest\forker.py", line 822, in _run
+          File "D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\doctest\forker.py", line 822, in _run
             self.compile_and_execute(example, compiler, test.globs)
-          File "D:\sn\sage-10.10\src\sage\doctest\forker.py", line 1247, in compile_and_execute
+          File "D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\doctest\forker.py", line 1247, in compile_and_execute
             exec(compiled, globs)
           File "<doctest sage.matrix.constructor.matrix[123]>", line 1, in <module>
 
@@ -30,9 +30,9 @@
         assert len(X) == len(set(hash(x) for x in X))
     Exception raised:
         Traceback (most recent call last):
-          File "D:\sn\sage-10.10\src\sage\doctest\forker.py", line 822, in _run
+          File "D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\doctest\forker.py", line 822, in _run
             self.compile_and_execute(example, compiler, test.globs)
-          File "D:\sn\sage-10.10\src\sage\doctest\forker.py", line 1247, in compile_and_execute
+          File "D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\doctest\forker.py", line 1247, in compile_and_execute
             exec(compiled, globs)
           File "<doctest sage.rings.algebraic_closure_finite_field.AlgebraicClosureFiniteFieldElement.int[22]>", line 1, in <module>
             assert len(X) == len(set(hash(x) for x in X))
@@ -118,30 +118,30 @@
         GF(p)(int(p + 1))                                                     # needs sage.libs.pari sage.rings.finite_rings
     Exception raised:
         Traceback (most recent call last):
-          File "D:\sn\sage-10.10\src\sage\doctest\forker.py", line 822, in _run
+          File "D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\doctest\forker.py", line 822, in _run
             self.compile_and_execute(example, compiler, test.globs)
-          File "D:\sn\sage-10.10\src\sage\doctest\forker.py", line 1247, in compile_and_execute
+          File "D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\doctest\forker.py", line 1247, in compile_and_execute
             exec(compiled, globs)
           File "<doctest sage.rings.finite_rings.integer_mod.IntegerMod_gmp.noexcept[1]>", line 1, in <module>
             GF(p)(int(p + Integer(1)))                                                     # needs sage.libs.pari sage.rings.finite_rings
             ^^^^^
           File "sage/structure/factory.pyx", line 372, in sage.structure.factory.UniqueFactory.__call__
           File "sage/structure/factory.pyx", line 415, in sage.structure.factory.UniqueFactory.get_object
-          File "D:\sn\sage-10.10\src\sage\misc\decorators.py", line 656, in wrapper
+          File "D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\misc\decorators.py", line 656, in wrapper
 
 ## sage/rings/finite_rings/residue_field.pyx | fail | failures 7
     Failed example:
         Rf = F1.residue_field(reduct_id)
     Exception raised:
         Traceback (most recent call last):
-          File "D:\sn\sage-10.10\src\sage\doctest\forker.py", line 822, in _run
+          File "D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\doctest\forker.py", line 822, in _run
             self.compile_and_execute(example, compiler, test.globs)
-          File "D:\sn\sage-10.10\src\sage\doctest\forker.py", line 1247, in compile_and_execute
+          File "D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\doctest\forker.py", line 1247, in compile_and_execute
             exec(compiled, globs)
           File "<doctest sage.rings.finite_rings.residue_field[51]>", line 1, in <module>
             Rf = F1.residue_field(reduct_id)
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-          File "D:\sn\sage-10.10\src\sage\rings\number_field\number_field.py", line 6972, in residue_field
+          File "D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\rings\number_field\number_field.py", line 6972, in residue_field
             return ResidueField(prime, names=names, check=False)
                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
     Failed example:
@@ -156,9 +156,9 @@
         maxima(-oo)                                                           # needs sage.symbolic
     Exception raised:
         Traceback (most recent call last):
-          File "D:\sn\sage-10.10\src\sage\doctest\forker.py", line 822, in _run
+          File "D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\doctest\forker.py", line 822, in _run
             self.compile_and_execute(example, compiler, test.globs)
-          File "D:\sn\sage-10.10\src\sage\doctest\forker.py", line 1247, in compile_and_execute
+          File "D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\doctest\forker.py", line 1247, in compile_and_execute
             exec(compiled, globs)
           File "<doctest sage.rings.infinity.AnInfinity.str[0]>", line 1, in <module>
             maxima(-oo)                                                           # needs sage.symbolic

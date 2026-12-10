@@ -1,7 +1,7 @@
 """Stage FFLAS-FFPACK / LinBox headers for the native Windows (MSVC ABI) port.
 
-This script reproduces D:\sn\winports\fflas-msvc and D:\sn\winports\linbox-msvc
-from the sources in D:\sn\winports\linalg-src, applying the patches needed to
+This script reproduces D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\fflas-msvc and D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\linbox-msvc
+from the sources in D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\linalg-src, applying the patches needed to
 compile the headers with clang-cl (MSVC ABI):
 
   - FFLAS: config.h (native config, no BLAS/LAPACK/pthreads), config-blas.h
@@ -15,12 +15,12 @@ import os
 import re
 import shutil
 
-SRC = r"D:\sn\winports\linalg-src"
+SRC = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\linalg-src"
 FFLAS_SRC = os.path.join(SRC, "fflas-ffpack-2.5.0", "fflas-ffpack")
 LINBOX_SRC = os.path.join(SRC, "linbox-1.7.0", "linbox")
-FFLAS_DST = r"D:\sn\winports\fflas-msvc\include\fflas-ffpack"
-LINBOX_DST = r"D:\sn\winports\linbox-msvc\include\linbox"
-GIVARO_SHIM = r"D:\sn\winports\givaro-msvc\shim"
+FFLAS_DST = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\fflas-msvc\include\fflas-ffpack"
+LINBOX_DST = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\linbox-msvc\include\linbox"
+GIVARO_SHIM = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\givaro-msvc\shim"
 
 
 def copy_dir(src, dst):

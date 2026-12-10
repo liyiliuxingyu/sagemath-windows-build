@@ -1,4 +1,4 @@
-p = r"D:\sn\singular-port\env_sage_dev.bat"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\env_sage_dev.bat"
 t = open(p, encoding="latin-1").read()
 if "set \"LIB=" not in t:
     t = t.replace('set "PYTHONUTF8=1"', 'set "LIB=%CONDA_PREFIX%\\Library\\lib;%LIB%"' + chr(10) + 'set "INCLUDE=%CONDA_PREFIX%\\Library\\include;%INCLUDE%"' + chr(10) + 'set "PYTHONUTF8=1"', 1)

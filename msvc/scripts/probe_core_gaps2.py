@@ -21,7 +21,7 @@ probe("simplify", lambda: simplify((x^2-1)/(x-1)))
 
 def plot_probe():
     p = plot(sin(x), (x, 0, 1))
-    fn = r'D:\sn\singular-port\sym_plot_test.png'
+    fn = r'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\sym_plot_test.png'
     p.save(fn)
     return os.path.getsize(fn) > 1000
 probe("plot -> png", plot_probe)

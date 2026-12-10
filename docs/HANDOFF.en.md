@@ -15,20 +15,20 @@ this file is an English digest for bilingual access.
 - Machine: Win10, 4 GB RAM, builds/docs use -j1.
 
 ## 2. Key paths
-- Sage source: `D:\sn\sage-10.10` (meson-python editable build in `build/cp312`).
+- Sage source: `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10` (meson-python editable build in `build/cp312`).
 - conda env: `D:\Users\liyi\Documents\deepseek-harness\sagemath\native\miniforge3\envs\sage-dev`.
-- Build script: `D:\sn\singular-port\run_fullbuild.bat` (log fullbuild.log).
+- Build script: `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\run_fullbuild.bat` (log fullbuild.log).
 - Status documents: `STATUS.md` (full history, sections 1-105), `VERIFICATION.md`.
-- Port workspace: `D:\sn\singular-port` (scripts, patches, docs, logs).
-- Third-party sources/builds: `D:\sn\winports\{src,build,pkgs}`.
-- Native tools: `D:\sn\winports\{gap-msvc,pari-gcc,tex-alt,graphviz,lrslib,pthreads}`.
-- External data: `D:\sn\winports\sage-data` (POLYTOPE_DATA_DIR).
+- Port workspace: `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port` (scripts, patches, docs, logs).
+- Third-party sources/builds: `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\{src,build,pkgs}`.
+- Native tools: `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\{gap-msvc,pari-gcc,tex-alt,graphviz,lrslib,pthreads}`.
+- External data: `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\sage-data` (POLYTOPE_DATA_DIR).
 
 ## 3. Build process
 ```bat
-call D:\sn\singular-port\env_sage_dev.bat   REM vcvars64 + conda env + activate.d
-cmd /c D:\sn\singular-port\run_fullbuild.bat
-cmd /c D:\sn\singular-port\reconfigure.bat    REM after meson.build changes
+call D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\env_sage_dev.bat   REM vcvars64 + conda env + activate.d
+cmd /c D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\run_fullbuild.bat
+cmd /c D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\reconfigure.bat    REM after meson.build changes
 ```
 - Pure Python edits need no rebuild (editable install).
 - A new Python module needs its package meson.build `py.install_sources`.
@@ -74,7 +74,7 @@ cmd /c D:\sn\singular-port\reconfigure.bat    REM after meson.build changes
   optional libs, packaging, performance hardening, CI, and bilingual docs.
 
 ## 6. Critical pitfalls
-- Do not restore `D:\sn\winports\gap\runtime\bin\link.exe` (shadows MSVC linker).
+- Do not restore `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap\runtime\bin\link.exe` (shadows MSVC linker).
 - Do not run heavy Sage jobs in parallel (shared `~/.sage/cache` race).
 - Doctest runner: file redirection only, never subprocess PIPE.
 - libSingular rebuild must use `libpolys_rebuild`/`kernel_rebuild` archives and

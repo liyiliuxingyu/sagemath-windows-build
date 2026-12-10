@@ -73,7 +73,7 @@ FLINT fmpq_mpoly_factor 回退处理：同一输入总是得到同一分解；fa
 确定性种子（该路径暂未接入 FLINT 回退）。
 """
 
-append(r"D:\sn\singular-port\ENVIRONMENT.md", env_en)
-append(r"D:\sn\singular-port\ENVIRONMENT.zh-CN.md", env_zh)
-append(r"D:\sn\singular-port\LIMITATIONS.md", lim_en)
-append(r"D:\sn\singular-port\LIMITATIONS.zh-CN.md", lim_zh)
+append(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\ENVIRONMENT.md", env_en)
+append(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\ENVIRONMENT.zh-CN.md", env_zh)
+append(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\LIMITATIONS.md", lim_en)
+append(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\LIMITATIONS.zh-CN.md", lim_zh)

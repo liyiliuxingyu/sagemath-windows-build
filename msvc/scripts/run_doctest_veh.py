@@ -46,7 +46,7 @@ print("VEH installed", flush=True)
 import faulthandler
 faulthandler.enable()
 
-os.chdir(r"D:\sn\sage-10.10")
+os.chdir(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10")
 sys.argv = ["sage.doctest", "--serial", "--warn-long", "5.0",
             "--random-seed", "12345",
             r"src\sage\groups\perm_gps\permgroup_element.pyx"]

@@ -1,8 +1,8 @@
 import json, os, re, time, subprocess, sys
 
-STATE = r"D:\sn\singular-port\doctest_baseline_state.json"
-EXP = r"D:\sn\singular-port\doctest_baseline_expected.json"
-LOGD = r"D:\sn\singular-port"
+STATE = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\doctest_baseline_state.json"
+EXP = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\doctest_baseline_expected.json"
+LOGD = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port"
 
 # 1. files verified to pass after T81 patches: map logfile -> rel path
 passing = {
@@ -64,6 +64,6 @@ json.dump(state, open(STATE, "w", encoding="utf-8"), indent=1)
 print("expected entries now:", len(exp))
 
 # 3. regenerate classification + T18
-subprocess.run([sys.executable, r"D:\sn\singular-port\make_classification.py"], check=False)
-subprocess.run([sys.executable, r"D:\sn\singular-port\regen_t18_report.py"], check=False)
+subprocess.run([sys.executable, r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\make_classification.py"], check=False)
+subprocess.run([sys.executable, r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\regen_t18_report.py"], check=False)
 print("done")

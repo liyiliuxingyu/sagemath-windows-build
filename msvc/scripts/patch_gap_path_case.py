@@ -1,4 +1,4 @@
-p = r"D:\sn\winports\gap\runtime\opt\gap-4.16.1\lib\files.gd"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap\runtime\opt\gap-4.16.1\lib\files.gd"
 t = open(p, encoding="utf-8").read()
 old = """        path := GAPInfo.SystemEnvironment.PATH;
         dirs := [];"""

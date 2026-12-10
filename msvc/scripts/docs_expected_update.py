@@ -94,9 +94,9 @@ check_final.py 同样把 interfaces_maxima 视为 expected（缺外部 maxima �
 不存在被静默忽略的失败。
 """
 
-append(r"D:\sn\singular-port\README.md", en_readme)
-append(r"D:\sn\singular-port\README.zh-CN.md", zh_readme)
-append(r"D:\sn\singular-port\USAGE.md", en_usage)
-append(r"D:\sn\singular-port\USAGE.zh-CN.md", zh_usage)
-append(r"D:\sn\singular-port\LIMITATIONS.md", en_lim)
-append(r"D:\sn\singular-port\LIMITATIONS.zh-CN.md", zh_lim)
+append(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\README.md", en_readme)
+append(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\README.zh-CN.md", zh_readme)
+append(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\USAGE.md", en_usage)
+append(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\USAGE.zh-CN.md", zh_usage)
+append(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\LIMITATIONS.md", en_lim)
+append(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\LIMITATIONS.zh-CN.md", zh_lim)

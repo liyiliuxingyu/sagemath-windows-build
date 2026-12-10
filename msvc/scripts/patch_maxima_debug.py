@@ -1,4 +1,4 @@
-p = r"D:\sn\winports\pkgs\maxima\src\maxima-5.49.0\src\maxima.system"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\pkgs\maxima\src\maxima-5.49.0\src\maxima.system"
 t = open(p, encoding="latin-1").read()
 if "DEBUG-DO-COMPILE" not in t:
     t = t.replace("(defun do-compile-ecl (file &rest args)", "(defun do-compile-ecl (file &rest args)" + chr(10) + "  (format t "~&DEBUG-DO-COMPILE file=~a args=~a~%" file args)", 1)

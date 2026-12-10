@@ -102,27 +102,27 @@ DATA=data
 set "BUNDLE=D:\sage-bundle"
 
 REM 1. 带 editable meson 构建的 Sage 源码树（4.89 GB）
-robocopy "D:\sn\sage-10.10" "%BUNDLE%\sage-10.10" /E /XD .git .pytest_cache __pycache__ /XF *.pyc /NFL /NDL /NP
+robocopy "D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10" "%BUNDLE%\sage-10.10" /E /XD .git .pytest_cache __pycache__ /XF *.pyc /NFL /NDL /NP
 
 REM 2. conda 环境（11.8+ GB）。先停止所有 Sage/conda/python 进程。
 robocopy "D:\Users\liyi\Documents\deepseek-harness\sagemath\native\miniforge3\envs\sage-dev" "%BUNDLE%\env\sage-dev" /E /NFL /NDL /NP
 
 REM 3. 必需的 winports 子集
-robocopy "D:\sn\winports\gap"      "%BUNDLE%\winports\gap"      /E /NFL /NDL /NP
-robocopy "D:\sn\winports\gap-msvc" "%BUNDLE%\winports\gap-msvc" /E /NFL /NDL /NP
-robocopy "D:\sn\winports\graphviz" "%BUNDLE%\winports\graphviz" /E /NFL /NDL /NP
-robocopy "D:\sn\winports\ecl"      "%BUNDLE%\winports\ecl"      /E /NFL /NDL /NP
-robocopy "D:\sn\winports\pkgs\maxima" "%BUNDLE%\winports\pkgs\maxima" /E /NFL /NDL /NP
-robocopy "D:\sn\winports\maxima"   "%BUNDLE%\winports\maxima"   /E /NFL /NDL /NP
-copy "D:\sn\winports\maxima_loader.lisp" "%BUNDLE%\winports\" >nul
+robocopy "D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap"      "%BUNDLE%\winports\gap"      /E /NFL /NDL /NP
+robocopy "D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc" "%BUNDLE%\winports\gap-msvc" /E /NFL /NDL /NP
+robocopy "D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\graphviz" "%BUNDLE%\winports\graphviz" /E /NFL /NDL /NP
+robocopy "D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\ecl"      "%BUNDLE%\winports\ecl"      /E /NFL /NDL /NP
+robocopy "D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\pkgs\maxima" "%BUNDLE%\winports\pkgs\maxima" /E /NFL /NDL /NP
+robocopy "D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\maxima"   "%BUNDLE%\winports\maxima"   /E /NFL /NDL /NP
+copy "D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\maxima_loader.lisp" "%BUNDLE%\winports\" >nul
 REM 可选工具（确有需要才复制）：
-robocopy "D:\sn\winports\tex-alt"     "%BUNDLE%\winports\tex-alt"     /E /NFL /NDL /NP
-robocopy "D:\sn\winports\ffmpeg"      "%BUNDLE%\winports\ffmpeg"      /E /NFL /NDL /NP
-robocopy "D:\sn\winports\imagemagick" "%BUNDLE%\winports\imagemagick" /E /NFL /NDL /NP
-robocopy "D:\sn\winports\jmol"        "%BUNDLE%\winports\jmol"        /E /NFL /NDL /NP
+robocopy "D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\tex-alt"     "%BUNDLE%\winports\tex-alt"     /E /NFL /NDL /NP
+robocopy "D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\ffmpeg"      "%BUNDLE%\winports\ffmpeg"      /E /NFL /NDL /NP
+robocopy "D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\imagemagick" "%BUNDLE%\winports\imagemagick" /E /NFL /NDL /NP
+robocopy "D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\jmol"        "%BUNDLE%\winports\jmol"        /E /NFL /NDL /NP
 
 REM 4. port 树（跳过日志、临时目录、本机覆盖文件与缓存）
-robocopy "D:\sn\singular-port" "%BUNDLE%\singular-port" /E /XD _tmp __pycache__ docs_build doctest_baseline_logs portable\generated /XF layout.local.txt /NFL /NDL /NP
+robocopy "D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port" "%BUNDLE%\singular-port" /E /XD _tmp __pycache__ docs_build doctest_baseline_logs portable\generated /XF layout.local.txt /NFL /NDL /NP
 
 mkdir "%BUNDLE%\tmp" 2>nul
 ```
@@ -219,13 +219,13 @@ portable_sage.bat --portable-info      : 打印解析出的根路径 + 存在性
 
 | 源前缀 | 可搬移替换 | 出现位置 |
 | --- | --- | --- |
-| `D:\sn\sage-10.10` | `%SAGE_PORTABLE_SAGE_ROOT%` | 钩子、激活脚本 |
-| `D:\sn\winports` | `%SAGE_PORTABLE_WINPORTS_ROOT%` | 钩子 |
+| `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10` | `%SAGE_PORTABLE_SAGE_ROOT%` | 钩子、激活脚本 |
+| `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports` | `%SAGE_PORTABLE_WINPORTS_ROOT%` | 钩子 |
 | `D:/sn/winports`（正斜杠，Lisp 路径） | `%SAGE_PORTABLE_WINPORTS_FWD%` | Maxima 钩子 |
 | `D:\Users\…\envs\sage-dev` | `%CONDA_PREFIX%` | `zz_singular_cli.bat`、激活脚本 |
-| `D:\sn\singular-port` | `%SAGE_PORTABLE_PORTS_ROOT%` | `zz_singular_cli.bat` |
+| `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port` | `%SAGE_PORTABLE_PORTS_ROOT%` | `zz_singular_cli.bat` |
 | `D:\t`（MSVC 短临时目录） | `%SAGE_PORTABLE_TMP%` | `zz_offline_tools.bat` |
-| `D:\sn\winports\sage-data\reflexive_polytopes` | `%SAGE_PORTABLE_DATA_ROOT%\reflexive_polytopes`（可用 `POLYTOPE_DATA_DIR` 覆盖） | `zz_offline_tools.bat` |
+| `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\sage-data\reflexive_polytopes` | `%SAGE_PORTABLE_DATA_ROOT%\reflexive_polytopes`（可用 `POLYTOPE_DATA_DIR` 覆盖） | `zz_offline_tools.bat` |
 
 这些变量由 `env_sage_dev.portable.bat` 依据自身位置（`%~dp0` → ports 目录 →
 包根）一次性定义。铺装后的钩子还带有从 `%CONDA_PREFIX%\..\..` 重建的回退逻辑，
@@ -249,7 +249,7 @@ portable_sage.bat --portable-info      : 打印解析出的根路径 + 存在性
 4d 自反多面体数据（10.8 GB）刻意不放入核心包。支持三种方式：
 
 1. **放入包内**（最简单，+10.8 GB）：把
-   `D:\sn\winports\sage-data\reflexive_polytopes` 复制到
+   `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\sage-data\reflexive_polytopes` 复制到
    `<bundle>\data\reflexive_polytopes`，无需其他操作。
 2. **放在包旁边**（分发推荐）：把数据复制到
    `D:\sage-data\reflexive_polytopes`，并在
@@ -283,9 +283,9 @@ conda-pack，以便在没有网络/conda 安装的机器上也能制作；`setup
 
 复现脚本：`portable\verify_portable_sim.ps1`；完整日志：
 `portable_sim_verify.log`。脚本在
-`D:\sn\winports\portable-sim\first\bundle` 构造一个假包（桩 `python.exe`、桩 Sage
+`D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\portable-sim\first\bundle` 构造一个假包（桩 `python.exe`、桩 Sage
 树、带真实绝对路径的桩 editable 加载器/安装计划），对其运行 stage，然后把整个包
-复制到 `D:\sn\winports\portable-sim\second\deeper\bundle` 并重复检查。
+复制到 `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\portable-sim\second\deeper\bundle` 并重复检查。
 
 关键结果（全部断言 PASS，末行 `RESULT: PASS`）：
 
@@ -294,7 +294,7 @@ conda-pack，以便在没有网络/conda 安装的机器上也能制作；`setup
   "2 path(s) rewritten"（桩文件有 2 条路径；真实文件有 4332 条）；
 * 假包上的启动器 dry-run：所有根都解析到包内（`root = …\first\bundle`、sage、
   env、winports、data），命令为
-  `"…\env\sage-dev\python.exe" -m sage.cli …`，输出中不出现 `D:\sn` 或
+  `"…\env\sage-dev\python.exe" -m sage.cli …`，输出中不出现 `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn` 或
   `D:\Users\liyi` 路径；
 * 可搬移激活脚本：`CONDA_PREFIX`、`SAGE_PORTABLE_*`、`SINGULAR_BIN`、
   `SINGULARPATH`、`POLYTOPE_DATA_DIR`、`GAP_PREFIX`、`MAXIMA_FAS`、
@@ -346,7 +346,7 @@ conda-pack，以便在没有网络/conda 安装的机器上也能制作；`setup
    （`portable_sage.bat --version > out.txt 2>&1`）。
 * `verify` 对安装计划报 `STALE` → 重新运行 `stage`（计划由 stage 修补；手工复制
    但未运行 stage 的包会保留源码路径）。
-* 导入错误中提到 `D:\sn\sage-10.10` → 未运行 stage 或 editable 加载器未修补；
+* 导入错误中提到 `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10` → 未运行 stage 或 editable 加载器未修补；
    重新 `stage` 并检查 `stage_report.json`。
 * 多面体数据错误 → 见第 7 节。
 

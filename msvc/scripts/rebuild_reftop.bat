@@ -4,13 +4,13 @@ call "D:\Users\liyi\Documents\deepseek-harness\sagemath\native\miniforge3\condab
 set "PYTHONUTF8=1"
 set "PYTHONIOENCODING=utf-8"
 set "SAGE_NUM_THREADS=1"
-set "SAGE_DOC=D:\sn\sage-10.10\build\cp312\src\doc"
-set "SAGE_DOC_SRC=D:\sn\sage-10.10\build\cp312\src\doc"
+set "SAGE_DOC=D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\build\cp312\src\doc"
+set "SAGE_DOC_SRC=D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\build\cp312\src\doc"
 set "SAGE_DOCBUILD_SKIP_SOURCES=1"
-cd /d D:\sn\sage-10.10
-python -u D:\sn\singular-port\build_docs_batch.py html reference_top
+cd /d D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10
+python -u D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\build_docs_batch.py html reference_top
 echo REFTOP2=%ERRORLEVEL%
-python -u D:\sn\singular-port\docs_summary.py > D:\sn\singular-port\docs_build\summary2.txt 2>&1
+python -u D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\docs_summary.py > D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\docs_build\summary2.txt 2>&1
 echo SUMMARY2=%ERRORLEVEL%
-type D:\sn\singular-port\docs_build\summary2.txt
+type D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\docs_build\summary2.txt
 echo REFTOP_DONE

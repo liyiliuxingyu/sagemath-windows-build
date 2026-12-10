@@ -1,8 +1,8 @@
 import os
 import tarfile
 
-src = r"D:\sn\winports\pkgs\sirocco\libsirocco-2.1.1.tar.gz"
-dst = r"D:\sn\winports\pkgs\sirocco\src"
+src = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\pkgs\sirocco\libsirocco-2.1.1.tar.gz"
+dst = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\pkgs\sirocco\src"
 os.makedirs(dst, exist_ok=True)
 if not os.listdir(dst):
     with tarfile.open(src, "r:*") as tar:

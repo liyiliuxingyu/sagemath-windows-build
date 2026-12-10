@@ -1,4 +1,4 @@
-p = r"D:\sn\winports\tex-alt\bin\latexmk_lite.py"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\tex-alt\bin\latexmk_lite.py"
 t = open(p, encoding="utf-8").read()
 if "sanitize_tex_files" not in t:
     func = '''

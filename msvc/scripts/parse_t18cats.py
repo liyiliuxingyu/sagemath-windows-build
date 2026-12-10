@@ -1,6 +1,6 @@
 import re, collections, os
 
-logs = [r"D:\sn\singular-port\t18_batch1.log", r"D:\sn\singular-port\t18_batch2.log", r"D:\sn\singular-port\t18_integer.log"]
+logs = [r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\t18_batch1.log", r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\t18_batch2.log", r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\t18_integer.log"]
 cats = collections.Counter()
 examples = collections.Counter()
 for log in logs:

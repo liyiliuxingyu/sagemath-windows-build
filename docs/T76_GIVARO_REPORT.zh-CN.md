@@ -18,9 +18,9 @@
 
 本次达成了第一种结果。
 
-* 源码树（未修改）：`D:\sn\winports\linalg-src\givaro-4.2.0`
-* 新建构建树：`D:\sn\winports\givaro-msvc`
-* **没有**改动 `D:\sn\sage-10.10\src`。
+* 源码树（未修改）：`D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\linalg-src\givaro-4.2.0`
+* 新建构建树：`D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\givaro-msvc`
+* **没有**改动 `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src`。
 
 ## 2. 环境
 
@@ -33,7 +33,7 @@
 | 运行库 | `/MD`（动态 release CRT；必须与 Sage/Python 扩展 ABI 一致） |
 | GMP | conda 环境 `Library\include\gmp.h`、`gmpxx.h`；静态库 `gmp.lib`、`gmpxx.lib`（环境中没有 `libgmpxx` DLL） |
 | 依赖安装 | **无** —— 未执行任何 mamba/conda/pip 安装，只使用现有 `sage-dev` 环境 |
-| 环境激活 | `call D:\sn\singular-port\env_sage_dev.bat`（设置 `vcvars64` 与 conda 前缀） |
+| 环境激活 | `call D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\env_sage_dev.bat`（设置 `vcvars64` 与 conda 前缀） |
 
 ## 3. 构建策略（用脚本取代 autotools）
 
@@ -44,7 +44,7 @@ Givaro 只提供 GNU autotools，没有 MSVC 工程也没有 CMake。这里不�
 ### 3.1 头文件布桩（`stage_headers.bat`）
 
 把 `src/kernel/**` 与 `src/library/**` 下全部头文件复制到
-`D:\sn\winports\givaro-msvc\include\givaro\`：
+`D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\givaro-msvc\include\givaro\`：
 
 * **扁平目录**：164 个 `.h` + 58 个 `.inl`（满足 Givaro 的
   `#include <givaro/givconfig.h>` 风格引用以及安装布局）；
@@ -65,7 +65,7 @@ Givaro 只提供 GNU autotools，没有 MSVC 工程也没有 CMake。这里不�
 
 ### 3.3 POSIX 兼容层（`shim/` + `src_shim/posixshim.cpp`）
 
-沿用已完成的 `D:\sn\winports\gap-msvc` 移植并做适配：
+沿用已完成的 `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc` 移植并做适配：
 
 | 文件 | 作用 |
 |---|---|
@@ -149,15 +149,15 @@ TEST_RUN_EXIT=0
 
 | 路径 | 说明 |
 |---|---|
-| `D:\sn\winports\givaro-msvc\givaro.lib` | 静态库（847,480 字节） |
-| `D:\sn\winports\givaro-msvc\include\givaro\` | 布桩后的公共头文件（222 个文件 + 13 个子目录） |
-| `D:\sn\winports\givaro-msvc\include\givaro-config.h` | MSVC 配置头 |
-| `D:\sn\winports\givaro-msvc\include\gmp.h`、`gmpxx.h` | 私有的已修补 GMP 头 |
-| `D:\sn\winports\givaro-msvc\shim\` | POSIX 头 shim + `msvc_prelude.h` |
-| `D:\sn\winports\givaro-msvc\src_shim\posixshim.cpp` | Win32 POSIX 函数实现 |
-| `D:\sn\winports\givaro-msvc\*.bat` | 可复现的构建脚本 |
-| `D:\sn\winports\givaro-msvc\test_givaro.cpp`、`test_givaro.exe` | 验收测试 |
-| `D:\sn\winports\givaro-msvc\logs\` | 逐文件状态与完整编译日志 |
+| `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\givaro-msvc\givaro.lib` | 静态库（847,480 字节） |
+| `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\givaro-msvc\include\givaro\` | 布桩后的公共头文件（222 个文件 + 13 个子目录） |
+| `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\givaro-msvc\include\givaro-config.h` | MSVC 配置头 |
+| `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\givaro-msvc\include\gmp.h`、`gmpxx.h` | 私有的已修补 GMP 头 |
+| `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\givaro-msvc\shim\` | POSIX 头 shim + `msvc_prelude.h` |
+| `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\givaro-msvc\src_shim\posixshim.cpp` | Win32 POSIX 函数实现 |
+| `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\givaro-msvc\*.bat` | 可复现的构建脚本 |
+| `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\givaro-msvc\test_givaro.cpp`、`test_givaro.exe` | 验收测试 |
+| `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\givaro-msvc\logs\` | 逐文件状态与完整编译日志 |
 
 ## 5. 逐文件构建状态
 
@@ -256,8 +256,8 @@ T63 对 Givaro -> FFLAS -> LinBox 全栈估计为"数周（L+）"。本次单库
 ## 9. 复现步骤
 
 ```bat
-cd /d D:\sn\winports\givaro-msvc
-call D:\sn\singular-port\env_sage_dev.bat
+cd /d D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\givaro-msvc
+call D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\env_sage_dev.bat
 :: 1. 布桩头文件 + 私有 gmp 头 + shim（一次即可，源码变化后重跑）
 cmd /c stage_headers.bat
 cmd /c patch_gmp_headers.bat

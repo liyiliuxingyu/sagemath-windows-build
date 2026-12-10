@@ -112,7 +112,7 @@ _PURE_DATA_PACKAGES = {
 }
 
 #: Where the port keeps track of the packages that sage -i registered.
-_PORT_REGISTRY = r"D:\sn\winports\installed_spkgs.json"
+_PORT_REGISTRY = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\installed_spkgs.json"
 
 
 def _load_registry():

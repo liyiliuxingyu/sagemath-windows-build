@@ -1,7 +1,7 @@
 ## 111. Round 6: Japanese and Chinese PDF manuals built (T64)
 
 ### Toolchain additions
-- TinyTeX 1 installed at `D:\sn\winports\tinytex`; tlmgr installed
+- TinyTeX 1 installed at `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\tinytex`; tlmgr installed
   platex, uplatex, jsclasses, collection-langjapanese, collection-langchinese,
   collection-xetex and gnu-freefont (FreeSerif/FreeSans/FreeMono).
 - `latexmk_lite.py`: pLaTeX/uLaTeX support (SAGE_LATEX_ENGINE=platex/uplatex);

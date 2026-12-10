@@ -1,6 +1,6 @@
 import os, glob
-src = r"D:\sn\sage-10.10\src\sage"
-build = r"D:\sn\sage-10.10\build\cp312\src\sage"
+src = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage"
+build = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\build\cp312\src\sage"
 pyx = [p for p in glob.glob(os.path.join(src, "**", "*.pyx"), recursive=True)]
 pyd = set()
 for p in glob.glob(os.path.join(build, "**", "*.pyd"), recursive=True):

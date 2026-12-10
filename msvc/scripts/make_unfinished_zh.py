@@ -1,6 +1,6 @@
 import json, time
-S = r"D:\sn\singular-port\doctest_baseline_state.json"
-C = r"D:\sn\singular-port\capability_matrix.json"
+S = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\doctest_baseline_state.json"
+C = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\capability_matrix.json"
 s = json.load(open(S, encoding="utf-8"))
 cap = json.load(open(C, encoding="utf-8"))
 runs = sorted(s["runs"].values(), key=lambda r: r.get("rel", ""))
@@ -94,5 +94,5 @@ zh.append("3. 超时（P0/P1）：加大超时重跑，区分真实失败与机�
 zh.append("4. givaro 相关失败（P1）：按 LINBOX_PORT_ASSESSMENT 启动 Givaro 单库 MSVC 移植。")
 zh.append("5. 带图文档全量重建与可搬移打包（P3）。")
 zh.append("")
-open(r"D:\sn\singular-port\UNFINISHED_LIST.zh-CN.md", "w", encoding="utf-8", newline="\n").write("\n".join(zh))
+open(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\UNFINISHED_LIST.zh-CN.md", "w", encoding="utf-8", newline="\n").write("\n".join(zh))
 print("wrote ZH", len(zh), "lines")

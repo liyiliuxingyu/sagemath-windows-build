@@ -6,8 +6,8 @@ wheel、conda-forge win-64 包、或可移植上游源码）。
 
 - 日期：2026-12-08
 - 主机：原生 Windows x86_64，Python 3.12.13（conda 环境 `sage-dev`），MSVC 2019 BuildTools 14.29，ECL 24.5.10
-- Sage：10.10（可编辑安装源码树 `D:\sn\sage-10.10`）
-- 环境激活：`call D:\sn\singular-port\env_sage_dev.bat`
+- Sage：10.10（可编辑安装源码树 `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10`）
+- 环境激活：`call D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\env_sage_dev.bat`
 - pip 安装索引：`https://mirrors.aliyun.com/pypi/simple/`
 - conda 可用性查询：`https://api.anaconda.org/package/conda-forge/<name>`
 - GitHub/源码下载：`curl --ssl-no-revoke`
@@ -47,7 +47,7 @@ wheel、conda-forge win-64 包、或可移植上游源码）。
 | 11 | giac | 官方 Windows 安装包 xcaswininst.exe（NSIS，260 MB）；conda-forge 无 win-64；无 PyPI | 开始下载，但上游服务器约 20 KB/s（2 分钟仅 2.6 MB），已中止；7-Zip 26.06 可解 NSIS | 探针需要在 PATH 中有 giac | absent——原理可行（NSIS 解包 + PATH），本机受下载带宽限制 |
 | 12 | gurobi | PyPI `gurobipy` 14.0.0 有 cp312-win_amd64 wheel（10.4 MB） | 未安装：feature 需要独立 Cython SPKG `sage_numerical_backends_gurobi`（当前 sagelib 无后端） | FEATURE gurobi False | absent——同 cplex |
 | 13 | jupymake | PyPI JuPyMake 0.9 仅 sdist；依赖 polymake（原生 Windows 无 polymake） | 无 | JuPyMake 无法 import | absent——无 polymake 不可行 |
-| 14 | kenzo | 上游 `kenzo-1.1.10.tar.gz`（GitHub）+ 本机 ECL 24.5.10 | **用 ECL/ASDF 构建 Kenzo 单体 fasl**（`kenzo.fasc`，1,048,185 字节），装入 D:\sn\winports\kenzo；在 env_sage_dev.bat 设置 KENZO_FAS | FEATURE kenzo True；独立 ECL 中 `(cat:sphere 2)` -> [K1 Simplicial-Set]；内嵌 ECL require 成功 | **已 present** |
+| 14 | kenzo | 上游 `kenzo-1.1.10.tar.gz`（GitHub）+ 本机 ECL 24.5.10 | **用 ECL/ASDF 构建 Kenzo 单体 fasl**（`kenzo.fasc`，1,048,185 字节），装入 D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\kenzo；在 env_sage_dev.bat 设置 KENZO_FAS | FEATURE kenzo True；独立 ECL 中 `(cat:sphere 2)` -> [K1 Simplicial-Set]；内嵌 ECL require 成功 | **已 present** |
 | 15 | khoca | PyPI 仅 sdist 1.5（28 个 wheel 均非 win_amd64）；setup.py 的 Windows 分支硬编码 `C:\msys64` 的 GMP/PARI 路径；C++ 扩展 | 已通过 aliyun 尝试 `pip install khoca`；wheel 构建超过 8 分钟未完成（已终止） | import khoca 不可用 | absent——无 Windows wheel、无 msys64 工具链，C++/PARI 构建在本机不可行 |
 | 16 | macaulay2 | 无原生 Windows 版 | 无 | sage.interfaces.macaulay2 不可用 | absent——不可行 |
 | 17 | magma | 商业软件（需授权） | 无 | 接口不可用 | absent——不可行 |
@@ -81,17 +81,17 @@ wheel、conda-forge win-64 包、或可移植上游源码）。
 | optimal.exe, dikcube.exe, size222.exe | rubiks 20070912（C 部分） | 208,896 / 151,552 / 127,488 |
 
 MSVC 来自 env_sage_dev.bat（VC 2019 BuildTools）。三个 shim 头文件
-（`sys/times.h`、`unistd.h`、`jmp_shim.h`，目录 D:\sn\winports\t78src\shim）
+（`sys/times.h`、`unistd.h`、`jmp_shim.h`，目录 D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\t78src\shim）
 提供这些老式 C 程序用到的 POSIX API（`times()`、`sysconf(_SC_CLK_TCK)`、`sigsetjmp`/`siglongjmp`）；
 源码本身只对 C99 VLA（buckygen）做了必要小改，其余为上游原样代码。
 
 ### 3.2 Kenzo（ECL / Common Lisp）
 
-- ECL 运行时已存在：D:\sn\winports\ecl\ecl.exe（ECL 24.5.10）；env 中有 ecl.dll。
+- ECL 运行时已存在：D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\ecl\ecl.exe（ECL 24.5.10）；env 中有 ecl.dll。
 - Kenzo 1.1.10 源码经 ASDF 编译：`asdf:load-system :kenzo` 成功。
 - 为满足 Sage 探针（在内嵌 ECL 中调用 `(require :kenzo ...)`）生成单体 fasl：
   asdf:concatenate-source-op -> 修补 *CMBN-CONTROL* 使其在编译期有绑定 -> compile-file 得到
-  D:\sn\winports\kenzo\kenzo.fasc（1,048,185 字节）。
+  D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\kenzo\kenzo.fasc（1,048,185 字节）。
 - env_sage_dev.bat 增加一行（已标注 `[T78 libs-scout]`）：
   `set "KENZO_FAS=D:/sn/winports/kenzo/kenzo.fasc"`
   （使用正斜杠，避免 Common Lisp 字符串转义问题）。
@@ -155,6 +155,6 @@ sage.databases.sloane.SloaneEncyclopedia.install_from_gz 安装。
 | T78_logs/sloane_install.log | OEIS 数据安装 + 查询验证 |
 | T78_logs/compile3b.bat 等 | plantri/buckygen/benzene 的 MSVC 构建脚本 |
 | T78_logs/compile_rubiks.bat、T78_logs/compile_opt2.bat | rubiks 六个二进制的 MSVC 构建脚本 |
-| D:\sn\winports\t78src（目录） | 下载的上游源码（plantri、buckygen、benzene、rubiks、kenzo、OEIS gz） |
-| D:\sn\winports\t78src\shim（目录） | MSVC 构建使用的 POSIX 兼容 shim |
-| D:\sn\winports\kenzo\kenzo.fasc | 供内嵌 ECL 使用的 Kenzo 单体 fasl |
+| D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\t78src（目录） | 下载的上游源码（plantri、buckygen、benzene、rubiks、kenzo、OEIS gz） |
+| D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\t78src\shim（目录） | MSVC 构建使用的 POSIX 兼容 shim |
+| D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\kenzo\kenzo.fasc | 供内嵌 ECL 使用的 Kenzo 单体 fasl |

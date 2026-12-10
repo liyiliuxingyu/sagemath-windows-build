@@ -1,5 +1,5 @@
 import tarfile, os
-d = r"D:\sn\winports\linalg-src"
+d = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\linalg-src"
 for name in ["givaro-4.2.0.tar.gz", "fflas-ffpack-2.5.0.tar.gz", "linbox-1.7.0.tar.gz"]:
     p = os.path.join(d, name)
     try:

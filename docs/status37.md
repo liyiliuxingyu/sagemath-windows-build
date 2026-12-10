@@ -8,7 +8,7 @@ files (e.g. examples/cube_2.dat) produced "error while reading point
 configuration" and exit code 1.
 
 The bug was in the libgmpxx replacement used by the port:
-D:\sn\winports\build\topcom\win_gmpxx_stream.cpp defined
+D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\build\topcom\win_gmpxx_stream.cpp defined
     operator>>(std::istream&, mpq_ptr)
 as
     std::string s; i >> s; mpq_set_str(q, s.c_str(), 10);
@@ -20,7 +20,7 @@ stream state was left in a way that made Vector::read/Matrix::read fail.
 columns was read as 1 column before the fix.)
 
 ### Fix
-- Rewrote D:\sn\winports\build\topcom\win_gmpxx_stream.cpp: the
+- Rewrote D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\build\topcom\win_gmpxx_stream.cpp: the
   extraction operators now parse the numeric token character by character
   (optional sign, digits, optional '/denominator' for mpq, optional token
   for mpf) and stop exactly at the delimiter, leaving it for the next
@@ -29,7 +29,7 @@ columns was read as 1 column before the fix.)
   (cl /nologo /c /O2 /MD /EHsc /I <env>\Library\include win_gmpxx_stream.cpp
   /Fo"objs\win_stream.obj").
 - Relinked all TOPCOM programs
-  (D:\sn\winports\build\topcom\relink_all.bat): for every src\*.cc with a
+  (D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\build\topcom\relink_all.bat): for every src\*.cc with a
   mains\*.obj, link /STACK:268435456 bin\<prog>.exe mains\<prog>.obj
   objs\*.obj gmp.lib gmpxx.lib cddgmp.lib  -> 60/60 programs linked.
 - Installed the 60 exes into the conda env Library\bin.

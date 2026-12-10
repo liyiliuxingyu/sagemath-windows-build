@@ -6,10 +6,10 @@ Date: 2026-12-06
 
 - Maxima 5.49.0 compiled with the conda ECL (bytecode): 181 .fasc files in
   src/maxima-5.49.0/src/binary-ecl (see STATUS 69 for the build patch list).
-- A loader D:\sn\winports\maxima_loader.lisp loads defsystem + the maxima
+- A loader D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\maxima_loader.lisp loads defsystem + the maxima
   system, publishes the system and installs the Macsyma readtable.
 - Environment (activate.d zz_offline_tools.bat):
-    MAXIMA_PREFIX=D:\sn\winports\pkgs\maxima\src\maxima-5.49.0
+    MAXIMA_PREFIX=D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\pkgs\maxima\src\maxima-5.49.0
     MAXIMA_FAS=D:/sn/winports/maxima_loader.lisp
     MAXIMA_USERDIR=D:/sn/winports/maxima/userdir
     MAXIMA_LAYOUT_AUTOTOOLS=false

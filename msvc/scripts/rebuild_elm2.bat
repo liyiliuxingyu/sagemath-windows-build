@@ -1,10 +1,10 @@
 @echo off
 call "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Auxiliary\Build\vcvars64.bat" >nul
-set W=D:\sn\winports\gap-msvc
+set W=D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc
 set GMP=D:\Users\liyi\Documents\deepseek-harness\sagemath\native\miniforge3\envs\sage-dev\Library
 set CC=D:\Users\liyi\Documents\deepseek-harness\sagemath\native\miniforge3\envs\sage-dev\Library\bin\clang-cl.exe
 for %%f in (plist error) do call :one %%f
-cmd /c "D:\sn\singular-port\gap_link_exe.bat" >nul 2>&1
+cmd /c "D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\gap_link_exe.bat" >nul 2>&1
 echo EXE_RELINK=%ERRORLEVEL% >> "%W%\logs_full\elm2.txt"
 exit /b 0
 :one

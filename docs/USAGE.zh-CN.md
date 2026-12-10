@@ -5,8 +5,8 @@
 ## 1. 激活环境
 
 ```bat
-call D:\sn\singular-port\env_sage_dev.bat
-set PATH=D:\sn\winports\gap-msvc;%PATH%    REM 仅 GAP 测试/Exec 需要
+call D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\env_sage_dev.bat
+set PATH=D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc;%PATH%    REM 仅 GAP 测试/Exec 需要
 ```
 
 `env_sage_dev.bat` 会执行 `vcvars64`（MSVC include/lib）、设置 sage-dev 的
@@ -26,7 +26,7 @@ sage --docbuild en/faq html
 ## 3. 移植工具（`port.py`）
 
 ```bat
-cd /d D:\sn\singular-port
+cd /d D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port
 python port.py doctor           REM 工具链自检
 python port.py verify --quick  REM 导入 + 关键 feature
 python port.py verify --full   REM 运行 run_final_verify.bat
@@ -39,8 +39,8 @@ python port.py pdf --name en/faq
 ## 4. 验证脚本
 
 ```bat
-cmd /c D:\sn\singular-port\run_verify.bat   REM doctor + quick verify + check_final + doctest 样本
-python D:\sn\singular-port\check_final.py    REM 31 项功能检查，约 2-4 分钟
+cmd /c D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\run_verify.bat   REM doctor + quick verify + check_final + doctest 样本
+python D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\check_final.py    REM 31 项功能检查，约 2-4 分钟
 ```
 
 `check_final.py` 每项有超时（默认 180s）、内存守卫，结果写入
@@ -70,8 +70,8 @@ python build_docs_batch.py html en/faq
 python build_docs_batch.py pdf fr/tutorial
 ```
 
-- 输出：`D:\sn\sage-10.10\build\cp312\src\doc\{html,pdf}`。
-- HTML 的 MathJax 会自动本地化（离线可用）；PDF 使用 `D:\sn\winports\tex-alt`
+- 输出：`D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\build\cp312\src\doc\{html,pdf}`。
+- HTML 的 MathJax 会自动本地化（离线可用）；PDF 使用 `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\tex-alt`
   便携 MiKTeX 的 lualatex。
 - 法语 PDF 需要 `hyph-utf8`（已安装）与 french.ldf 回退补丁；日语/中文 PDF 需要
   pLaTeX2e/CJK 引擎，MiKTeX 24.4 不提供。
@@ -79,7 +79,7 @@ python build_docs_batch.py pdf fr/tutorial
 ## 7. 能力清单
 
 ```bat
-cd /d D:\sn\singular-port
+cd /d D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port
 python build_capability.py        REM 写 capability_matrix.json
 python format_capability.py       REM 写 CAPABILITY_MATRIX.md
 ```
@@ -104,7 +104,7 @@ python format_capability.py       REM 写 CAPABILITY_MATRIX.md
 | 链接错误 0xC0000135 | `link.exe` 不对（GAP runtime）或 conda 激活覆盖 vcvars -> 用 env_sage_dev.bat + 完整 MSVC 路径 |
 | doctest 0xC0000409 | 用 PIPE 捕获 -> 改为文件重定向 |
 | `~/.sage/cache` 偶发 FileNotFoundError | 多个 Sage 进程并发 -> 串行运行 |
-| GAP 启动失败 | 把 `D:\sn\winports\gap-msvc` 加入 PATH |
+| GAP 启动失败 | 把 `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc` 加入 PATH |
 | GP/galdata 报错 | 确认 `D:/sn/winports/pari-data/share/pari` 存在（GP_DATA_DIR） |
 | 法语 PDF 失败 | 安装 hyph-utf8 + `patch_french_ldf.py` |
 | 日语/中文 PDF 失败 | MiKTeX 24.4 无 pLaTeX/CJK 引擎 |
@@ -112,13 +112,13 @@ python format_capability.py       REM 写 CAPABILITY_MATRIX.md
 
 ## 10. 路径/环境变量
 
-- SAGE_ROOT `D:\sn\sage-10.10`，构建目录 `build/cp312`
-- PORT_DIR `D:\sn\singular-port`，原生库 `D:\sn\winports`
-- GAP runtime `D:\sn\winports\gap\runtime\opt\gap-4.16.1`
-- PARI/GP `D:\sn\winports\pari-gcc`；galdata `D:\sn\winports\pari-data`
-- MiKTeX `D:\sn\winports\tex-alt`；graphviz `D:\sn\winports\graphviz`
-- `POLYTOPE_DATA_DIR` -> `D:\sn\winports\sage-data\reflexive_polytopes`
-- `MESONPY_EDITABLE_SKIP` -> `D:\sn\sage-10.10\build\cp312`
+- SAGE_ROOT `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10`，构建目录 `build/cp312`
+- PORT_DIR `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port`，原生库 `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports`
+- GAP runtime `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap\runtime\opt\gap-4.16.1`
+- PARI/GP `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\pari-gcc`；galdata `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\pari-data`
+- MiKTeX `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\tex-alt`；graphviz `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\graphviz`
+- `POLYTOPE_DATA_DIR` -> `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\sage-data\reflexive_polytopes`
+- `MESONPY_EDITABLE_SKIP` -> `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\build\cp312`
 
 
 ## 11. 预期失败 / expected 列表

@@ -1,6 +1,6 @@
 import json
-STATE = r"D:\sn\singular-port\doctest_baseline_state.json"
-EXP = r"D:\sn\singular-port\doctest_baseline_expected.json"
+STATE = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\doctest_baseline_state.json"
+EXP = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\doctest_baseline_expected.json"
 state = json.load(open(STATE, encoding="utf-8"))
 exp = json.load(open(EXP, encoding="utf-8"))
 runs = state["runs"]

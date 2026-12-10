@@ -1,4 +1,4 @@
-p = r"D:\sn\singular-port\run_doctest_baseline.py"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\run_doctest_baseline.py"
 t = open(p, encoding="utf-8").read()
 old = """        t0 = time.time()
         status, rc, tests, fails = "fail", None, None, None

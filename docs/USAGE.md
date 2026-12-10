@@ -5,8 +5,8 @@ English original.  Chinese translation: [USAGE.zh-CN.md](USAGE.zh-CN.md).
 ## 1. Activate the environment
 
 ```bat
-call D:\sn\singular-port\env_sage_dev.bat
-set PATH=D:\sn\winports\gap-msvc;%PATH%    REM only needed for GAP tests/Exec
+call D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\env_sage_dev.bat
+set PATH=D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc;%PATH%    REM only needed for GAP tests/Exec
 ```
 
 `env_sage_dev.bat` runs `vcvars64` (MSVC include/lib), sets CONDA_PREFIX for
@@ -26,7 +26,7 @@ sage --docbuild en/faq html
 ## 3. Port tooling (`port.py`)
 
 ```bat
-cd /d D:\sn\singular-port
+cd /d D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port
 python port.py doctor           REM toolchain sanity
 python port.py verify --quick  REM import + key features
 python port.py verify --full   REM run_final_verify.bat
@@ -39,8 +39,8 @@ python port.py pdf --name en/faq
 ## 4. Verification scripts
 
 ```bat
-cmd /c D:\sn\singular-port\run_verify.bat   REM doctor + quick verify + check_final + doctest sample
-python D:\sn\singular-port\check_final.py    REM 31 functional checks, ~2-4 min
+cmd /c D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\run_verify.bat   REM doctor + quick verify + check_final + doctest sample
+python D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\check_final.py    REM 31 functional checks, ~2-4 min
 ```
 
 `check_final.py` uses per-case timeout (default 180 s) and a free-memory
@@ -73,9 +73,9 @@ python build_docs_batch.py html en/faq
 python build_docs_batch.py pdf fr/tutorial
 ```
 
-- Output: `D:\sn\sage-10.10\build\cp312\src\doc\{html,pdf}`.
+- Output: `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\build\cp312\src\doc\{html,pdf}`.
 - HTML MathJax is localised automatically (offline).  PDFs use lualatex via
-  the portable MiKTeX in `D:\sn\winports\tex-alt`.
+  the portable MiKTeX in `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\tex-alt`.
 - French PDFs need `hyph-utf8` (installed) and the `french.ldf` fallback
   patch; Japanese/Chinese PDFs need pLaTeX2e/CJK engines not shipped by
   MiKTeX 24.4.
@@ -83,7 +83,7 @@ python build_docs_batch.py pdf fr/tutorial
 ## 7. Feature inventory / capability matrix
 
 ```bat
-cd /d D:\sn\singular-port
+cd /d D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port
 python build_capability.py        REM writes capability_matrix.json
 python format_capability.py       REM writes CAPABILITY_MATRIX.md
 ```
@@ -109,7 +109,7 @@ Latest baseline: 139 features, 105 present, 34 absent, 0 errors.
 | link errors 0xC0000135 | wrong `link.exe` (GAP runtime) or conda activation after vcvars -> use env_sage_dev.bat + full MSVC path |
 | doctest runner crashes 0xC0000409 | captured through PIPE -> redirect to a file |
 | random FileNotFoundError in `~/.sage/cache` | concurrent Sage processes -> run serially |
-| GAP not starting | add `D:\sn\winports\gap-msvc` to PATH |
+| GAP not starting | add `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc` to PATH |
 | GP/galdata errors | ensure `D:/sn/winports/pari-data/share/pari` exists (GP_DATA_DIR) |
 | French PDF fails | install hyph-utf8 + `patch_french_ldf.py` |
 | japanese/chinese PDF fails | pLaTeX/CJK engine not available in MiKTeX 24.4 |
@@ -117,13 +117,13 @@ Latest baseline: 139 features, 105 present, 34 absent, 0 errors.
 
 ## 10. Locations / environment variables
 
-- SAGE_ROOT `D:\sn\sage-10.10`, build `build/cp312`
-- PORT_DIR `D:\sn\singular-port`, native libs `D:\sn\winports`
-- GAP runtime `D:\sn\winports\gap\runtime\opt\gap-4.16.1`
-- PARI/GP `D:\sn\winports\pari-gcc`; galdata `D:\sn\winports\pari-data`
-- MiKTeX `D:\sn\winports\tex-alt`; graphviz `D:\sn\winports\graphviz`
-- `POLYTOPE_DATA_DIR` -> `D:\sn\winports\sage-data\reflexive_polytopes`
-- `MESONPY_EDITABLE_SKIP` -> `D:\sn\sage-10.10\build\cp312`
+- SAGE_ROOT `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10`, build `build/cp312`
+- PORT_DIR `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port`, native libs `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports`
+- GAP runtime `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap\runtime\opt\gap-4.16.1`
+- PARI/GP `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\pari-gcc`; galdata `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\pari-data`
+- MiKTeX `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\tex-alt`; graphviz `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\graphviz`
+- `POLYTOPE_DATA_DIR` -> `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\sage-data\reflexive_polytopes`
+- `MESONPY_EDITABLE_SKIP` -> `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\build\cp312`
 
 
 ## 11. Expected failures / expected lists

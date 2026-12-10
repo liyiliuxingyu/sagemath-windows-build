@@ -1,5 +1,5 @@
 import re
-p = r"D:\sn\winports\gap-msvc\src\plist.c"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\src\plist.c"
 t = open(p, encoding="utf-8", errors="replace").read()
 dbg = '        fprintf(stderr, "[DBG-ELM] list=%p len=%ld pos=%ld elm=%p type=%d\\n", (void*)list, (long)LEN_PLIST(list), (long)pos, (void*)elm, (int)TNUM_OBJ(list));' + chr(10)
 # insert debug before the three ErrorMayQuit in ElmPlist and one in ElmvPlist

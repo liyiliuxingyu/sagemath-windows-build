@@ -1,4 +1,4 @@
-p = r"D:\sn\singular-port\t20_pdf_all.py"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\t20_pdf_all.py"
 lines = open(p, encoding="utf-8", errors="replace").read().split(chr(10))
 changed = False
 for i, line in enumerate(lines):

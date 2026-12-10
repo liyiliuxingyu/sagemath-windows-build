@@ -1,4 +1,4 @@
-p = r"D:\sn\singular-port\check_final.py"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\check_final.py"
 t = open(p, encoding="utf-8").read()
 marker = "results = []"
 idx = t.find(marker)
@@ -14,7 +14,7 @@ for name, code in cases:
     t0 = time.time()
     try:
         p = subprocess.run([sys.executable, '-u', '-c', code], capture_output=True, text=True,
-                           cwd=r'D:\\\\sn\\\\sage-10.10', timeout=TIMEOUT)
+                           cwd=r'D:\\\\Users\\\\liyi\\\\Documents\\\\deepseek-harness\\\\sagemath\\\\sn\\\\sage-10.10', timeout=TIMEOUT)
         out = (p.stdout or '').strip().splitlines()
         err = (p.stderr or '').strip().splitlines()
         ok = p.returncode == 0 and len(out) > 0

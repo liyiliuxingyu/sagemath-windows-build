@@ -1,7 +1,7 @@
 
 import re
-for path in (r'D:\sn\sage-10.10\src\sage\doctest\external.py',
-             r'D:\sn\sage-10.10\src\sage\doctest\forker.py'):
+for path in (r'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\doctest\external.py',
+             r'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\doctest\forker.py'):
     t = open(path, encoding='utf-8').read()
     has_import = re.search(r'^\s*import sys\b', t, re.M) is not None
     uses_sys = re.search(r'\bsys\.', t) is not None

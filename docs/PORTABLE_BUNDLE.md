@@ -107,27 +107,27 @@ working development tree.
 set "BUNDLE=D:\sage-bundle"
 
 REM 1. Sage source tree with the editable meson build (4.89 GB)
-robocopy "D:\sn\sage-10.10" "%BUNDLE%\sage-10.10" /E /XD .git .pytest_cache __pycache__ /XF *.pyc /NFL /NDL /NP
+robocopy "D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10" "%BUNDLE%\sage-10.10" /E /XD .git .pytest_cache __pycache__ /XF *.pyc /NFL /NDL /NP
 
 REM 2. conda environment (11.8+ GB).  Stop all Sage/conda/python processes first.
 robocopy "D:\Users\liyi\Documents\deepseek-harness\sagemath\native\miniforge3\envs\sage-dev" "%BUNDLE%\env\sage-dev" /E /NFL /NDL /NP
 
 REM 3. required winports subset
-robocopy "D:\sn\winports\gap"      "%BUNDLE%\winports\gap"      /E /NFL /NDL /NP
-robocopy "D:\sn\winports\gap-msvc" "%BUNDLE%\winports\gap-msvc" /E /NFL /NDL /NP
-robocopy "D:\sn\winports\graphviz" "%BUNDLE%\winports\graphviz" /E /NFL /NDL /NP
-robocopy "D:\sn\winports\ecl"      "%BUNDLE%\winports\ecl"      /E /NFL /NDL /NP
-robocopy "D:\sn\winports\pkgs\maxima" "%BUNDLE%\winports\pkgs\maxima" /E /NFL /NDL /NP
-robocopy "D:\sn\winports\maxima"   "%BUNDLE%\winports\maxima"   /E /NFL /NDL /NP
-copy "D:\sn\winports\maxima_loader.lisp" "%BUNDLE%\winports\" >nul
+robocopy "D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap"      "%BUNDLE%\winports\gap"      /E /NFL /NDL /NP
+robocopy "D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc" "%BUNDLE%\winports\gap-msvc" /E /NFL /NDL /NP
+robocopy "D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\graphviz" "%BUNDLE%\winports\graphviz" /E /NFL /NDL /NP
+robocopy "D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\ecl"      "%BUNDLE%\winports\ecl"      /E /NFL /NDL /NP
+robocopy "D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\pkgs\maxima" "%BUNDLE%\winports\pkgs\maxima" /E /NFL /NDL /NP
+robocopy "D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\maxima"   "%BUNDLE%\winports\maxima"   /E /NFL /NDL /NP
+copy "D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\maxima_loader.lisp" "%BUNDLE%\winports\" >nul
 REM optional tools (only if needed):
-robocopy "D:\sn\winports\tex-alt"     "%BUNDLE%\winports\tex-alt"     /E /NFL /NDL /NP
-robocopy "D:\sn\winports\ffmpeg"      "%BUNDLE%\winports\ffmpeg"      /E /NFL /NDL /NP
-robocopy "D:\sn\winports\imagemagick" "%BUNDLE%\winports\imagemagick" /E /NFL /NDL /NP
-robocopy "D:\sn\winports\jmol"        "%BUNDLE%\winports\jmol"        /E /NFL /NDL /NP
+robocopy "D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\tex-alt"     "%BUNDLE%\winports\tex-alt"     /E /NFL /NDL /NP
+robocopy "D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\ffmpeg"      "%BUNDLE%\winports\ffmpeg"      /E /NFL /NDL /NP
+robocopy "D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\imagemagick" "%BUNDLE%\winports\imagemagick" /E /NFL /NDL /NP
+robocopy "D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\jmol"        "%BUNDLE%\winports\jmol"        /E /NFL /NDL /NP
 
 REM 4. port tree (skip logs, temp dirs, local dev overrides and caches)
-robocopy "D:\sn\singular-port" "%BUNDLE%\singular-port" /E /XD _tmp __pycache__ docs_build doctest_baseline_logs portable\generated /XF layout.local.txt /NFL /NDL /NP
+robocopy "D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port" "%BUNDLE%\singular-port" /E /XD _tmp __pycache__ docs_build doctest_baseline_logs portable\generated /XF layout.local.txt /NFL /NDL /NP
 
 mkdir "%BUNDLE%\tmp" 2>nul
 ```
@@ -233,13 +233,13 @@ kept):
 
 | Source prefix | Portable replacement | Where |
 | --- | --- | --- |
-| `D:\sn\sage-10.10` | `%SAGE_PORTABLE_SAGE_ROOT%` | hooks, activation |
-| `D:\sn\winports` | `%SAGE_PORTABLE_WINPORTS_ROOT%` | hooks |
+| `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10` | `%SAGE_PORTABLE_SAGE_ROOT%` | hooks, activation |
+| `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports` | `%SAGE_PORTABLE_WINPORTS_ROOT%` | hooks |
 | `D:/sn/winports` (forward slashes, Lisp paths) | `%SAGE_PORTABLE_WINPORTS_FWD%` | Maxima hooks |
 | `D:\Users\…\envs\sage-dev` | `%CONDA_PREFIX%` | `zz_singular_cli.bat`, activation |
-| `D:\sn\singular-port` | `%SAGE_PORTABLE_PORTS_ROOT%` | `zz_singular_cli.bat` |
+| `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port` | `%SAGE_PORTABLE_PORTS_ROOT%` | `zz_singular_cli.bat` |
 | `D:\t` (short MSVC temp) | `%SAGE_PORTABLE_TMP%` | `zz_offline_tools.bat` |
-| `D:\sn\winports\sage-data\reflexive_polytopes` | `%SAGE_PORTABLE_DATA_ROOT%\reflexive_polytopes` (override via `POLYTOPE_DATA_DIR`) | `zz_offline_tools.bat` |
+| `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\sage-data\reflexive_polytopes` | `%SAGE_PORTABLE_DATA_ROOT%\reflexive_polytopes` (override via `POLYTOPE_DATA_DIR`) | `zz_offline_tools.bat` |
 
 The variables are defined once by `env_sage_dev.portable.bat` from its own
 location (`%~dp0` → ports dir → bundle root).  Staged hooks also contain a
@@ -265,7 +265,7 @@ The 4d reflexive-polytope data (10.8 GB) is deliberately not part of the core
 bundle.  Three supported patterns:
 
 1. **Inside the bundle** (simplest, +10.8 GB): copy
-   `D:\sn\winports\sage-data\reflexive_polytopes` to
+   `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\sage-data\reflexive_polytopes` to
    `<bundle>\data\reflexive_polytopes`; nothing else to do.
 2. **Next to the bundle** (recommended for distribution): copy the data to
    `D:\sage-data\reflexive_polytopes` and set `DATA=..\sage-data` in
@@ -304,10 +304,10 @@ console-script shims.
 
 Reproduction script: `portable\verify_portable_sim.ps1`; full log:
 `portable_sim_verify.log`.  It builds a fake bundle at
-`D:\sn\winports\portable-sim\first\bundle` (stub `python.exe`, stub Sage tree,
+`D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\portable-sim\first\bundle` (stub `python.exe`, stub Sage tree,
 stub editable loader/install plan carrying the real absolute paths), stages it,
 then copies the whole bundle to
-`D:\sn\winports\portable-sim\second\deeper\bundle` and repeats the checks.
+`D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\portable-sim\second\deeper\bundle` and repeats the checks.
 
 Key results (all assertions PASS, final line `RESULT: PASS`):
 
@@ -316,7 +316,7 @@ Key results (all assertions PASS, final line `RESULT: PASS`):
   plan `2 path(s) rewritten` (stub had 2 paths; the real plan has 4332);
 * launcher dry run on the fake bundle: all roots resolve inside the bundle
   (`root = …\first\bundle`, sage, env, winports, data), command is
-  `"…\env\sage-dev\python.exe" -m sage.cli …`, no `D:\sn` or `D:\Users\liyi`
+  `"…\env\sage-dev\python.exe" -m sage.cli …`, no `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn` or `D:\Users\liyi`
   path appears;
 * portable activation: `CONDA_PREFIX`, `SAGE_PORTABLE_*`, `SINGULAR_BIN`,
   `SINGULARPATH`, `POLYTOPE_DATA_DIR`, `GAP_PREFIX`, `MAXIMA_FAS` and
@@ -380,7 +380,7 @@ Key results (all assertions PASS, final line `RESULT: PASS`):
 * `verify` reports `STALE` for the install plan → re-run `stage` (the plan is
   patched by stage; a manually copied bundle without `stage` keeps the source
   paths).
-* Import errors mentioning `D:\sn\sage-10.10` → `stage` was not run or the
+* Import errors mentioning `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10` → `stage` was not run or the
   editable loader was not patched; re-run `stage` and check
   `stage_report.json`.
 * Polytope data errors → section 7.

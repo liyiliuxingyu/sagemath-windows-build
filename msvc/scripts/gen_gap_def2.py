@@ -1,5 +1,5 @@
 import re
-p = r"D:\sn\winports\gap-msvc\symbols.txt"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\symbols.txt"
 names = set()
 pat = re.compile(r"\| (\S+)\s*$")
 for line in open(p, encoding="utf-8", errors="replace"):
@@ -17,7 +17,7 @@ for line in open(p, encoding="utf-8", errors="replace"):
     if not re.match(r"^[A-Za-z_][A-Za-z0-9_]*$", name):
         continue
     names.add(name)
-with open(r"D:\sn\winports\gap-msvc\gap_native.def", "w", encoding="ascii", newline=chr(10)) as f:
+with open(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\gap_native.def", "w", encoding="ascii", newline=chr(10)) as f:
     f.write("LIBRARY libgap.dll" + chr(10) + "EXPORTS" + chr(10))
     for n in sorted(names):
         f.write("  " + n + chr(10))

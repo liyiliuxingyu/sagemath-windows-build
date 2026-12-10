@@ -6,10 +6,10 @@ import subprocess
 import sys
 import time
 
-ROOT = r"D:\sn\sage-10.10"
+ROOT = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10"
 BUILD = os.path.join(ROOT, "build", "cp312")
 TARGETS = os.path.join(BUILD, "meson-info", "intro-targets.json")
-LOGDIR = r"D:\sn\singular-port\docs_build"
+LOGDIR = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\docs_build"
 MESON = [sys.executable, "-m", "mesonbuild.mesonmain", "compile",
          "-C", BUILD, "-j1"]
 

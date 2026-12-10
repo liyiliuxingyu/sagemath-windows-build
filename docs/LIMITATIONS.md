@@ -39,7 +39,7 @@ NOT PLANNED (external dependency / out of scope).
 ## D. Environment caveats (not product limitations)
 
 - editable-loader cache patch must be re-applied after editable-hook reinstall (`patch_editable_loader.py`).
-- Do not restore `D:\sn\winports\gap\runtime\bin\link.exe`.
+- Do not restore `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap\runtime\bin\link.exe`.
 - Run heavy Sage jobs serially (shared `~/.sage/cache`).
 - Doctest runner must redirect to files, not PIPE.
 

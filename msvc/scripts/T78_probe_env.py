@@ -15,11 +15,11 @@ except Exception as e:
 print(json.dumps(out, indent=1, default=str))
 
 # backends dir
-bd = r'D:\sn\sage-10.10\src\sage\numerical\backends'
+bd = r'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\numerical\backends'
 print('BACKENDS:', sorted(os.listdir(bd)))
 
 # mip solver registry
-p = r'D:\sn\sage-10.10\src\sage\numerical\mip.py'
+p = r'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\numerical\mip.py'
 t = open(p, encoding='utf-8').read()
 import re
 m = re.search(r'solvers\s*=\s*\{.*?\}', t, re.S)

@@ -1,4 +1,4 @@
-p = r"D:\sn\sage-10.10\src\sage\env.py"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\env.py"
 t = open(p, encoding="utf-8").read()
 
 old1 = """            except subprocess.CalledProcessError:

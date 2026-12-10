@@ -1,7 +1,7 @@
 import os
 import re
 
-b = r"D:\sn\winports\build\coxeter3_new"
+b = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\build\coxeter3_new"
 # 1) directories.h absolute paths
 p = os.path.join(b, "directories.h")
 t = open(p, encoding="latin-1").read()

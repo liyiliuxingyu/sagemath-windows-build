@@ -2,7 +2,7 @@
 
 ### Built
 - FFLAS-FFPACK 2.5.0 header tree (header-only) staged/patched at
-  `D:\sn\winports\fflas-msvc` (native config, reference CBLAS shim,
+  `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\fflas-msvc` (native config, reference CBLAS shim,
   MSVC parallel macros, aligned allocator, rns-double loop rewrite).
 - LinBox 1.7.0 header tree + `liblinbox.lib` from its five library sources
   (`linbox/util/{error,debug}.C`, `linbox/dummy.C`,

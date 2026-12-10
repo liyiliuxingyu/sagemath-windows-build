@@ -1,7 +1,7 @@
 import os
 
 # 1) patch libgap-api.h in workdir src for MSVC stack frame
-p = r"D:\sn\winports\gap-msvc\src\libgap-api.h"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\src\libgap-api.h"
 t = open(p, encoding="utf-8", errors="replace").read()
 if "_MSC_VER" not in t:
     marker = "#elif defined(USE_GASMAN)"
@@ -23,7 +23,7 @@ else:
     print("already")
 
 # 2) compat header for MSVC
-hdr = r"D:\sn\winports\gap-msvc\include\gap_msvc_compat.h"
+hdr = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\include\gap_msvc_compat.h"
 open(hdr, "w", encoding="ascii", newline=chr(10)).write(
     "#pragma once" + chr(10)
     + "#ifndef __attribute__" + chr(10) + "#define __attribute__(x)" + chr(10) + "#endif" + chr(10)

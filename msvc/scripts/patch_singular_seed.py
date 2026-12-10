@@ -1,4 +1,4 @@
-p = r"D:\sn\sage-10.10\src\sage\interfaces\singular.py"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\interfaces\singular.py"
 t = open(p, encoding="utf-8").read()
 anchor = "from sage.structure.sequence import Sequence_generic\n"
 helper = '''

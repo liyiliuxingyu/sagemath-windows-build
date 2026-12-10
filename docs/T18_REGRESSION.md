@@ -67,8 +67,8 @@ fixes above; they are port-coverage failures.
       sage -t --serial <files...>
 
 ## How to reproduce one file
-    call D:\sn\singular-port\env_sage_dev.bat
-    cd D:\sn\sage-10.10
+    call D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\env_sage_dev.bat
+    cd D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10
     sage -t --serial src/sage/misc/flatten.py
 
 ## Next actions for a full regression

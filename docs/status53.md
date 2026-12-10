@@ -10,7 +10,7 @@
   mcqd-1.0.tar.bz2 from the mirror upstream dirs.
 
 ### mcqd - DONE
-- Header-only library: mcqd.h installed into D:\sn\winports\mcqd\include
+- Header-only library: mcqd.h installed into D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\mcqd\include
   (and the environment include dir); sage/graphs/meson.build got a Windows
   declare_dependency with that include dir.
 - Built sage/graphs/mcqd.pyd; verification:
@@ -19,7 +19,7 @@
 
 ### libbraiding - DONE (used by sage.libs.braiding)
 - lib/braiding.cpp and lib/cbraid.cpp compiled with cl into braiding.lib
-  (2.3 MB), headers and lib installed in D:\sn\winports\braiding, meson
+  (2.3 MB), headers and lib installed in D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\braiding, meson
   libs/meson.build got a Windows declare_dependency.
 - Built sage/libs/braiding.pyd (243 KB); module imports and exposes
   centralizer, conjugatingbraid, leftnormalform, rightnormalform, rigidity,
@@ -31,7 +31,7 @@
   MSVC port changes: variable-length arrays in polynomial.hpp (9) and
   sirocco.cpp (16) replaced by std::vector, and the vector arguments passed
   to functions expecting T* were switched to .data() (15 places).
-  Installed prefix D:\sn\winports\sirocco (include/ + lib/sirocco.lib),
+  Installed prefix D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\sirocco (include/ + lib/sirocco.lib),
   meson libs/meson.build got a Windows declare_dependency that also links
   mpfr.lib and gmp.lib.
 - Built sage/libs/sirocco.pyd (190 KB); Sirocco().is_present() -> True;

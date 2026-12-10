@@ -3,7 +3,7 @@
 ### Source
 - The Sage mirror https://mirrors.mit.edu/sage/spkg/optional/coxeter3-1.1.spkg
   was downloaded (227 KB) and unpacked to
-  D:\sn\winports\pkgs\coxeter3\src.
+  D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\pkgs\coxeter3\src.
 - Note: Sage 10.10 expects a newer coxeter3 fork (namespace coxeter), while
   the mirror only carries the 1.1 release (namespaces coxgroup/type).  The
   Cython declaration file was adapted (coxeter::Type -> type::Type,
@@ -11,7 +11,7 @@
   differ.
 
 ### MSVC build
-- Build tree D:\sn\winports\build\coxeter3: the spkg sources plus
+- Build tree D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\build\coxeter3: the spkg sources plus
   patches/sage.cpp and patches/sage.h.
 - Necessary fixes:
   - files.h had the same default argument in two declarations of
@@ -21,7 +21,7 @@
   - compile line: cl /nologo /c /O2 /MD /DNDEBUG /DFAST /DALLTRUE /EHsc /W0
     /D_CRT_SECURE_NO_WARNINGS /FImsvc_compat_coxeter.h /I. *.cpp;
     then lib /OUT:coxeter3.lib *.obj (4.3 MB static library).
-- Installed prefix D:\sn\winports\coxeter3:
+- Installed prefix D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\coxeter3:
   include/coxeter/*.h(pp) (headers included as "coxeter/..."),
   lib/coxeter3.lib, and the runtime data directories
   (coxeter_matrices, headers, messages) with directories.h patched to that

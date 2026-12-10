@@ -4,7 +4,7 @@
 The native MSVC-built libgap now initializes and evaluates GAP code, with no
 Cygwin dependency at all:
 
-    loading D:\sn\winports\gap-msvc\libgap.dll
+    loading D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\libgap.dll
     initializing (with patched sage.gaprc)
     GAP_INIT_OK
     EVAL b'1+2;'             -> bag pointer
@@ -30,7 +30,7 @@ bootstraps the whole GAP library successfully.
   modules are Cygwin DLLs and native GAP has no dynamic loading (LoadPackage
   would abort libgap initialisation). Kept ColorPrompt and InfoLevel handling.
 - Larger 64 MB stack for native gap.exe (link with /STACK:67108864).
-- libgap.dll is linked with /MAP: D:\sn\winports\gap-msvc\libgap.map.
+- libgap.dll is linked with /MAP: D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\libgap.map.
 
 ### Debug instrumentation still in the tree (to clean up before final delivery)
 - src/plist.c, src/opers.cc, src/error.c, src/funcs.c, src/gap.c,

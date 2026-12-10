@@ -1,4 +1,4 @@
-p = r'D:\sn\sage-10.10\src\sage\geometry\polyhedron\palp_database.py'
+p = r'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\geometry\polyhedron\palp_database.py'
 t = open(p, encoding='utf-8').read()
 old = 'from sage.interfaces.process import terminate'
 new = '''if sys.platform == 'win32':

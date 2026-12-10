@@ -1,4 +1,4 @@
-p = r"D:\sn\winports\gap-msvc\src\shims.c"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\src\shims.c"
 t = open(p, encoding="utf-8").read()
 t = t.replace("#include <windows.h>\n#include <winsock2.h>\n", "#include <winsock2.h>\n#include <windows.h>\n")
 t = t.replace("int execv(const char *p, char *const a[]) { (void)p; (void)a; return -1; }\n", "")

@@ -1,5 +1,5 @@
-p = r"D:\sn\singular-port\STATUS.md"
-ad = open(r"D:\sn\singular-port\status91.md", encoding="utf-8").read()
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\STATUS.md"
+ad = open(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\status91.md", encoding="utf-8").read()
 t = open(p, encoding="utf-8").read()
 if "## 91. pexpect GAP interface works" in t:
     print("already present")

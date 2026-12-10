@@ -9,7 +9,7 @@
 
 * 先激活环境：`D:\Users\liyi\Documents\deepseek-harness\sagemath\native\miniforge3\condabin\activate.bat sage-dev`
   （该环境的 activate.d 钩子会加入 graphviz、MiKTeX、GAP 数据、POLYTOPE_DATA_DIR、SAGE_DOC、MESONPY_EDITABLE_SKIP）。
-* Sage 以 meson-python editable 形式构建在 `D:\sn\sage-10.10\build\cp312`。`MESONPY_EDITABLE_SKIP`
+* Sage 以 meson-python editable 形式构建在 `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\build\cp312`。`MESONPY_EDITABLE_SKIP`
   钩子阻止 editable finder 在 `import sage` 时运行 `meson compile`。
 * 依赖不使用 mamba/conda 安装：C/C++ 库用 MSVC 2019 BuildTools 构建，纯 Python 包可用 pip 安装，
   conda 包只下载解包（conda_fetch.py）。
@@ -31,7 +31,7 @@
 * 纯 Python 修改：无需重建（editable install）。
 * 包内新增 Python 模块：加入该包 `meson.build` 的 `py.install_sources(...)`，然后 `python port.py build`（reconfigure）。
 * Cython / C/C++ 源码：修改后 `python port.py build`。
-* 新增可选 C 库：用 MSVC 构建到 `D:\sn\winports\<lib>`（include/ + lib/），在相关 meson.build 加
+* 新增可选 C 库：用 MSVC 构建到 `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\<lib>`（include/ + lib/），在相关 meson.build 加
   Windows `declare_dependency`，把运行时 DLL 复制到 `<env>\Library\bin`，再重建。
 
 ## 验证
@@ -52,7 +52,7 @@ MSVC 替代记号（not/and/or）。
 
 重建 libSingular / 重装 Sage 构建后，请运行：
 
-    cmd /c D:\sn\singular-port\install_gftables.bat
+    cmd /c D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\install_gftables.bat
 
 或直接使用 run_verify.bat（会在检查前自动调用）。若缺少这些表，GF(2^n) 的
 doctest 会在 factory/gfops.cc 处 0xC0000409 中止。

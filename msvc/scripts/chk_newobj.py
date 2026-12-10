@@ -1,6 +1,6 @@
 import subprocess, re
 vc = r'C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Auxiliary\Build\vcvars64.bat'
-obj = r'D:\sn\singular-port\libpolys_rebuild\obj\polys_simpleideals.obj'
+obj = r'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\libpolys_rebuild\obj\polys_simpleideals.obj'
 p = subprocess.run('call "' + vc + '" >nul 2>&1 && dumpbin /symbols "' + obj + '"', shell=True, capture_output=True, text=True, errors='replace')
 out=p.stdout or ''
 hits=[l for l in out.splitlines() if 'idInit' in l]

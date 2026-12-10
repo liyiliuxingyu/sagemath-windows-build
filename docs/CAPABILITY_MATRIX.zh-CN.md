@@ -35,7 +35,7 @@ gap_package_atlasrep、gap_package_hap（需要动态模块支持，当前 GAP �
 ## 维护
 重新生成：
 ```bat
-cd /d D:\sn\singular-port
+cd /d D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port
 python build_capability.py
 python format_capability.py
 ```

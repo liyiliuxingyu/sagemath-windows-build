@@ -1,5 +1,5 @@
 import re, doctest
-p = r"D:\sn\sage-10.10\src\sage\libs\gap\element.pyx"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\libs\gap\element.pyx"
 t = open(p, encoding="utf-8", errors="replace").read()
 pat = re.compile(r'(?s)(?:r|R)?("""|\x27\x27\x27)(.*?)\1')
 parser = doctest.DocTestParser()

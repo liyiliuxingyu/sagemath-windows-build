@@ -20,7 +20,7 @@
   initialized inside a native MSVC Python process.
 - To protect the working Sage build, the GAP .pyd files built in STATUS 64
   (element, libgap, util, libgap_wrapper, group_element_gap, matrix_gap) were
-  moved out of build/cp312 into D:\sn\winports\gap_built_pyd (backup of
+  moved out of build/cp312 into D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap_built_pyd (backup of
   the artifacts).  sage.all imports again (about 240 s, slower than before
   because several imports now pass through failed optional imports).
 - T02 therefore stays open with build artifacts ready; the runtime needs

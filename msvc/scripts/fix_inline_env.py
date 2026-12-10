@@ -1,5 +1,5 @@
 import os, re
-w = r"D:\sn\winports\gap-msvc\src"
+w = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\src"
 # list inline function definitions at start of line in .c files
 count = 0
 for fn in os.listdir(w):

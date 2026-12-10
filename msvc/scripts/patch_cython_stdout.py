@@ -1,4 +1,4 @@
-p = r"D:\sn\sage-10.10\src\sage\misc\cython.py"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\misc\cython.py"
 t = open(p, encoding="utf-8").read()
 old = """            try:
                 # Redirect stderr to errfile.  We use the file descriptor

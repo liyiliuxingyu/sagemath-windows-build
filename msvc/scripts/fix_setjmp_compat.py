@@ -1,4 +1,4 @@
-p = r'D:\sn\winports\gap-msvc\include\gap_msvc_compat.h'
+p = r'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\include\gap_msvc_compat.h'
 t = open(p, encoding='utf-8', errors='replace').read()
 old = '#define _longjmp longjmp' + chr(10) + '#define _setjmp setjmp'
 new = ('/* [local native-Windows port] Force the MSVC CRT setjmp/longjmp family.' + chr(10) +

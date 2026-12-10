@@ -1,4 +1,4 @@
-p = r"D:\sn\winports\pkgs\maxima\src\maxima-5.49.0\src\limit.lisp"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\pkgs\maxima\src\maxima-5.49.0\src\limit.lisp"
 t = open(p, encoding="latin-1").read()
 old1 = "#$%pi/2$"
 new1 = "(div '$%pi 2)"

@@ -1,4 +1,4 @@
-p = r"D:\sn\winports\conpty.py"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\conpty.py"
 t = open(p, encoding="utf-8").read()
 old = "ctypes.cast(hpcon, ctypes.c_void_p), ctypes.sizeof(HPCON),"
 new = "ctypes.byref(hpcon), ctypes.sizeof(HPCON),"

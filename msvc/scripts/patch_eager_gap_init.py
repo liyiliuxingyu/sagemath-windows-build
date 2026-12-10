@@ -1,4 +1,4 @@
-p = r"D:\sn\sage-10.10\src\sage\libs\gap\libgap.pyx"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\libs\gap\libgap.pyx"
 t = open(p, encoding="utf-8").read()
 marker = "libgap = Gap()"
 if "initialize()  # [local native-Windows port]" not in t:

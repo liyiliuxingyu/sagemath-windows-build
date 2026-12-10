@@ -1,5 +1,5 @@
 import os, glob, re
-inc = r"D:\sn\winports\gap-msvc\include"
+inc = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\include"
 
 # Strip common guard lines and trailing guard from all shim headers
 for p in glob.glob(os.path.join(inc, "**", "*.h"), recursive=True):
@@ -18,14 +18,14 @@ if "popen" not in t:
     t = t.replace("int mkstemp(char *);", "int mkstemp(char *);\nFILE *popen(const char *, const char *);\nint pclose(FILE *);")
     open(p, "w", encoding="ascii", newline=chr(10)).write(t)
 
-p = r"D:\sn\winports\gap-msvc\src\shims.c"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\src\shims.c"
 t = open(p, encoding="utf-8").read()
 if "_popen" not in t:
     t += chr(10) + "FILE *popen(const char *cmd, const char *mode) { return _popen(cmd, mode); }" + chr(10) + "int pclose(FILE *f) { return _pclose(f); }" + chr(10)
     open(p, "w", encoding="utf-8", newline=chr(10)).write(t)
 
 # patch saveload.c LoadStringA -> LoadStringGAP
-p = r"D:\sn\winports\gap-msvc\src\saveload.c"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\src\saveload.c"
 t = open(p, encoding="utf-8", errors="replace").read()
 n = t.count("LoadStringA")
 t2 = t.replace("LoadStringA", "LoadStringGAP")

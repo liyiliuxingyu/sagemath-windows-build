@@ -19,9 +19,9 @@ minimal port attempt had to either
 
 The first outcome was achieved.
 
-* Source tree (unmodified): `D:\sn\winports\linalg-src\givaro-4.2.0`
-* Build tree (new): `D:\sn\winports\givaro-msvc`
-* `D:\sn\sage-10.10\src` was **not** touched.
+* Source tree (unmodified): `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\linalg-src\givaro-4.2.0`
+* Build tree (new): `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\givaro-msvc`
+* `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src` was **not** touched.
 
 ## 2. Environment
 
@@ -34,7 +34,7 @@ The first outcome was achieved.
 | Runtime | `/MD` (dynamic release CRT; required to match the Sage/Python extension ABI) |
 | GMP | conda env `Library\include\gmp.h`, `gmpxx.h`; static `gmp.lib`, `gmpxx.lib` (no `libgmpxx` DLL present) |
 | Dependency installs | **none** — no mamba/conda/pip install was performed; only the existing `sage-dev` env was used |
-| Env activation | `call D:\sn\singular-port\env_sage_dev.bat` (sets `vcvars64` + conda prefix) |
+| Env activation | `call D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\env_sage_dev.bat` (sets `vcvars64` + conda prefix) |
 
 ## 3. Build strategy (autotools replaced by hand-written scripts)
 
@@ -45,7 +45,7 @@ produced, and keeps the upstream sources byte-identical:
 ### 3.1 Header staging (`stage_headers.bat`)
 
 All headers under `src/kernel/**` and `src/library/**` are copied into
-`D:\sn\winports\givaro-msvc\include\givaro\`:
+`D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\givaro-msvc\include\givaro\`:
 
 * **flat**: 164 `.h` + 58 `.inl` files (this satisfies Givaro's
   `#include <givaro/givconfig.h>`-style includes and the installed layout), and
@@ -68,7 +68,7 @@ X11/Linux-generated one:
 
 ### 3.3 POSIX compatibility layer (`shim/` + `src_shim/posixshim.cpp`)
 
-Reused from the completed `D:\sn\winports\gap-msvc` port and adapted:
+Reused from the completed `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc` port and adapted:
 
 | File | Purpose |
 |---|---|
@@ -156,15 +156,15 @@ against `givaro.lib` + static `gmp.lib` only.
 
 | Path | Description |
 |---|---|
-| `D:\sn\winports\givaro-msvc\givaro.lib` | static library (847,480 bytes) |
-| `D:\sn\winports\givaro-msvc\include\givaro\` | staged public headers (222 files + 13 sub-dirs) |
-| `D:\sn\winports\givaro-msvc\include\givaro-config.h` | MSVC configuration header |
-| `D:\sn\winports\givaro-msvc\include\gmp.h`, `gmpxx.h` | private patched GMP headers |
-| `D:\sn\winports\givaro-msvc\shim\` | POSIX header shims + `msvc_prelude.h` |
-| `D:\sn\winports\givaro-msvc\src_shim\posixshim.cpp` | Win32 POSIX function implementations |
-| `D:\sn\winports\givaro-msvc\*.bat` | reproducible build scripts |
-| `D:\sn\winports\givaro-msvc\test_givaro.cpp`, `test_givaro.exe` | acceptance test |
-| `D:\sn\winports\givaro-msvc\logs\` | per-file status and full compile logs |
+| `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\givaro-msvc\givaro.lib` | static library (847,480 bytes) |
+| `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\givaro-msvc\include\givaro\` | staged public headers (222 files + 13 sub-dirs) |
+| `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\givaro-msvc\include\givaro-config.h` | MSVC configuration header |
+| `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\givaro-msvc\include\gmp.h`, `gmpxx.h` | private patched GMP headers |
+| `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\givaro-msvc\shim\` | POSIX header shims + `msvc_prelude.h` |
+| `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\givaro-msvc\src_shim\posixshim.cpp` | Win32 POSIX function implementations |
+| `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\givaro-msvc\*.bat` | reproducible build scripts |
+| `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\givaro-msvc\test_givaro.cpp`, `test_givaro.exe` | acceptance test |
+| `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\givaro-msvc\logs\` | per-file status and full compile logs |
 
 ## 5. Per-file build status
 
@@ -270,8 +270,8 @@ Givaro+FFLAS+LinBox** stack, not for Givaro alone.
 ## 9. Reproduction
 
 ```bat
-cd /d D:\sn\winports\givaro-msvc
-call D:\sn\singular-port\env_sage_dev.bat
+cd /d D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\givaro-msvc
+call D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\env_sage_dev.bat
 :: 1. stage headers + private gmp headers + shims (once, or after source change)
 cmd /c stage_headers.bat
 cmd /c patch_gmp_headers.bat

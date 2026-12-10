@@ -3,12 +3,12 @@ rem Build FFLAS/LinBox-dependent modules natively with clang-cl.
 rem Manual build integrated into the editable install via
 rem patch_install_plan_linbox.py (meson's compiler is cl, which cannot
 rem compile the LinBox headers).
-set "ROOT=D:\sn\winports"
+set "ROOT=D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports"
 set "OUT=%ROOT%\linbox-modules"
-set "SRC=D:\sn\sage-10.10\src"
-set "BUILD=D:\sn\sage-10.10\build\cp312"
+set "SRC=D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src"
+set "BUILD=D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\build\cp312"
 call "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Auxiliary\Build\vcvars64.bat" >nul
-call "D:\sn\singular-port\env_sage_dev.bat" >nul
+call "D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\env_sage_dev.bat" >nul
 set "ENVLIB=%CONDA_PREFIX%\Library"
 set "CYS=%CONDA_PREFIX%\Lib\site-packages\cysignals"
 set "INC=/I %CONDA_PREFIX%\include /I %ENVLIB%\include /I %SRC% /I %SRC%\sage\ext /I %SRC%\sage\libs\flint /I %SRC%\sage\cpython /I %SRC%\sage\rings\finite_rings /I %CYS% /I %ROOT%\linbox-msvc\shim /I %ROOT%\linbox-msvc\include /I %ROOT%\fflas-msvc\include /I %ROOT%\givaro-msvc\include /I %ROOT%\givaro-msvc\include\givaro /I %ROOT%\givaro-msvc\shim"
@@ -33,7 +33,7 @@ for %m in (matrix_modn_dense_float matrix_modn_dense_double matrix_rational_spar
 echo === copy modules into the meson build tree ===
 for %m in (matrix_modn_dense_float matrix_modn_dense_double matrix_rational_sparse) do copy /Y "%OUT%\%m.pyd" "%BUILD%\src\sage\matrix\%m.cp312-win_amd64.pyd" >nul
 echo === patch editable install plan ===
-"%CONDA_PREFIX%\python.exe" D:\sn\singular-port\patch_install_plan_linbox.py
+"%CONDA_PREFIX%\python.exe" D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\patch_install_plan_linbox.py
 echo DONE
 exit /b 0
 

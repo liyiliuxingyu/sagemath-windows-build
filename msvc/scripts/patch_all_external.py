@@ -1,5 +1,5 @@
 # 1) all.py: ecl is now available
-p = r"D:\sn\sage-10.10\src\sage\all.py"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\all.py"
 t = open(p, encoding="utf-8").read()
 old = '    "sage.libs.ecl",                          # Maxima/ECL not ported'
 if old in t:
@@ -10,7 +10,7 @@ else:
     print("ecl stub not found")
 
 # 2) doctest external.py: never let a feature check crash doctest parsing
-p2 = r"D:\sn\sage-10.10\src\sage\doctest\external.py"
+p2 = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\doctest\external.py"
 t2 = open(p2, encoding="utf-8").read()
 old2 = """        elif feature.is_present():"""
 new2 = """        elif _safe_is_present(feature):"""

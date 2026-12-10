@@ -44,7 +44,7 @@
     mcqd/mcqd-1.0.tar.bz2
     lcalc/lcalc-2.1.0.tar.xz
   so the previously "unreachable" GitHub sources are in fact available.
-  libbraiding/sirocco/mcqd were downloaded into D:\sn\winports\pkgs\
+  libbraiding/sirocco/mcqd were downloaded into D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\pkgs\
   (libbraiding, sirocco, mcqd) and recorded in T12b/T12d/T13; the correct
   coxeter tarball download needs a retry (first attempt produced a 0-byte
   file).

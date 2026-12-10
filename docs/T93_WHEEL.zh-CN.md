@@ -22,7 +22,7 @@
   返回 true。
 ## 构建方法
 1. 用 `meson install -C build/cp312 --no-rebuild --skip-subprojects
-   --destdir D:\sn\wheel-stage` 生成 Sage 安装树；手工构建的三个 LinBox
+   --destdir D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\wheel-stage` 生成 Sage 安装树；手工构建的三个 LinBox
    模块（`matrix_modn_dense_float`、`matrix_modn_dense_double`、
    `matrix_rational_sparse`）需手动复制进 stage（meson 安装数据里没有它们）。
 2. `tools/wheel/build_mega_wheel.py` 直接流式写出 wheel，包含：
@@ -80,7 +80,7 @@
 
 - `tools/wheel/build_mega_wheel.py`（构建脚本，路径可配置）；
 - `tools/wheel/test_wheel.py`（功能测试）。
-- 需要本移植的 stage 目录（`D:\sn\wheel-stage`）和 `sage-dev` 环境。
+- 需要本移植的 stage 目录（`D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\wheel-stage`）和 `sage-dev` 环境。
 
 ## 完整 GAP 运行时（2026-12-09 更新）
 

@@ -1,6 +1,6 @@
 import ctypes, os
 cands = [r"D:\Users\liyi\Documents\deepseek-harness\sagemath\native\miniforge3\envs\sage-dev\Library\bin\libSingular.dll",
-         r"D:\sn\sage-10.10\build\cp312\src\sage\libs\singular\libSingular.dll"]
+         r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\build\cp312\src\sage\libs\singular\libSingular.dll"]
 for p in cands:
     print(p, os.path.exists(p))
 for p in cands:

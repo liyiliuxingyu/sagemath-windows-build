@@ -1,4 +1,4 @@
-p = r"D:\sn\winports\pkgs\maxima\src\maxima-5.49.0\src\maxima.system"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\pkgs\maxima\src\maxima-5.49.0\src\maxima.system"
 t = open(p, encoding="latin-1").read()
 start = t.find("#+ecl\n(defun do-compile-ecl")
 end = t.find("#+ecl\n(defun build-maxima-lib")

@@ -1,5 +1,5 @@
 import re
-log = r"D:\sn\singular-port\t18_batch1.log"
+log = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\t18_batch1.log"
 lines = open(log, encoding="utf-8", errors="replace").read().split(chr(10))
 results = []
 cur = None

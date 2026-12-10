@@ -5,10 +5,10 @@ import re
 import subprocess
 import sys
 
-HERE = r"D:\sn\singular-port"
+HERE = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port"
 LOGDIR = os.path.join(HERE, "docs_build")
 BATCH = os.path.join(HERE, "build_docs_batch.py")
-ROOT = r"D:\sn\sage-10.10"
+ROOT = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10"
 
 
 def failed_docs(logname):

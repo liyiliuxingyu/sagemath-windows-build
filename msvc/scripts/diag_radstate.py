@@ -15,7 +15,7 @@ cases = {
 }
 for name, body in cases.items():
     code = pre + body + "\n"
-    p = subprocess.run([sys.executable,'-u','-c',code], capture_output=True, text=True, cwd=r'D:\sn\sage-10.10')
+    p = subprocess.run([sys.executable,'-u','-c',code], capture_output=True, text=True, cwd=r'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10')
     out=(p.stdout or '').strip().splitlines(); err=(p.stderr or '').strip().splitlines()
     tail = err[-1] if err else ''
     print(name, 'rc=', p.returncode, '| lastout:', (out[-1] if out else '')[:120], '| err:', tail[:120])

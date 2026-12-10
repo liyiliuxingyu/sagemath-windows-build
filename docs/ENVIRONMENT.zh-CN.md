@@ -7,8 +7,8 @@
 
 ## 激活（必须用这个，而不是普通 conda activate）
 
-    call D:\sn\singular-port\env_sage_dev.bat
-    set PATH=D:\sn\winports\gap-msvc;%PATH%   REM GAP doctest 需要
+    call D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\env_sage_dev.bat
+    set PATH=D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc;%PATH%   REM GAP doctest 需要
 
 `env_sage_dev.bat` 会运行 vcvars64（MSVC INCLUDE/LIB）、设置 sage-dev 的
 CONDA_PREFIX、PYTHONUTF8，并运行 activate.d（SAGE_DOC、POLYTOPE_DATA_DIR、
@@ -16,11 +16,11 @@ graphviz/MiKTeX 等 PATH 追加）。
 
 ## 验证命令
 
-    python D:\sn\singular-port\port.py doctor
-    python D:\sn\singular-port\port.py verify --quick
-    python D:\sn\singular-port\check_final.py      REM 30/31 通过，约 2 分钟
-    python -u D:\sn\singular-port\run_doctest_baseline.py --include src/sage/misc
-    cmd /c D:\sn\singular-port\run_verify.bat       REM 以上全部
+    python D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\port.py doctor
+    python D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\port.py verify --quick
+    python D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\check_final.py      REM 30/31 通过，约 2 分钟
+    python -u D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\run_doctest_baseline.py --include src/sage/misc
+    cmd /c D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\run_verify.bat       REM 以上全部
 
 ## 关键本地补丁（重建/重装时务必保留）
 
@@ -38,12 +38,12 @@ graphviz/MiKTeX 等 PATH 追加）。
 ## conda 外安装的可选库
 
 - `lrslib`（lrs/redund/lrsnash + liblrs.dll）从 conda-forge win-64 解包到
-  `D:\sn\winports\lrslib`，二进制复制到 `<env>\Library\bin`；feature `lrslib` = True。
+  `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\lrslib`，二进制复制到 `<env>\Library\bin`；feature `lrslib` = True。
 - `lrcalc`（pip）、`cvxopt`（pip）——features `lrcalc_python`、`cvxopt` = True。
-- GAP runtime：`D:\sn\winports\gap\runtime\opt\gap-4.16.1`（174 个包）；
-  `D:\sn\winports\gap\runtime\bin\link.exe` 必须保持改名状态。
-- PARI/GP：`D:\sn\winports\pari-gcc`（gp.exe + GCC libpari）；galdata 在
-  `D:\sn\winports\pari-data\share\pari\galdata`。
+- GAP runtime：`D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap\runtime\opt\gap-4.16.1`（174 个包）；
+  `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap\runtime\bin\link.exe` 必须保持改名状态。
+- PARI/GP：`D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\pari-gcc`（gp.exe + GCC libpari）；galdata 在
+  `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\pari-data\share\pari\galdata`。
 
 ## 已知限制（简表）
 
@@ -95,7 +95,7 @@ win_amd64 wheels）；import snappy 正常，snappy feature 可用。
 
 ### 日语/中文 PDF 手册（T64）
 
-- 已安装 TinyTeX 1（Windows）到 D:\sn\winports\tinytex；通过 tlmgr 安装 platex、
+- 已安装 TinyTeX 1（Windows）到 D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\tinytex；通过 tlmgr 安装 platex、
   uplatex、jsclasses、collection-langjapanese、collection-langchinese、
   collection-xetex、gnu-freefont（FreeSerif/FreeSans/FreeMono）。
 - latexmk_lite.py 已支持 pLaTeX/uLaTeX：设置 SAGE_LATEX_ENGINE=platex 或 uplatex 时

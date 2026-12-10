@@ -2,13 +2,13 @@
 import subprocess, sys, os, json, concurrent.futures
 root = r'D:\Users\liyi\Documents\deepseek-harness\sagemath'
 env = r'D:\Users\liyi\Documents\deepseek-harness\sagemath\native\miniforge3\envs\sage-dev'
-srcdir = r'D:\sn\sage-10.10\subprojects\singular\factory'
-outdir = r'D:\sn\singular-port\factory_build\obj'
+srcdir = r'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\subprojects\singular\factory'
+outdir = r'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\factory_build\obj'
 os.makedirs(outdir, exist_ok=True)
-incs = [r'D:\sn\singular-port\install\include', r'D:\sn\singular-port\install\include\factory', r'D:\sn\singular-port\include', r'D:\sn\sage-10.10\subprojects\singular', r'D:\sn\sage-10.10\subprojects\singular\factory', r'D:\sn\sage-10.10\subprojects\singular\libpolys', r'D:\sn\posixshim', env + r'\Library\include']
+incs = [r'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\install\include', r'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\install\include\factory', r'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\include', r'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\subprojects\singular', r'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\subprojects\singular\factory', r'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\subprojects\singular\libpolys', r'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\posixshim', env + r'\Library\include']
 incargs = []
 for i in incs: incargs += ['/I', i]
-files = json.load(open(r'D:\sn\singular-port\factory_cc_list.json'))
+files = json.load(open(r'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\factory_cc_list.json'))
 skip = ('examples\\application.cc','examples\\factorize.cc','examples\\gcd.cc','gengftables-conway.cc','templates\\ftmpl_afactor.cc','templates\\ftmpl_array.cc','templates\\ftmpl_factor.cc','templates\\ftmpl_list.cc','templates\\ftmpl_matrix.cc','test.cc','test_install.cc')
 files = [f for f in files if f not in skip]
 def one(f):

@@ -25,4 +25,4 @@
 - Final report / cleanup: keep T02/T03 documented as blocked with the
   evidence gathered (libgap.dll depends on cygwin1.dll, GAP_Initialize spins
   in a native Python process; artifacts backed up in
-  D:\sn\winports\gap_built_pyd).
+  D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap_built_pyd).

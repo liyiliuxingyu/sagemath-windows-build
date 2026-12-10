@@ -1,7 +1,7 @@
 import re, os
 
 # 1) forker: remove debug subclass
-p = r"D:\sn\sage-10.10\src\sage\doctest\forker.py"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\doctest\forker.py"
 t = open(p, encoding="utf-8").read()
 old = """        self._win32 = (sys.platform == "win32")
         if self._win32:
@@ -26,7 +26,7 @@ open(p, "w", encoding="utf-8", newline=chr(10)).write(t)
 print("forker debug removed")
 
 # 2) sage_timeit.py: use os.devnull
-p2 = r"D:\sn\sage-10.10\src\sage\misc\sage_timeit.py"
+p2 = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\misc\sage_timeit.py"
 t2 = open(p2, encoding="utf-8").read()
 if "sys.stdout = open(os.devnull, 'w')" not in t2:
     old2 = "        sys.stdout = open('/dev/null', 'w')"
@@ -42,7 +42,7 @@ else:
 
 # 3) other /dev/null uses in sage
 hits = []
-for root, dirs, files in os.walk(r"D:\sn\sage-10.10\src\sage"):
+for root, dirs, files in os.walk(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage"):
     for f in files:
         if f.endswith((".py", ".pyx")):
             path = os.path.join(root, f)

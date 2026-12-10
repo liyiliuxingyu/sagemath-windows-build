@@ -2,8 +2,8 @@
 
 ### GMP-ECM 7.0.7 built with MSVC
 - Source: https://gitlab.inria.fr/-/project/24244/uploads/.../ecm-7.0.7.tar.gz
-  (download works), unpacked to D:\sn\winports\pkgs\ecm\src, copied to the
-  build tree D:\sn\winports\build\ecm.
+  (download works), unpacked to D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\pkgs\ecm\src, copied to the
+  build tree D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\build\ecm.
 - No autotools: config.h was written by hand (ECM_VERSION, PACKAGE*, HAVE_*
   for the C headers available on Windows, HAVE_SYS_TIME_H, HAVE_GMP_H,
   HAVE_APRCL, HAVE_PTHREAD, PRIdSIZE/PRIuSIZE, SIZEOF_*, ATTRIBUTE_HOT empty),
@@ -21,7 +21,7 @@
 - Results: ecm.exe (1.8 MB) runs: "GMP-ECM 7.0.7 [configured with GMP 6.3.0]",
   and ecm -c 20 2000 on 2^67-1 finds the factor 193707721 in step 1.
   ecm.exe was installed into <env>\Library\bin (pthreadVSE2.dll too).
-- Static libecm prefix: D:\sn\winports\ecm with include/ecm.h and
+- Static libecm prefix: D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\ecm with include/ecm.h and
   lib/ecm.lib (built from objlib); src/meson.build has a Windows branch for
   the ecm dependency (include + ecm.lib + pthread.lib).
 - libecm.cp312-win_amd64.pyd was built; verification:

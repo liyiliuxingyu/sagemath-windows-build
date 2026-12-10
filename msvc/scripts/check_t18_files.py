@@ -1,5 +1,5 @@
 import os
-root = r"D:\sn\sage-10.10"
+root = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10"
 files = [
  "src/sage/misc/cachefunc.pyx", "src/sage/misc/functional.py",
  "src/sage/misc/prandom.py", "src/sage/misc/randstate.pyx",

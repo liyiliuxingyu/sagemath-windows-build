@@ -1,4 +1,4 @@
-p = r"D:\sn\sage-10.10\src\sage\doctest\forker.py"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\doctest\forker.py"
 t = open(p, encoding="utf-8").read()
 
 # 1) __init__: Windows branch (no os.dup of console streams; StringIO capture)

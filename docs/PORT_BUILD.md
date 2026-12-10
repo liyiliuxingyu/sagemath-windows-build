@@ -10,7 +10,7 @@ SageMath 10.10.  The canonical documentation is in [STATUS.md](STATUS.md) and
   (activate.d hooks in that environment add graphviz, MiKTeX, GAP data,
   POLYTOPE_DATA_DIR, SAGE_DOC, MESONPY_EDITABLE_SKIP).
 * Sage is built as a meson-python editable install in
-  `D:\\sn\\sage-10.10\\build\\cp312`.  The `MESONPY_EDITABLE_SKIP` hook
+  `D:\\Users\\liyi\\Documents\\deepseek-harness\\sagemath\\sn\\sage-10.10\\build\\cp312`.  The `MESONPY_EDITABLE_SKIP` hook
   prevents the editable finder from running `meson compile` during `import
   sage`.
 * No mamba/conda package installations are used for dependencies: C/C++
@@ -37,7 +37,7 @@ run_final_verify.bat, build_docs_batch.py, t20_pdf_all.py.
 * New Python module in a package: add it to that package's `meson.build`
   `py.install_sources(...)`, then `python port.py build` (reconfigure).
 * Cython / C/C++ sources: edit, then `python port.py build`.
-* New optional C library: build it with MSVC into `D:\\sn\\winports\\<lib>`
+* New optional C library: build it with MSVC into `D:\\Users\\liyi\\Documents\\deepseek-harness\\sagemath\\sn\\winports\\<lib>`
   (include/ + lib/), patch the relevant meson.build with a Windows
   `declare_dependency`, copy runtime DLLs into `<env>\\Library\\bin`, then
   rebuild.
@@ -64,7 +64,7 @@ headers before 4ti2 compat headers, MSVC alternative tokens (not/and/or).
 
 After rebuilding libSingular / reinstalling the Sage build, run:
 
-    cmd /c D:\sn\singular-port\install_gftables.bat
+    cmd /c D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\install_gftables.bat
 
 or simply use run_verify.bat, which calls it before the checks.  If the tables
 are missing, GF(2^n) doctests abort with 0xC0000409 in factory/gfops.cc.

@@ -2,9 +2,9 @@
 import os
 import re
 
-SRC = r"D:\sn\sage-10.10\src"
-BUILD = r"D:\sn\sage-10.10\build\cp312"
-OUT = r"D:\sn\singular-port\unbuilt_modules_classified.md"
+SRC = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src"
+BUILD = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\build\cp312"
+OUT = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\unbuilt_modules_classified.md"
 
 built = set()
 for root, dirs, files in os.walk(BUILD):

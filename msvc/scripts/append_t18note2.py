@@ -1,4 +1,4 @@
-p = r"D:\sn\singular-port\T18_REGRESSION_auto.md"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\T18_REGRESSION_auto.md"
 add = """
 
 ## Batch 2 note (src/sage/structure, 2026-12-07)

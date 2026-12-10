@@ -1,7 +1,7 @@
 # Sage native-Windows verification report
 
 Date: 2026-12-03. Environment: conda sage-dev env, plain `python` (no extra env vars).
-Command harness: D:\sn\singular-port\check_final.py (each case in a separate process).
+Command harness: D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\check_final.py (each case in a separate process).
 
 ## Summary
 

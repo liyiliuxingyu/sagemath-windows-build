@@ -1,10 +1,10 @@
-p = r"D:\sn\sage-10.10\src\sage\cli\__init__.py"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\cli\__init__.py"
 t = open(p, encoding="utf-8").read()
 
 old = '''    if cmd in ("-i", "--install"):
         print("sage -i/--install is not implemented on native Windows.")
         print("Install optional components by unpacking conda-forge packages")
-        print("with D:\\sn\\singular-port\\conda_fetch.py instead (see HANDOFF).")
+        print("with D:\\Users\\liyi\\Documents\\deepseek-harness\\sagemath\\sn\\singular-port\\conda_fetch.py instead (see HANDOFF).")
         return 1
 '''
 new = '''    if cmd in ("-i", "--install"):
@@ -31,7 +31,7 @@ _PURE_DATA_PACKAGES = {
 }
 
 #: Where the port keeps track of the packages that sage -i registered.
-_PORT_REGISTRY = r"D:\sn\winports\installed_spkgs.json"
+_PORT_REGISTRY = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\installed_spkgs.json"
 
 
 def _load_registry():

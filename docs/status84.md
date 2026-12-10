@@ -33,7 +33,7 @@
 - gap.exe is linked with /MAP (gap.map) for address resolution.
 
 ### Files
-- Native GAP build tree: D:\sn\winports\gap-msvc
+- Native GAP build tree: D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc
   (libgap.dll 2,079,232 bytes; gap.exe ~2,010,624 bytes; gap.map)
 - POSIX shim headers/impl, compat header, config.h, object dirs and logs are
   all inside that tree.

@@ -3,10 +3,10 @@ call "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Auxiliar
 call "D:\Users\liyi\Documents\deepseek-harness\sagemath\native\miniforge3\condabin\activate.bat" sage-dev
 set "PATH=D:\Users\liyi\Documents\deepseek-harness\sagemath\native\miniforge3\envs\sage-dev\Library\bin;%PATH%"
 set "LIB=%CONDA_PREFIX%\Library\lib;%LIB%"
-cd /d D:\sn\singular-port\factory_build
+cd /d D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\factory_build
 lib /nologo /OUT:factory_new.lib obj\*.obj
 echo FLIB=%ERRORLEVEL%
-cd /d D:\sn\singular-port
+cd /d D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port
 copy /Y "factory_build\factory_new.lib" "dll_stage\factory.lib" >nul
 copy /Y "factory_build\factory_new.lib" "install\lib\factory.lib" >nul
 python gen_def2.py

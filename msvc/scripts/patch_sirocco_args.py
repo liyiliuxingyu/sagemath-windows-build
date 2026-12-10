@@ -1,5 +1,5 @@
 import re
-p = r"D:\sn\winports\build\sirocco\sirocco.cpp"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\build\sirocco\sirocco.cpp"
 t = open(p, encoding="latin-1").read()
 subs = [
     ("(degree, coef)", "(degree, coef.data())"),
@@ -17,4 +17,4 @@ for old, new in subs:
 open(p, "w", encoding="latin-1", newline=chr(10)).write(t)
 print("arg fixes:", n)
 import shutil
-shutil.copy2(p, r"D:\sn\winports\pkgs\sirocco\src\libsirocco-2.1.1\lib\sirocco.cpp")
+shutil.copy2(p, r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\pkgs\sirocco\src\libsirocco-2.1.1\lib\sirocco.cpp")

@@ -3,7 +3,7 @@
 - Sources: the Sage mirror has the tarball at
   https://mirrors.mit.edu/sage/spkg/upstream/coxeter3/coxeter-8ac9c717...tar.bz2
   (note: the directory is "coxeter3", not "coxeter"); 205876 bytes,
-  downloaded and unpacked to D:\sn\winports\pkgs\coxeter3\src2.
+  downloaded and unpacked to D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\pkgs\coxeter3\src2.
 - The new source uses namespace coxeter, so src/sage/libs/coxeter3/decl.pxd
   was restored to its upstream form (coxeter::Type, coxeter::CoxGroup); the
   1.1-era type::/coxgroup:: adaptation is no longer needed.
@@ -17,7 +17,7 @@
 - Build: cl /c /O2 /MD /DNDEBUG /DFAST /DALLTRUE /EHsc /I. *.cpp, then
   lib /OUT:coxeter3.lib (4.3 MB; compiled cleanly on the first try, the old
   1.1 source had needed more fixes).  Headers and lib installed into
-  D:\sn\winports/coxeter3; the module rebuilt
+  D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports/coxeter3; the module rebuilt
   (coxeter.cp312-win_amd64.pyd, 407 KB) with the existing meson Windows
   declare_dependency branch unchanged.
 - Verification: Coxeter3().is_present() True; String/Type work;

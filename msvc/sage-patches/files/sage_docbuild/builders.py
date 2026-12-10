@@ -364,7 +364,7 @@ class DocBuilder():
             # native port; use the minimal MiKTeX based driver instead.
             driver = os.environ.get(
                 'SAGE_LATEXMK_LITE',
-                r'D:\sn\winports\tex-alt\bin\latexmk_lite.py')
+                r'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\tex-alt\bin\latexmk_lite.py')
             command = [sys.executable, driver]
         else:
             make_cmd = os.environ.get('MAKE', 'make')

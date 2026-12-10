@@ -25,5 +25,5 @@ zh = """
 FLINT（fmpq_mpoly/fmpz_mpoly）。崩溃类别（crash-stack）已清零。该构建下
 NTL ZZ_pX 系数赋值仍不可用（multi_polynomial_libsingular 的 expected doctest 中可见）。
 """
-append(r"D:\sn\singular-port\LIMITATIONS.md", en)
-append(r"D:\sn\singular-port\LIMITATIONS.zh-CN.md", zh)
+append(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\LIMITATIONS.md", en)
+append(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\LIMITATIONS.zh-CN.md", zh)

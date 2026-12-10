@@ -1,4 +1,4 @@
-p = r"D:\sn\sage-10.10\src\sage\rings\polynomial\multi_polynomial_libsingular.pyx"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\rings\polynomial\multi_polynomial_libsingular.pyx"
 t = open(p, encoding="utf-8").read()
 old_head = """        cdef ideal *I = NULL
         cdef MPolynomialRing_libsingular parent = self._parent

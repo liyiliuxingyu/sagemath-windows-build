@@ -16,8 +16,8 @@ import zipfile
 import zstandard
 
 CHANNEL = 'https://conda.anaconda.org/conda-forge/win-64/'
-REPODATA = r'D:\sn\winports\conda_win64_current.json'
-DLDIR = r'D:\sn\winports\conda_pkgs'
+REPODATA = r'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\conda_win64_current.json'
+DLDIR = r'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\conda_pkgs'
 
 SKIP_DEPS = {'python', 'python_abi', 'pypy', 'pip', 'setuptools', 'wheel',
              '__win', '__unix', '__linux', '__osx', '__archspec'}

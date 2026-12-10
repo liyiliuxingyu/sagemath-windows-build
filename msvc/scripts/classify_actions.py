@@ -1,6 +1,6 @@
 """Append an action column to the unbuilt module classification (T10)."""
 import re
-p = r"D:\sn\singular-port\unbuilt_modules_classified.md"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\unbuilt_modules_classified.md"
 t = open(p, encoding="utf-8").read()
 
 actions = {

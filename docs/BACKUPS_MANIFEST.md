@@ -9,7 +9,7 @@ All archives are split 7-Zip volumes; extract the first volume:
 
 ## singular-port
 
-- raw source: D:\sn\singular-port
+- raw source: D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port
 - contents: port scripts, logs and task artefacts
 - volumes: 1, compressed size: 169.0 MiB
 
@@ -19,7 +19,7 @@ All archives are split 7-Zip volumes; extract the first volume:
 
 ## sage-10.10
 
-- raw source: D:\sn\sage-10.10
+- raw source: D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10
 - contents: Sage 10.10 sources and built tree
 - volumes: 1, compressed size: 428.5 MiB
 
@@ -29,7 +29,7 @@ All archives are split 7-Zip volumes; extract the first volume:
 
 ## winports-lite
 
-- raw source: D:\sn\winports without pkgs/ and sage-data/
+- raw source: D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports without pkgs/ and sage-data/
 - contents: native dependency trees: GAP runtime/kernel, Givaro, FFLAS-FFPACK, LinBox, TeX, maxima, ecl, jmol, ffmpeg, imagemagick, graphviz, ...
 - volumes: 4, compressed size: 5486.4 MiB
 
@@ -53,7 +53,7 @@ All archives are split 7-Zip volumes; extract the first volume:
 
 ## winports-caches
 
-- raw source: D:\sn\winports\pkgs and winports\sage-data
+- raw source: D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\pkgs and winports\sage-data
 - contents: downloaded package sources/caches (third-party, re-downloadable)
 - volumes: 20, compressed size: 32770.2 MiB
 

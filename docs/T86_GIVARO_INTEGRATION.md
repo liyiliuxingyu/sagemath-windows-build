@@ -3,7 +3,7 @@
 English original. Chinese translation: [T86_GIVARO_INTEGRATION.zh-CN.md](T86_GIVARO_INTEGRATION.zh-CN.md).
 
 The Givaro 4.2.0 core library built natively with clang-cl/MSVC in T76
-(`D:\sn\winports\givaro-msvc`) is now linked into Sage's Cython modules.
+(`D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\givaro-msvc`) is now linked into Sage's Cython modules.
 
 ## Build-system changes (port-local patches)
 - `src/meson.build`: on Windows, `givaro` is a `declare_dependency` with

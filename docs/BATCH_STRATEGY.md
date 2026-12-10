@@ -23,7 +23,7 @@
   行解析，再用 rerun_failed_docs.py 重跑。
 
 ## 3. PDF 文档
-- 工具链：MiKTeX 24.4 portable（D:\sn\winports\tex-alt）+ latexmk_lite.py，
+- 工具链：MiKTeX 24.4 portable（D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\tex-alt）+ latexmk_lite.py，
   SAGE_LATEX_ENGINE=pdflatex。
 - 每本手册单独构建：python build_docs_batch.py pdf <manual>；en/faq 实测约 9 分钟。
 - 不要在 HTML 大批量构建同时跑 PDF（两个 Sage 进程 + Sphinx 会超内存）。
@@ -34,11 +34,11 @@
 - 已知 GAP 相关模块会失败（环境缺失），属预期，不是 runner 问题。
 
 ## 5. 数据与工具位置
-- graphviz：D:\sn\winports\graphviz（PATH 由 activate.d 注入）
-- MiKTeX：D:\sn\winports\tex-alt
-- pthreads-win32：D:\sn\winports\pthreads
-- conda 包解包根目录：D:\sn\winports\（pkgs、build、perl、tex-alt…）
-- 4d polytopes 数据（11 GB）：D:\sn\winports\sage-data\reflexive_polytopes，
+- graphviz：D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\graphviz（PATH 由 activate.d 注入）
+- MiKTeX：D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\tex-alt
+- pthreads-win32：D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\pthreads
+- conda 包解包根目录：D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\（pkgs、build、perl、tex-alt…）
+- 4d polytopes 数据（11 GB）：D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\sage-data\reflexive_polytopes，
   通过 activate.d 的 POLYTOPE_DATA_DIR 指向（不再占用 env\share）。
 - MathJax：env\share\mathjax（23 MB），文档 html/_static/mathjax 为副本。
 
@@ -59,4 +59,4 @@
 ## 7. 注意事项
 - 不要用 mamba/conda 安装编译依赖（会改动 env 并可能移除 gmp/flint/ntl/pari）。
 - 长时间任务放后台 job，避免阻塞交互；4 GB 下同时最多 2 个重负载进程。
-- 文档/数据写入 D 盘；env 体积尽量保持小（数据外置到 D:\sn\winports\sage-data）。
+- 文档/数据写入 D 盘；env 体积尽量保持小（数据外置到 D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\sage-data）。

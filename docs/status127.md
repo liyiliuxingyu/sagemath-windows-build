@@ -1,7 +1,7 @@
 ## 127. T90 complete: portable bundle real relocation test + verification script
 
 ### Real relocation test
-- A second bundle root D:\sn\portable-test was created with directory
+- A second bundle root D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\portable-test was created with directory
   junctions (sage-10.10, native, winports) and a real singular-port directory
   holding the launcher, layout files and the generated portable activation
   script.

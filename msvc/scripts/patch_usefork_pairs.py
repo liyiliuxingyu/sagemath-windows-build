@@ -1,4 +1,4 @@
-p = r"D:\sn\sage-10.10\src\sage\parallel\use_fork.py"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\parallel\use_fork.py"
 t = open(p, encoding="utf-8").read()
 old = """        if not hasattr(os, "fork"):
             # [local native-Windows port] os.fork is unavailable; evaluate

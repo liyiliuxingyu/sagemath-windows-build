@@ -1,4 +1,4 @@
-p = r"D:\sn\sage-10.10\src\sage\libs\gap\sage.gaprc"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\libs\gap\sage.gaprc"
 import shutil, os
 bak = p + ".orig"
 if not os.path.exists(bak):

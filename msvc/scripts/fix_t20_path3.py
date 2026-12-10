@@ -1,4 +1,4 @@
-p = r"D:\sn\singular-port\t20_pdf_all.py"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\t20_pdf_all.py"
 data = open(p, "rb").read()
 print("size:", len(data))
 print("has backspace:", b"\x08" in data)

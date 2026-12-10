@@ -5,9 +5,9 @@ set "PYTHONUTF8=1"
 set "PYTHONIOENCODING=utf-8"
 set "SAGE_NUM_THREADS=1"
 set "SAGE_LATEX_ENGINE=pdflatex"
-set "SAGE_DOC=D:\sn\sage-10.10\build\cp312\src\doc"
-set "SAGE_DOC_SRC=D:\sn\sage-10.10\build\cp312\src\doc"
+set "SAGE_DOC=D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\build\cp312\src\doc"
+set "SAGE_DOC_SRC=D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\build\cp312\src\doc"
 set "SAGE_DOCBUILD_SKIP_SOURCES=1"
-cd /d D:\sn\sage-10.10
-python -u D:\sn\singular-port\t20_pdf_all.py > D:\sn\singular-port\docs_build\t20_driver.log 2>&1
-echo T20_EXIT=%ERRORLEVEL% >> D:\sn\singular-port\docs_build\t20_driver.log
+cd /d D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10
+python -u D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\t20_pdf_all.py > D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\docs_build\t20_driver.log 2>&1
+echo T20_EXIT=%ERRORLEVEL% >> D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\docs_build\t20_driver.log

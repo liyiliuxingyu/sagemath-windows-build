@@ -1,6 +1,6 @@
 import json, os, time
-S = r"D:\sn\singular-port\doctest_baseline_state.json"
-OUT = r"D:\sn\singular-port\T59_DOCTEST_CLASSIFICATION.md"
+S = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\doctest_baseline_state.json"
+OUT = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\T59_DOCTEST_CLASSIFICATION.md"
 s = json.load(open(S, encoding="utf-8"))
 runs = sorted(s["runs"].values(), key=lambda r: r.get("rel", ""))
 ok = [r for r in runs if r.get("status") == "ok"]

@@ -1,6 +1,6 @@
 # verify_portable_sim.ps1 -- T80 portable bundle verification (simulated layout).
 #
-# Creates a fake bundle tree under D:\sn\winports\portable-sim, runs
+# Creates a fake bundle tree under D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\portable-sim, runs
 # setup_portable.py stage on it (including the editable-loader and meson
 # install-plan patches), then:
 #   1. checks the generated/staged files and the bundle-internal patches,
@@ -9,16 +9,16 @@
 #   4. copies the whole bundle to a different path and repeats the checks,
 #   5. runs "setup_portable.py verify" on the relocated bundle (positive and
 #      negative cases),
-#   6. runs the real D:\sn\singular-port\portable_sage.bat on the development
+#   6. runs the real D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\portable_sage.bat on the development
 #      machine ("--portable-info" and "--version").
 #
-# Output is written to D:\sn\singular-port\portable_sim_verify.log.
+# Output is written to D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\portable_sim_verify.log.
 
 $ErrorActionPreference = 'Continue'
 $Py    = 'D:\Users\liyi\Documents\deepseek-harness\sagemath\native\miniforge3\envs\sage-dev\python.exe'
-$Setup = 'D:\sn\singular-port\portable\setup_portable.py'
-$Sim   = 'D:\sn\winports\portable-sim'
-$Log   = 'D:\sn\singular-port\portable_sim_verify.log'
+$Setup = 'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\portable\setup_portable.py'
+$Sim   = 'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\portable-sim'
+$Log   = 'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\portable_sim_verify.log'
 $script:Failures = 0
 
 function Record([string]$Text) {
@@ -75,8 +75,8 @@ function New-TestBundle([string]$Root) {
     # same absolute source paths as the development machine so that stage mode
     # has to rewrite them.
     $loaderPath = Join-Path $Root 'env\sage-dev\Lib\site-packages\_sagemath_editable_loader.py'
-    Set-Content -Path $loaderPath -Encoding ASCII -Value "BUILD_DIR = r'D:\sn\sage-10.10\build\cp312'"
-    $oldBuild = 'D:\sn\sage-10.10\build\cp312'
+    Set-Content -Path $loaderPath -Encoding ASCII -Value "BUILD_DIR = r'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\build\cp312'"
+    $oldBuild = 'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\build\cp312'
     $planObject = [ordered]@{
         targets = @{
             ($oldBuild + '\src\stub.pyd') = @{ destination = '{py_platlib}/stub.pyd' }
@@ -151,12 +151,12 @@ Assert-True (Test-Path (Join-Path $B1 'env\sage-dev\etc\conda\activate.d\zz_sing
 Assert-True (Test-Path (Join-Path $B1 'singular-port\portable\manifest\conda_manifest.txt')) 'manifest generated in the ports tree'
 $loaderText = Get-Content -Path (Join-Path $B1 'env\sage-dev\Lib\site-packages\_sagemath_editable_loader.py') -Raw
 Assert-Contains $loaderText ($B1 + '\sage-10.10\build\cp312') 'editable loader patched to the bundle build path'
-Assert-NotContains $loaderText 'D:\sn\sage-10.10\build\cp312' 'editable loader no longer references the source build'
+Assert-NotContains $loaderText 'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\build\cp312' 'editable loader no longer references the source build'
 $planText = Get-Content -Path (Join-Path $B1 'sage-10.10\build\cp312\meson-info\intro-install_plan.json') -Raw
 $planObject = $planText | ConvertFrom-Json
 $planKeys = @($planObject.targets.PSObject.Properties.Name)
 Assert-True ($planKeys -contains ($B1 + '\sage-10.10\build\cp312\src\stub.pyd')) 'install plan patched to the bundle sage root'
-Assert-NotContains $planText 'D:\\sn\\sage-10.10' 'install plan no longer references the source sage root'
+Assert-NotContains $planText 'D:\\Users\\liyi\\Documents\\deepseek-harness\\sagemath\\sn\\sage-10.10' 'install plan no longer references the source sage root'
 
 Section '2. portable launcher path resolution (dry run)'
 $bodyA = @"
@@ -173,7 +173,7 @@ Assert-Contains $resA.Text ($B1 + '\env\sage-dev') 'launcher resolves env root i
 Assert-Contains $resA.Text ($B1 + '\winports') 'launcher resolves winports inside bundle'
 Assert-Contains $resA.Text ($B1 + '\data') 'launcher resolves data inside bundle'
 Assert-Contains $resA.Text '-m sage.cli' 'launcher invokes python -m sage.cli'
-Assert-NotContains $resA.Text 'D:\sn\sage-10.10' 'no development source path in launcher output'
+Assert-NotContains $resA.Text 'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10' 'no development source path in launcher output'
 Assert-NotContains $resA.Text 'D:\Users\liyi' 'no development env path in launcher output'
 
 Section '3. portable activation script exports bundle-relative paths'
@@ -211,8 +211,8 @@ Assert-Contains $resB.Text ('POLYTOPE_DATA_DIR=' + $B1 + '\data\reflexive_polyto
 Assert-Contains $resB.Text ('GAP_PREFIX=' + $B1 + '\winports\gap\runtime\opt\gap-4.16.1') 'GAP prefix is bundle-relative'
 Assert-Contains $resB.Text ('MAXIMA_FAS=' + $B1.Replace('\', '/') + '/winports/maxima_loader.lisp') 'forward-slash MAXIMA path is bundle-relative'
 Assert-Contains $resB.Text ('SAGE_DOC_SRC=' + $B1 + '\sage-10.10\build\cp312\src\doc') 'SAGE_DOC_SRC is bundle-relative'
-Assert-NotContains $resB.Text 'D:\sn\winports\graphviz' 'no absolute winports path leaked'
-Assert-NotContains $resB.Text 'D:\sn\sage-10.10' 'no absolute sage path leaked'
+Assert-NotContains $resB.Text 'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\graphviz' 'no absolute winports path leaked'
+Assert-NotContains $resB.Text 'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10' 'no absolute sage path leaked'
 
 Section '4. relocate the whole bundle to a different path'
 $B2 = Join-Path $Sim 'second\deeper\bundle'
@@ -242,7 +242,7 @@ Assert-Contains (Join-Text $verifyOut) 'RESULT: PASS' 'verify reports PASS'
 
 Section '6. verify rejects a developer layout.local.txt inside a bundle'
 $localFile = Join-Path $B2 'singular-port\portable\layout.local.txt'
-Set-Content -Path $localFile -Value 'SAGE=D:\sn\sage-10.10' -Encoding ASCII
+Set-Content -Path $localFile -Value 'SAGE=D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10' -Encoding ASCII
 $verifyOut2 = & $Py $Setup verify --bundle-root $B2 2>&1
 $verifyCode2 = $LASTEXITCODE
 Record (Join-Text $verifyOut2)
@@ -254,14 +254,14 @@ Section '7. real development machine: portable_sage.bat --portable-info'
 $realOut = Join-Path $Sim 'real_info.out.txt'
 $bodyD = @"
 @echo off
-call "D:\sn\singular-port\portable_sage.bat" --portable-info > "$realOut" 2>&1
+call "D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\portable_sage.bat" --portable-info > "$realOut" 2>&1
 exit /b %ERRORLEVEL%
 "@
 $resD = Invoke-Runner-ToFile $Sim 'run_real_info.bat' $bodyD $realOut
 Assert-True ($resD.Code -eq 0) 'real --portable-info exit code is 0'
-Assert-Contains $resD.Text 'D:\sn\sage-10.10' 'real launcher resolves the development sage tree'
+Assert-Contains $resD.Text 'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10' 'real launcher resolves the development sage tree'
 Assert-Contains $resD.Text 'D:\Users\liyi\Documents\deepseek-harness\sagemath\native\miniforge3\envs\sage-dev' 'real launcher resolves the development env'
-Assert-Contains $resD.Text 'D:\sn\winports' 'real launcher resolves winports'
+Assert-Contains $resD.Text 'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports' 'real launcher resolves winports'
 Assert-Contains $resD.Text 'OK      SINGULAR_BIN' 'real launcher finds the Singular CLI'
 
 Section '8. real development machine: portable_sage.bat --version'
@@ -269,7 +269,7 @@ $realVer = Join-Path $Sim 'real_version.out.txt'
 $bodyE = @"
 @echo off
 for /l %%i in (1,1,3) do (
-    call "D:\sn\singular-port\portable_sage.bat" --version > "$realVer" 2>&1
+    call "D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\portable_sage.bat" --version > "$realVer" 2>&1
     if not errorlevel 1 exit /b 0
     echo [retry] sage --version failed, retrying >> "$realVer"
 )

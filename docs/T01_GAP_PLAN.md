@@ -27,7 +27,7 @@ The official GAP Windows distribution was obtained and installed:
    makes both work:
    - ctypes.WinDLL(libgap.dll) loads successfully;
    - gap.exe -q -c "Print(1+1);QUIT;" exits with code 0.
-   A copy of the installation is being placed in D:\sn\winports\gap for
+   A copy of the installation is being placed in D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap for
    convenient use by the port.
 
 ## Plan for T02 (Sage libgap bindings)

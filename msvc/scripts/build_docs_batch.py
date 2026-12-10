@@ -6,7 +6,7 @@ import sys
 import time
 import traceback
 
-ROOT = r"D:\sn\sage-10.10"
+ROOT = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10"
 DOCDIR = os.path.join(ROOT, "build", "cp312", "src", "doc")
 os.environ.setdefault("SAGE_DOC", DOCDIR)
 os.environ.setdefault("SAGE_DOC_SRC", DOCDIR)
@@ -14,7 +14,7 @@ os.environ["SAGE_USE_CDNS"] = "yes"
 os.environ.setdefault("SAGE_NUM_THREADS", "1")
 os.makedirs(DOCDIR, exist_ok=True)
 
-LOGDIR = r"D:\sn\singular-port\docs_build"
+LOGDIR = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\docs_build"
 os.makedirs(LOGDIR, exist_ok=True)
 
 # make src/sage_docbuild importable (build-docs.py puts src at the end of

@@ -1,4 +1,4 @@
-p = r"D:\sn\winports\conpty.py"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\conpty.py"
 t = open(p, encoding="utf-8").read()
 if "ReadFile.argtypes" not in t:
     t = t.replace("_k32.PeekNamedPipe.argtypes", """_k32.ReadFile.argtypes = [wt.HANDLE, ctypes.c_void_p, wt.DWORD,

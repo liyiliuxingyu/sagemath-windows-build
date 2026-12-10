@@ -1,5 +1,5 @@
 # patch libs meson braiding dep
-p = r"D:\sn\sage-10.10\src\sage\libs\meson.build"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\libs\meson.build"
 t = open(p, encoding="utf-8").read()
 old = """braiding = dependency(
   'libbraiding',

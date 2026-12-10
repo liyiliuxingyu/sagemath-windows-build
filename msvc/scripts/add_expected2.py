@@ -1,5 +1,5 @@
 import json
-p = r"D:\sn\singular-port\doctest_baseline_expected.json"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\doctest_baseline_expected.json"
 d = json.load(open(p, encoding="utf-8"))
 add = {
  "sage/rings/finite_rings/element_givaro.pyx": "givaro implementation not built on Windows (optional library)",

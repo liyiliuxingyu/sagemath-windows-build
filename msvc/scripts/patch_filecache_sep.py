@@ -1,4 +1,4 @@
-p = r"D:\sn\sage-10.10\src\sage\misc\cachefunc.pyx"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\misc\cachefunc.pyx"
 t = open(p, encoding="utf-8").read()
 old = """        if not dir or dir[-1] != '/':
             dir += '/'

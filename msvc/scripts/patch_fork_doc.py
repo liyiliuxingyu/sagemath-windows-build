@@ -1,4 +1,4 @@
-p = r"D:\sn\sage-10.10\src\sage\misc\cachefunc.pyx"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\misc\cachefunc.pyx"
 t = open(p, encoding="utf-8").read()
 old = '        file_info = "File: {} (starting at line {})".format(filename, sourcelines[1]) + os.linesep'
 new = '''        # [local native-Windows port] use a plain newline instead of
@@ -11,7 +11,7 @@ if old in t:
 else:
     print("cachefunc pattern not found")
 
-p2 = r"D:\sn\sage-10.10\src\sage\parallel\use_fork.py"
+p2 = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\parallel\use_fork.py"
 t2 = open(p2, encoding="utf-8").read()
 old2 = """        import os
         import sys

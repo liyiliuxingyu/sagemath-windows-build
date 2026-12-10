@@ -2,7 +2,7 @@
 
 中文翻译版。英文原版：[T86_GIVARO_INTEGRATION.md](T86_GIVARO_INTEGRATION.md)。
 
-T76 用 clang-cl/MSVC 原生构建的 Givaro 4.2.0 核心库（`D:\sn\winports\givaro-msvc`）现已链接进 Sage 的 Cython 模块。
+T76 用 clang-cl/MSVC 原生构建的 Givaro 4.2.0 核心库（`D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\givaro-msvc`）现已链接进 Sage 的 Cython 模块。
 
 ## 构建系统改动（port 本地补丁）
 - `src/meson.build`：Windows 下 `givaro` 改为 `declare_dependency`，编译参数指向 staged 头文件

@@ -459,7 +459,7 @@
 +}
 +
 +#: Where the port keeps track of the packages that sage -i registered.
-+_PORT_REGISTRY = r"D:\sn\winports\installed_spkgs.json"
++_PORT_REGISTRY = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\installed_spkgs.json"
 +
 +
 +def _load_registry():
@@ -1738,7 +1738,7 @@
 +            # libpari.dll used by the Sage Cython modules stays untouched.
 +            _gp_exe = os.environ.get("SAGE_GP_COMMAND")
 +            if not _gp_exe:
-+                _candidate = r"D:\sn\winports\pari-gcc\gp.exe"
++                _candidate = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\pari-gcc\gp.exe"
 +                if os.path.isfile(_candidate):
 +                    _gp_exe = _candidate
 +            if _gp_exe:
@@ -6061,7 +6061,7 @@
 +            # native port; use the minimal MiKTeX based driver instead.
 +            driver = os.environ.get(
 +                'SAGE_LATEXMK_LITE',
-+                r'D:\sn\winports\tex-alt\bin\latexmk_lite.py')
++                r'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\tex-alt\bin\latexmk_lite.py')
 +            command = [sys.executable, driver]
 +        else:
 +            make_cmd = os.environ.get('MAKE', 'make')

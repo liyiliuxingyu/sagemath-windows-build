@@ -5,8 +5,8 @@ running and re-validating the port; deeper history is in STATUS.md.
 
 ## Activate (must use this, not plain conda activate)
 
-    call D:\sn\singular-port\env_sage_dev.bat
-    set PATH=D:\sn\winports\gap-msvc;%PATH%   REM needed for GAP doctests
+    call D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\env_sage_dev.bat
+    set PATH=D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc;%PATH%   REM needed for GAP doctests
 
 `env_sage_dev.bat` runs vcvars64 (MSVC INCLUDE/LIB), sets CONDA_PREFIX for the
 sage-dev env, sets PYTHONUTF8=1, and runs activate.d (SAGE_DOC, POLYTOPE_DATA_DIR,
@@ -14,11 +14,11 @@ PATH additions for graphviz/MiKTeX/etc).
 
 ## Validation commands
 
-    python D:\sn\singular-port\port.py doctor
-    python D:\sn\singular-port\port.py verify --quick
-    python D:\sn\singular-port\check_final.py      REM 30/31 pass in ~2 min
-    python -u D:\sn\singular-port\run_doctest_baseline.py --include src/sage/misc
-    cmd /c D:\sn\singular-port\run_verify.bat       REM all of the above
+    python D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\port.py doctor
+    python D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\port.py verify --quick
+    python D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\check_final.py      REM 30/31 pass in ~2 min
+    python -u D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\run_doctest_baseline.py --include src/sage/misc
+    cmd /c D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\run_verify.bat       REM all of the above
 
 ## Critical local patches (protect these when rebuilding/reinstalling)
 
@@ -36,12 +36,12 @@ PATH additions for graphviz/MiKTeX/etc).
 ## Optional libraries installed outside conda
 
 - `lrslib` (lrs/redund/lrsnash + liblrs.dll) unpacked from conda-forge win-64 into
-  `D:\sn\winports\lrslib`, binaries copied to `<env>\Library\bin`; feature `lrslib` = True.
+  `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\lrslib`, binaries copied to `<env>\Library\bin`; feature `lrslib` = True.
 - `lrcalc` (pip), `cvxopt` (pip) - features `lrcalc_python`, `cvxopt` = True.
-- GAP runtime: `D:\sn\winports\gap\runtime\opt\gap-4.16.1` (174 packages);
-  `D:\sn\winports\gap\runtime\bin\link.exe` must stay renamed.
-- PARI/GP: `D:\sn\winports\pari-gcc` (gp.exe + GCC libpari); galdata in
-  `D:\sn\winports\pari-data\share\pari\galdata`.
+- GAP runtime: `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap\runtime\opt\gap-4.16.1` (174 packages);
+  `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap\runtime\bin\link.exe` must stay renamed.
+- PARI/GP: `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\pari-gcc` (gp.exe + GCC libpari); galdata in
+  `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\pari-data\share\pari\galdata`.
 
 ## Known limitations (short list)
 
@@ -100,7 +100,7 @@ win_amd64 wheels); import snappy works, so the snappy feature can be used.
 
 ### Japanese / Chinese PDF manuals (T64)
 
-- TinyTeX 1 (Windows) is installed at D:\sn\winports\tinytex; tlmgr added
+- TinyTeX 1 (Windows) is installed at D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\tinytex; tlmgr added
   platex, uplatex, jsclasses, collection-langjapanese, collection-langchinese,
   collection-xetex, and gnu-freefont (FreeSerif/FreeSans/FreeMono).
 - latexmk_lite.py now supports pLaTeX/uLaTeX: with SAGE_LATEX_ENGINE=platex or

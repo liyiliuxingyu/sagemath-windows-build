@@ -16,7 +16,7 @@ import sys
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--sage-root", default=os.environ.get("SAGE_ROOT", r"D:\sn\sage-10.10"))
+    ap.add_argument("--sage-root", default=os.environ.get("SAGE_ROOT", r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10"))
     ap.add_argument("--port-root", default=os.path.dirname(os.path.abspath(__file__)))
     args = ap.parse_args()
 

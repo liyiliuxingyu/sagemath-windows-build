@@ -6,7 +6,7 @@ FFLAS-FFPACK/LinBox，以恢复 `matrix_rational_sparse`、
 （`right_kernel(algorithm='linbox')` 等）。
 
 ## 关键发现
-- 源码已在 `D:\sn\winports\linalg-src`（fflas-ffpack-2.5.0、
+- 源码已在 `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\linalg-src`（fflas-ffpack-2.5.0、
   linbox-1.7.0、givaro-4.2.0）。
 - **FFLAS-FFPACK 2.5.0 除 tests/examples/benchmarks 外是 header-only**，
   Sage 使用场景不需要编译库。
@@ -18,8 +18,8 @@ FFLAS-FFPACK/LinBox，以恢复 `matrix_rational_sparse`、
   （严格两阶段/模板实例化与 alternative token 问题）。
 
 ## 已完成（工作目录）
-### FFLAS-FFPACK：`D:\sn\winports\fflas-msvc\include\fflas-ffpack`
-补丁（可复现脚本：`D:\sn\singular-port\fflas_linbox_msvc_setup.py`）：
+### FFLAS-FFPACK：`D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\fflas-msvc\include\fflas-ffpack`
+补丁（可复现脚本：`D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\fflas_linbox_msvc_setup.py`）：
 1. `config.h`：原生 Windows 配置（C++11、int128、小端；无 BLAS/LAPACK/
    pthreads）。
 2. `config-blas.h`：完整参考版 CBLAS shim（float/double 的 copy/scal/
@@ -34,7 +34,7 @@ FFLAS-FFPACK/LinBox，以恢复 `matrix_rational_sparse`、
 结果：`fflas_test1.cpp`（包含全部 FFLAS 头）用 **clang-cl 编译 0 错误**；
 `cl` 仍在 Givaro `Modular<RNSIntegerMod>` 的提前模板实例化处失败。
 
-### LinBox：`D:\sn\winports\linbox-msvc\include\linbox`
+### LinBox：`D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\linbox-msvc\include\linbox`
 - 头文件已从 `linbox-1.7.0/linbox` 复制。
 - `config.h` 重写为原生配置（C++11、int128、小端，启用 FLINT/MPFR/NTL，
   无 pthreads/IML/OCL/MPI；增加 `__LINBOX_SIZEOF_*`：long=4、

@@ -1,5 +1,5 @@
 import re
-p = r"D:\sn\sage-10.10\build\cp312\build.ninja"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\build\cp312\build.ninja"
 t = open(p, encoding="utf-8", errors="replace").read()
 targets = set()
 lines = t.split("\n")

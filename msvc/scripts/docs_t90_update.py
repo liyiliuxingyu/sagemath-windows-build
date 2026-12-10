@@ -29,5 +29,5 @@ portable/verify_bundle.bat 集成 gftables 检查与 ci_check（RESULT: PASS）�
 开发 checkout 中同样出现，已作为 T91 任务跟踪。核心 CI 仍 PASS。
 """
 
-append(r"D:\sn\singular-port\LIMITATIONS.md", en)
-append(r"D:\sn\singular-port\LIMITATIONS.zh-CN.md", zh)
+append(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\LIMITATIONS.md", en)
+append(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\LIMITATIONS.zh-CN.md", zh)

@@ -6,7 +6,7 @@ that matter for continuation.
 
 ## 1. Project summary
 Native Windows (MSVC) build of SageMath 10.10, no WSL/Cygwin/MSYS2/MinGW,
-meson-python editable install in `D:\sn\sage-10.10\build\cp312`, running on
+meson-python editable install in `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\build\cp312`, running on
 a 4 GB Windows machine.  Current state: usable port; capability matrix
 139 features / 105 present / 34 absent / 0 errors; task board (T01-T57)
 59/59 complete; new residual board T58-T70 running (P0/P1/P2 + bilingual docs).

@@ -1,4 +1,4 @@
-p = r"D:\sn\sage-10.10\src\sage\interfaces\maxima_lib.py"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\interfaces\maxima_lib.py"
 t = open(p, encoding="utf-8").read()
 needle = "from sage.env import MAXIMA_FAS, MAXIMA_PREFIX"
 if "import sage.functions.other" not in t:

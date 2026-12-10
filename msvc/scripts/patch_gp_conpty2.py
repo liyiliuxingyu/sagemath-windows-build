@@ -1,4 +1,4 @@
-p = r"D:\sn\sage-10.10\src\sage\interfaces\gp.py"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\interfaces\gp.py"
 t = open(p, encoding="utf-8").read()
 needle = "    def __init__(self, stacksize=10000000,"
 print("occurrences:", t.count(needle))

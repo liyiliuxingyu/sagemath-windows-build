@@ -7,7 +7,7 @@ the same root cause.
 ## Root cause
 
 The official GAP Windows distribution (gap-4.16.1-x86_64.exe, installed under
-C:\Program Files\GAP-4.16.1 and copied to D:\sn\winports\gap) is built on
+C:\Program Files\GAP-4.16.1 and copied to D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap) is built on
 MSYS2/Cygwin.  dumpbin shows:
 
     libgap.dll dependencies: cygwin1.dll, cyggmp-10.dll, cygreadline8.dll,
@@ -30,7 +30,7 @@ inside a native (non-Cygwin) process, which explains both symptoms.
   Artifacts built: element/libgap/util.pyd, libgap_wrapper.pyd,
   group_element_gap.pyd, matrix_gap.pyd.
 - Runtime phase BLOCKED: GAP_Initialize hangs in-process (see above).
-  The .pyd files were moved to D:\sn\winports\gap_built_pyd so that the
+  The .pyd files were moved to D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap_built_pyd so that the
   normal Sage build keeps working.
 - Acceptance ("modules import successfully") is therefore not met in the
   sense that matters (functional import); the import itself works only up to

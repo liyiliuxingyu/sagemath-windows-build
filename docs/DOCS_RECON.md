@@ -4,14 +4,14 @@ Date: 2026-12-04 20:40–22:05 (+08:00)
 Author: agent `docs-recon` (subagent of `lead`)
 Scope: determine the Sage 10.10 doc build system, audit installed doc deps, attempt one small
 native Sphinx build, and record blockers. No pip installs / no env changes were made.
-Temporary artifacts: `D:\sn\singular-port\_docsrecon_tmp\` (sdist copy, restored builder copy,
+Temporary artifacts: `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\_docsrecon_tmp\` (sdist copy, restored builder copy,
 staged doc sources, partial build output). Deliverable: this file only.
 
 ---
 
 ## 0. Executive summary
 
-* Sage 10.10 (this tree: `D:\sn\sage-10.10`, `VERSION.txt` = 10.10, `sagemath 10.10` editable
+* Sage 10.10 (this tree: `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10`, `VERSION.txt` = 10.10, `sagemath 10.10` editable
   install, Python 3.12.13) builds its documentation **through Meson + Sphinx**, not through
   `sage -docbuild`. There is **no `sage_docbuild` module installed**, and `sage -docbuild` does
   not exist (the pip-installed `sage` CLI has no `--docbuild`; the developer manual explicitly says
@@ -87,7 +87,7 @@ Given the editable install (build dir `build\cp312`), from a shell where the con
 
 ```bat
 call D:\Users\liyi\Documents\deepseek-harness\sagemath\native\miniforge3\condabin\activate.bat sage-dev
-cd /d D:\sn\sage-10.10
+cd /d D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10
 
 :: one-time: add the doc targets to the existing Meson build dir (option default is false)
 meson configure build\cp312 -Dbuild-docs=true
@@ -95,7 +95,7 @@ meson configure build\cp312 -Dbuild-docs=true
 
 :: single small target (documented in src/doc/en/developer/sage_manuals.rst)
 meson compile -C build\cp312 doc-html-other-en-tutorial
-:: -> D:\sn\sage-10.10\build\cp312\src\doc\html\en\tutorial\index.html
+:: -> D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\build\cp312\src\doc\html\en\tutorial\index.html
 
 :: other useful targets
 meson compile -C build\cp312 doc-html-reference-combinat
@@ -112,8 +112,8 @@ meson introspect build\cp312 --targets | findstr doc-
 `.rst` into `build/cp312/src/doc` and runs the bootstrap generator there):
 
 ```bat
-set PYTHONPATH=D:\sn\sage-10.10\src        :: after restoring src\sage_docbuild
-set MESONPY_EDITABLE_SKIP=D:\sn\sage-10.10\build\cp312   :: suppress editable auto-rebuild (see §7)
+set PYTHONPATH=D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src        :: after restoring src\sage_docbuild
+set MESONPY_EDITABLE_SKIP=D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\build\cp312   :: suppress editable auto-rebuild (see §7)
 set SAGE_NUM_THREADS=1
 python src\build-docs.py en/tutorial html -o D:\tmp\docout ^
        --source D:\tmp\docsrc --no-prune-empty-dirs
@@ -138,7 +138,7 @@ Notes:
 
 ## 2. Installed versions vs. Sage 10.10 requirements
 
-Requirement source: `D:\sn\sage-10.10\pyproject.toml`
+Requirement source: `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\pyproject.toml`
 (`dependencies` include `sphinx >=9.1, <10`; `[dependency-groups] docs = ["docutils", "furo",
 "jupyter-sphinx", "python-dateutil", "sphinx >=9.1, <10", "sphinx-copybutton",
 "sphinx-inline-tabs"]`). The separate `sage-docbuild` dist requires `sphinx >=9.1, <10` and
@@ -160,7 +160,7 @@ Requirement source: `D:\sn\sage-10.10\pyproject.toml`
 | Jinja2 / babel / alabaster / Pygments | 3.1.6 / 2.18.0 / 1.0.0 / 2.20.0 | ✓ |
 | sphinxcontrib-* | applehelp 2.0.0, devhelp 2.0.0, htmlhelp 2.1.0, jsmath 1.0.1, qthelp 2.0.0, serializinghtml 2.0.0 | ✓ |
 | sphinx_basic_ng | 1.0.0b2 | (furo dependency) ✓ |
-| Sage | sagemath 10.10 editable @ D:\sn\sage-10.10; `sage.version.version == 10.10` | ✓ |
+| Sage | sagemath 10.10 editable @ D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10; `sage.version.version == 10.10` | ✓ |
 | **sage-docbuild** | **not installed** | separate dist, source missing from tree (blocker #1) |
 | MathJax | **missing** (`sage.env.MATHJAX_DIR` = `<env>\share\mathjax`, does not exist) | cosmetic / use `--use-cdns` |
 | graphviz `dot` | not in PATH | not used by the configured extension list (no `sphinx.ext.graphviz`); only relevant if diagrams are added later |
@@ -199,17 +199,17 @@ Evidence:
 
 ```bat
 :: download once (if not already present)
-python -c "import urllib.request; urllib.request.urlretrieve('https://files.pythonhosted.org/packages/27/87/3070329e0d811ce962d14971235863daf8493abe96c98fb443bd07f9bea2/sagemath-10.10.tar.gz', r'D:\sn\sagemath-10.10.tar.gz')"
+python -c "import urllib.request; urllib.request.urlretrieve('https://files.pythonhosted.org/packages/27/87/3070329e0d811ce962d14971235863daf8493abe96c98fb443bd07f9bea2/sagemath-10.10.tar.gz', r'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sagemath-10.10.tar.gz')"
 :: extract
-python -m tarfile -e D:\sn\sagemath-10.10.tar.gz D:\sn\sdist-restore
+python -m tarfile -e D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sagemath-10.10.tar.gz D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sdist-restore
 :: restore the missing sources
-xcopy /E /I D:\sn\sdist-restore\sagemath-10.10\src\sage_docbuild   D:\sn\sage-10.10\src\sage_docbuild\
-xcopy /E /I D:\sn\sdist-restore\sagemath-10.10\build\sage_bootstrap D:\sn\sage-10.10\build\sage_bootstrap\
-xcopy /E /I D:\sn\sdist-restore\sagemath-10.10\build\pkgs          D:\sn\sage-10.10\build\pkgs\
-xcopy /E /I D:\sn\sdist-restore\sagemath-10.10\pkgs\sage-docbuild  D:\sn\sage-10.10\pkgs\sage-docbuild\
+xcopy /E /I D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sdist-restore\sagemath-10.10\src\sage_docbuild   D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage_docbuild\
+xcopy /E /I D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sdist-restore\sagemath-10.10\build\sage_bootstrap D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\build\sage_bootstrap\
+xcopy /E /I D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sdist-restore\sagemath-10.10\build\pkgs          D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\build\pkgs\
+xcopy /E /I D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sdist-restore\sagemath-10.10\pkgs\sage-docbuild  D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\pkgs\sage-docbuild\
 ```
 
-Then either (a) put `D:\sn\sage-10.10\src` on `PYTHONPATH` for direct builds, or (b) install the
+Then either (a) put `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src` on `PYTHONPATH` for direct builds, or (b) install the
 builder distribution with pip, without deps and without build isolation. (a) is the least
 invasive and was validated: with a copy of the restored package on `PYTHONPATH`,
 `python src/build-docs.py --help` printed the full `sage --docbuild` help and
@@ -244,7 +244,7 @@ Root cause: the environment's editable install (`site-packages/_sagemath_editabl
 a locally patched copy of the meson-python loader) **auto-rebuilds the project on import by
 running `meson compile --ninja-args=['-j1']`** whenever the install plan may be stale.
 
-**Attempt B** (21:16) with `MESONPY_EDITABLE_SKIP=D:\sn\sage-10.10\build\cp312`: no rebuild
+**Attempt B** (21:16) with `MESONPY_EDITABLE_SKIP=D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\build\cp312`: no rebuild
 child appeared; process stayed in startup: CPU grew 0→245 s over 13 min, working set ~190 MB,
 log (unbuffered) only contained `START`. Killed: 4 GB machine, ~0.4–0.5 GB free, parent agent's
 tests running; `import sage.all` under load was >4 min and climbing.
@@ -268,7 +268,7 @@ Supporting measurements (same env):
 * **No Sphinx/Python error was captured.** The failures are environmental (missing builder
   sources + editable-loader auto-build + import cost + RAM), not Sphinx errors.
 
-Artifacts left for inspection: `D:\sn\singular-port\_docsrecon_tmp\` —
+Artifacts left for inspection: `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\_docsrecon_tmp\` —
 `sagemath-10.10.tar.gz` (31.6 MB), `sdist\` (extracted upstream tree), `pylib\` (restored
 `sage_docbuild`+`sage_bootstrap` used via PYTHONPATH), `docsrc\` (staged src/doc),
 `docout\` (partial output dirs `html/en/tutorial`, empty), logs.
@@ -298,7 +298,7 @@ Artifacts left for inspection: `D:\sn\singular-port\_docsrecon_tmp\` —
 1. **Editable auto-rebuild (biggest operational hazard).** Every Sage import may run
    `meson compile -j1` through `_sagemath_editable_loader.py`; during a porting session this
    silently kicks off a full project build and/or waits on the parent's builds. Mitigations:
-   set `MESONPY_EDITABLE_SKIP=D:\sn\sage-10.10\build\cp312` (guards `find_spec()`), create
+   set `MESONPY_EDITABLE_SKIP=D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\build\cp312` (guards `find_spec()`), create
    the sentinel file `build\cp312\meson-info\sage-skip-rebuild` (same guard; currently absent),
    and be aware that the loader's `_path_hook()` still calls `_rebuild()` unconditionally — for
    heavy doc work, patch that function or run docs only when the tree is quiescent.
@@ -363,19 +363,19 @@ Artifacts left for inspection: `D:\sn\singular-port\_docsrecon_tmp\` —
    `python -c "import sage_docbuild; print(sage_docbuild.__file__)"` (with `PYTHONPATH=src`) and
    `python tools\bootstrap-docs.py --help` (with `build\sage_bootstrap` + `build\pkgs` restored).
 2. Create sentinel `build\cp312\meson-info\sage-skip-rebuild` (empty file) and export
-   `MESONPY_EDITABLE_SKIP=D:\sn\sage-10.10\build\cp312` during doc work.
+   `MESONPY_EDITABLE_SKIP=D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\build\cp312` during doc work.
 3. Reconfigure Meson (`meson configure build\cp312 -Dbuild-docs=true`) when no build is running;
    verify with `meson introspect build\cp312 --targets | findstr doc-`.
 4. First smoke test with the **direct driver** on the tutorial (below), since the Meson
    `doc-html-other-en-tutorial` target drags in all reference inventories:
    ```
-   set PYTHONPATH=D:\sn\sage-10.10\src
-   set MESONPY_EDITABLE_SKIP=D:\sn\sage-10.10\build\cp312
+   set PYTHONPATH=D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src
+   set MESONPY_EDITABLE_SKIP=D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\build\cp312
    set SAGE_NUM_THREADS=1
-   python src\build-docs.py en/tutorial html -o D:\sn\docout --source D:\sn\docsrc --no-prune-empty-dirs --use-cdns
+   python src\build-docs.py en/tutorial html -o D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\docout --source D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\docsrc --no-prune-empty-dirs --use-cdns
    ```
-   (stage `D:\sn\docsrc` as a copy of `src\doc`; expect several minutes dominated by
-   `import sage.all`; output `D:\sn\docout\html\en\tutorial\index.html`).
+   (stage `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\docsrc` as a copy of `src\doc`; expect several minutes dominated by
+   `import sage.all`; output `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\docout\html\en\tutorial\index.html`).
 5. Then stress-test one reference sub-manual, e.g.
    `python src\build-docs.py reference/combinat html ...` (or Meson
    `doc-html-reference-combinat` after `reference` inventories exist), which exercises

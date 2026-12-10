@@ -1,12 +1,12 @@
 import os
 
 # remove shadowing stub for sys/types.h (UCRT has its own)
-p = r"D:\sn\winports\gap\include\sys\types.h"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap\include\sys\types.h"
 if os.path.exists(p):
     os.remove(p)
     print("removed stub sys/types.h")
 
-compat = r"D:\sn\singular-port\gap_msvc_compat.h"
+compat = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\gap_msvc_compat.h"
 h = open(compat, encoding="ascii").read()
 if "SIGALRM" not in h:
     h += chr(10) + "/* POSIX signal compatibility for sage.libs.gap.util on Windows */" + chr(10)

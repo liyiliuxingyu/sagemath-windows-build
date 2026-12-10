@@ -22,7 +22,7 @@
   `portable_sim_verify.log`.
 
 ### Verification (as reported by the subagent)
-1. Simulated bundle in `D:\sn\winports\portable-sim` (stub python/Sage tree,
+1. Simulated bundle in `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\portable-sim` (stub python/Sage tree,
    editable loader and install plan with real absolute paths): stage
    succeeds, patches applied, launcher dry-run resolves every root inside the
    bundle and runs `...\env\sage-dev\python.exe -m sage.cli`.

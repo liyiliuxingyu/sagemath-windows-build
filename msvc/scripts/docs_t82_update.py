@@ -33,5 +33,5 @@ m4ri_init() 调用、符号/数据导入和版本问题；剩余的 ABI/CRT/数�
 默认对 GF(2^e) 使用通用 dense 矩阵实现（SAGE_ENABLE_GF2E_DENSE=1 可切回）；
 功能正确，仅性能不同。
 """
-append(r"D:\sn\singular-port\LIMITATIONS.md", lim_en)
-append(r"D:\sn\singular-port\LIMITATIONS.zh-CN.md", lim_zh)
+append(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\LIMITATIONS.md", lim_en)
+append(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\LIMITATIONS.zh-CN.md", lim_zh)

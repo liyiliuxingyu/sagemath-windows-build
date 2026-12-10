@@ -1,4 +1,4 @@
-p = r"D:\sn\sage-10.10\src\sage\config.py.in"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\config.py.in"
 t = open(p, encoding="utf-8").read()
 old = 'SAGE_ECMBIN = "@SAGE_ECMBIN@"'
 new = 'SAGE_ECMBIN = r"@SAGE_ECMBIN@"'

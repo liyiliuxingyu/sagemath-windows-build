@@ -2,10 +2,10 @@
 
 ### What was rebuilt
 - Rebuilt all GAP 4.16.1 kernel sources with clang-cl/MSVC from
-  `D:\sn\winports\gap-msvc\src` (75 C units + opers.cc + libgap-api.c),
+  `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\src` (75 C units + opers.cc + libgap-api.c),
   linked a fresh `libgap.dll` (new hash 45D3D67E...) and import library
   `libgap.lib` from the regenerated export list.
-- Fixed the staged public headers: `D:\sn\winports\gap\include\gap\config.h`
+- Fixed the staged public headers: `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap\include\gap\config.h`
   was still the **Cygwin** configuration (`SIZEOF_LONG 8`, HAVE_FORK/
   HAVE_DLOPEN/HAVE_PTHREAD, no SYS_IS_MSVC) while the native kernel was built
   with the MSVC configuration (`SIZEOF_LONG 4`, `SYS_IS_MSVC`).  The MSVC

@@ -11,7 +11,7 @@ hom_finite_field_givaro、pbori、polynomial_zz_pex）及对应 features。
 - conda-forge 有 givaro / fflas-ffpack / linbox / brial，但**均无 win-64 构建**，
   无法直接解包复用。
 - 已从 GitHub 下载源码（SSL 吊销检查问题用 --ssl-no-revoke 绕过）并解压到
-  D:\sn\winports\linalg-src：givaro-4.2.0、fflas-ffpack-2.5.0、linbox-1.7.0。
+  D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\linalg-src：givaro-4.2.0、fflas-ffpack-2.5.0、linbox-1.7.0。
 - 三者均使用 **GNU autotools**（configure + Makefile.in），无 CMake/MSVC 工程；
   依赖 POSIX 编译器、unistd.h、fork、GNU make，且大量使用 C++ 模板。
 - 依赖：GMP（已有）、NTL/FLINT（已有）、BLAS/LAPACK（conda 部分可用）。

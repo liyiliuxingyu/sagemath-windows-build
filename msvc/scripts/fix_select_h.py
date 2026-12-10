@@ -1,5 +1,5 @@
 import os
-p = r"D:\sn\winports\gap-msvc\include\sys\select.h"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\include\sys\select.h"
 t = open(p, encoding="ascii").read()
 t = t.replace('''#ifdef __cplusplus
 extern \"C\" {

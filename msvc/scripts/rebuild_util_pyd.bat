@@ -5,6 +5,6 @@ call "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Auxiliar
 set "LDFLAGS="
 set "LIB=%CONDA_PREFIX%\Library\lib;%LIB%"
 set "INCLUDE=%CONDA_PREFIX%\Library\include;%INCLUDE%"
-cd /d D:\sn\sage-10.10
-ninja -C build/cp312 -j1 src/sage/libs/gap/util.cp312-win_amd64.pyd > D:\sn\singular-port\rebuild_util_pyd.log 2>&1
-echo BUILD_RC=%ERRORLEVEL% >> D:\sn\singular-port\rebuild_util_pyd.log
+cd /d D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10
+ninja -C build/cp312 -j1 src/sage/libs/gap/util.cp312-win_amd64.pyd > D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\rebuild_util_pyd.log 2>&1
+echo BUILD_RC=%ERRORLEVEL% >> D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\rebuild_util_pyd.log

@@ -1,7 +1,7 @@
 import os
 
 # 1) add run_isolated() to sage/doctest/control.py
-ctrl = r"D:\sn\sage-10.10\src\sage\doctest\control.py"
+ctrl = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\doctest\control.py"
 t = open(ctrl, encoding="utf-8").read()
 if "def run_isolated(" not in t:
     func = '''
@@ -70,7 +70,7 @@ else:
     print("control.py: already present")
 
 # 2) add options to sage/doctest/__main__.py parser and dispatch in main()
-mainp = r"D:\sn\sage-10.10\src\sage\doctest\__main__.py"
+mainp = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\doctest\__main__.py"
 t = open(mainp, encoding="utf-8").read()
 old_parser = "    parser.add_argument(\"filenames\", help=\"file names\", nargs='*')"
 if "--windows-isolated" not in t:
@@ -98,7 +98,7 @@ else:
     print("__main__.py: already present")
 
 # 3) cli: do not prepend --serial when --windows-isolated is used
-cli = r"D:\sn\sage-10.10\src\sage\cli\__init__.py"
+cli = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\cli\__init__.py"
 t = open(cli, encoding="utf-8").read()
 old = 'if not any(a in ("-p", "--parallel") for a in rest):'
 new = 'if not any(a in ("-p", "--parallel", "--windows-isolated") for a in rest):'

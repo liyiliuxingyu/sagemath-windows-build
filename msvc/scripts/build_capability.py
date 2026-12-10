@@ -8,7 +8,7 @@ t0 = time.time()
 from sage.version import version  # noqa: E402
 import sage.all  # noqa: E402,F401  (initialize lazy modules used by feature checks)
 
-featdir = r"D:\sn\sage-10.10\src\sage\features"
+featdir = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\features"
 mods = sorted(os.path.basename(p)[:-3] for p in glob.glob(os.path.join(featdir, "*.py")))
 mods = [m for m in mods if m not in ("__init__", "all")]
 
@@ -45,7 +45,7 @@ info = {
     "module_errors": errors,
     "seconds": round(time.time() - t0, 1),
 }
-with open(r"D:\sn\singular-port\capability_matrix.json", "w", encoding="utf-8") as fh:
+with open(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\capability_matrix.json", "w", encoding="utf-8") as fh:
     json.dump(info, fh, indent=1)
 print("features:", info["count"], "present:", len(info["present"]), "absent:", len(info["absent"]), "errors:", len(info["errors"]), "module_errors:", len(errors), "secs:", info["seconds"])
 for e in errors:

@@ -9,8 +9,8 @@ setlocal EnableExtensions
 set P=%~dp0
 set PORTS=%P%..
 call "%PORTS%\env_sage_dev.bat" >nul
-set "PATH=D:\sn\winports\gap-msvc;%PATH%"
-set "DOT_SAGE=D:\sn\winports\sage-tmp-dot"
+set "PATH=D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc;%PATH%"
+set "DOT_SAGE=D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\sage-tmp-dot"
 set FAIL=0
 echo ==== [1] dev-checkout launcher info ====
 call "%PORTS%\portable_sage.bat" --portable-info
@@ -24,8 +24,8 @@ echo ==== [3] gftables in ports install tree ====
 if exist "%PORTS%\install\share\singular\gftables\64" (echo PASS gftables install) else (echo FAIL gftables install & set FAIL=1)
 if exist "%CONDA_PREFIX%\share\singular\gftables\64" (echo PASS gftables env) else (echo FAIL gftables env & set FAIL=1)
 echo ==== [4] simulated portable root (junctions) ====
-if exist "D:\sn\portable-test\singular-port\portable_sage.bat" (
-  call "D:\sn\portable-test\singular-port\portable_sage.bat" --portable-info
+if exist "D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\portable-test\singular-port\portable_sage.bat" (
+  call "D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\portable-test\singular-port\portable_sage.bat" --portable-info
   if errorlevel 1 set FAIL=1
 ) else ( echo SKIP no simulated root )
 echo ==== [5] core CI check_final ====

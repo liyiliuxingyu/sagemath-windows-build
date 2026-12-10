@@ -15,7 +15,7 @@ build is MSYS2/Cygwin-based (libgap.dll depends on cygwin1.dll); GAP_Initialize
 hangs/crashes inside the native Python process.  T02 build artifacts exist
 (libgap.lib generated from 1598 exports; element/libgap/util/libgap_wrapper/
 group_element_gap/matrix_gap built) and are backed up in
-D:\sn\winports\gap_built_pyd.  T03 (permutation groups) and T28 (upstream
+D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap_built_pyd.  T03 (permutation groups) and T28 (upstream
 all.py) depend on libgap and therefore stay blocked.
 
 ### T20 PDF build

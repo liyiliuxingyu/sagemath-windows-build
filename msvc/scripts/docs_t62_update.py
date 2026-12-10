@@ -70,7 +70,7 @@ GAP 中已实现基于 Windows LoadLibrary 的动态模块加载，编译测试�
 模块二进制，需要逐包 MSVC 重建（orb 重编尝试崩溃，已回滚）。
 """
 
-append(r"D:\sn\singular-port\ENVIRONMENT.md", env_en)
-append(r"D:\sn\singular-port\ENVIRONMENT.zh-CN.md", env_zh)
-append(r"D:\sn\singular-port\LIMITATIONS.md", lim_en)
-append(r"D:\sn\singular-port\LIMITATIONS.zh-CN.md", lim_zh)
+append(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\ENVIRONMENT.md", env_en)
+append(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\ENVIRONMENT.zh-CN.md", env_zh)
+append(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\LIMITATIONS.md", lim_en)
+append(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\LIMITATIONS.zh-CN.md", lim_zh)

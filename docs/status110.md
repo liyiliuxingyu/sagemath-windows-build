@@ -10,7 +10,7 @@
 
 ### T63 linbox/givaro/fflas assessment
 - Sources downloaded from GitHub (givaro-4.2.0, fflas-ffpack-2.5.0,
-  linbox-1.7.0) into `D:\sn\winports\linalg-src`; all are GNU autotools
+  linbox-1.7.0) into `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\linalg-src`; all are GNU autotools
   without MSVC support -> multi-week L+ port, not attempted.
 - Bilingual assessment: `LINBOX_PORT_ASSESSMENT.md` / `.zh-CN.md`.
 
@@ -33,7 +33,7 @@
   (doctor 0.8s, verify_quick 38.2s).
 
 ### T64 TinyTeX / Japanese-Chinese PDFs
-- TinyTeX 1 (Windows, 73.7 MB) extracted to `D:\sn\winports\tinytex`.
+- TinyTeX 1 (Windows, 73.7 MB) extracted to `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\tinytex`.
 - `tlmgr` install of platex/jsclasses/collection-langjapanese/
   collection-langchinese/collection-xetex/collection-luatex/... in progress
   (about 1150 of 2535 packages at the time of writing).

@@ -3,9 +3,9 @@
 import os
 import re
 
-DOCDIR = r"D:\sn\sage-10.10\build\cp312\src\doc"
+DOCDIR = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\build\cp312\src\doc"
 HTML = os.path.join(DOCDIR, "html")
-LOGDIR = r"D:\sn\singular-port\docs_build"
+LOGDIR = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\docs_build"
 
 def manuals(root):
     out = []

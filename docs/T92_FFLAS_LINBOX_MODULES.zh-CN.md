@@ -5,7 +5,7 @@
 ## 已构建内容
 ### FFLAS-FFPACK 2.5.0（header-only）
 - 从 `linalg-src/fflas-ffpack-2.5.0` 复制并打补丁到
-  `D:\sn\winports\fflas-msvc\include\fflas-ffpack`：原生 `config.h`、
+  `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\fflas-msvc\include\fflas-ffpack`：原生 `config.h`、
   `config-blas.h` 中完整的参考 CBLAS shim（无需 BLAS 库）、
   `paladin/parallel.h` 的 MSVC 兼容宏、`utils/align-allocator.h` 用
   `_aligned_malloc`、`field/rns-double.inl` 的 GNU 变参 `PARFOR1D` 块
@@ -13,7 +13,7 @@
 
 ### LinBox 1.7.0（头文件 + 5 个源文件）
 - 从 `linalg-src/linbox-1.7.0/linbox` 复制到
-  `D:\sn\winports\linbox-msvc\include\linbox`；原生 `config.h` 含
+  `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\linbox-msvc\include\linbox`；原生 `config.h` 含
   `__LINBOX_SIZEOF_*`，启用 FLINT/MPFR/NTL，无 POSIX/pthread/IML/OCL。
 - 用 clang-cl 从 5 个库源文件构建 `liblinbox.lib`
   （`linbox/util/error.C`、`linbox/util/debug.C`、`linbox/dummy.C`、

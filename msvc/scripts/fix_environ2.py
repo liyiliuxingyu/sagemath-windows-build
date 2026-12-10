@@ -1,6 +1,6 @@
 import os, re
 # remove environ definitions from shims.c
-p = r"D:\sn\winports\gap-msvc\src\shims.c"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\src\shims.c"
 t = open(p, encoding="utf-8").read()
 t = t.replace("char **environ = 0;" + chr(10) + "char ***_environ = 0;" + chr(10), "")
 t = t.replace("char **environ = 0;" + chr(10), "")
@@ -9,7 +9,7 @@ open(p, "w", encoding="utf-8", newline=chr(10)).write(t)
 print("environ removed from shims")
 
 # patch gap.c environ loop
-p = r"D:\sn\winports\gap-msvc\src\gap.c"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\src\gap.c"
 t = open(p, encoding="utf-8", errors="replace").read()
 old = """    tmp = NEW_PREC(0);
     for (int i = 0; environ[i]; i++) {

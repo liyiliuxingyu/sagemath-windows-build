@@ -15,7 +15,7 @@ No WSL, Cygwin, MSYS2 or MinGW is used in this track.
 ## Build order
 
 1. **Environment**: `env_sage_dev.bat` activates the `sage-dev` conda
-   environment and sets SAGE_* variables (adapt the hard-coded `D:\sn\...`
+   environment and sets SAGE_* variables (adapt the hard-coded `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\...`
    paths). The reference machine has a 4 GB RAM / Windows 10 x64 setup.
 2. **Givaro 4.2.0** (`winports/givaro-msvc`): build `givaro.lib` with
    clang-cl; needed by the `element_givaro` / `hom_finite_field_givaro`
@@ -28,7 +28,7 @@ No WSL, Cygwin, MSYS2 or MinGW is used in this track.
    applies the GAP-library-side patch (dummy `UNIXSelect` binding).
 4. **FFLAS-FFPACK 2.5.0 / LinBox 1.7.0**: run
    `scripts/fflas_linbox_msvc_setup.py` to stage/patch the header trees into
-   `D:\sn\winports\{fflas-msvc,linbox-msvc}`; `scripts/build_linbox_native.bat`
+   `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\{fflas-msvc,linbox-msvc}`; `scripts/build_linbox_native.bat`
    builds `liblinbox.lib` and the three LinBox-dependent Sage modules with
    Cython + clang-cl (the meson project compiler `cl` cannot compile the
    LinBox headers); `scripts/patch_install_plan_linbox.py` registers them in

@@ -28,5 +28,5 @@ hom_finite_field_givaro 构建成功，GF(p^n, implementation='givaro') 可用�
 givaro 相关 doctest 文件全部通过。FFLAS-FFPACK 与 LinBox 仍未构建（矩阵代码
 继续使用 FLINT 实现，sage.libs.linbox 仍 absent）。
 """
-append(r"D:\sn\singular-port\LIMITATIONS.md", lim_en)
-append(r"D:\sn\singular-port\LIMITATIONS.zh-CN.md", lim_zh)
+append(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\LIMITATIONS.md", lim_en)
+append(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\LIMITATIONS.zh-CN.md", lim_zh)

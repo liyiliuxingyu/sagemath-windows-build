@@ -12,7 +12,7 @@ Date: 2026-12-06
    - class WindowsConPTYSpawn: pty-like child process with
      send / sendline / read / isalive / wait / close (pexpect-style subset).
 3. A pure-ctypes ConPTY wrapper was also written during the investigation
-   (D:\sn\winports\conpty.py) but the pywinpty-based backend is the one
+   (D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\conpty.py) but the pywinpty-based backend is the one
    integrated, as it handles the console-host details correctly.
 
 ## Evidence

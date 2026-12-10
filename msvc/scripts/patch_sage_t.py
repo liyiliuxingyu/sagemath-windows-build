@@ -1,4 +1,4 @@
-p = r'D:\sn\sage-10.10\src\sage\cli\__init__.py'
+p = r'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\cli\__init__.py'
 t = open(p, encoding='utf-8').read()
 marker = 'def main() -> int:\n    input_args = sys.argv[1:]\n'
 assert marker in t, 'cli marker missing'
@@ -10,7 +10,7 @@ if 'local native-Windows patch] the POSIX' not in t:
 else:
     print('cli already patched')
 
-p2 = r'D:\sn\sage-10.10\src\sage\doctest\forker.py'
+p2 = r'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\doctest\forker.py'
 t2 = open(p2, encoding='utf-8').read()
 m2 = '    def dispatch(self):\n'
 assert m2 in t2, 'forker dispatch marker missing'

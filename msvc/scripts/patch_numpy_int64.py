@@ -1,6 +1,6 @@
 import re
-for path in (r"D:\sn\sage-10.10\src\sage\rings\rational.pyx",
-             r"D:\sn\sage-10.10\src\sage\rings\integer.pyx"):
+for path in (r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\rings\rational.pyx",
+             r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\rings\integer.pyx"):
     t = open(path, encoding="utf-8").read()
     old = "cdef object numpy_long_interface = {'typestr': '=i4' if sizeof(long) == 4 else '=i8' }"
     new = ("# [local native-Windows port] NumPy 2 uses int64 as the default\n"

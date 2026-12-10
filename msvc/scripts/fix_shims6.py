@@ -1,5 +1,5 @@
 import os
-inc = r"D:\sn\winports\gap-msvc\include"
+inc = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\include"
 p = os.path.join(inc, "gap_msvc_compat.h")
 t = open(p, encoding="ascii").read()
 if "GAP_MSVC_SIGACTION" not in t:
@@ -41,7 +41,7 @@ if "int fcntl(" not in t:
 print("fcntl added")
 
 # shims.c: remove poll.h include and define poll with void*
-p = r"D:\sn\winports\gap-msvc\src\shims.c"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\src\shims.c"
 t = open(p, encoding="utf-8").read()
 t = t.replace('#include "poll.h"\n', "")
 t = t.replace("int poll(struct pollfd *fds, unsigned long n, int timeout) { (void)fds; (void)n; (void)timeout; return -1; }",

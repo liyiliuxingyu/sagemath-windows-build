@@ -18,7 +18,7 @@ tests = {
 }
 for name, body in tests.items():
     code = pre + body + "\n"
-    p = subprocess.run([sys.executable,'-u','-c',code], capture_output=True, text=True, cwd=r'D:\sn\sage-10.10')
+    p = subprocess.run([sys.executable,'-u','-c',code], capture_output=True, text=True, cwd=r'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10')
     out=(p.stdout or '').strip().splitlines(); err=(p.stderr or '').strip().splitlines()
     print(name, 'rc=', p.returncode)
     for l in out[-4:]: print('  ', l[:130])

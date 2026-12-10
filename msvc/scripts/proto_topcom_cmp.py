@@ -2,10 +2,10 @@
 import os, subprocess
 envroot = r'D:\Users\liyi\Documents\deepseek-harness\sagemath\native\miniforge3\envs\sage-dev'
 env = dict(os.environ); env['PATH'] = os.path.join(envroot,'Library','bin') + ';' + env.get('PATH','')
-dat = r'D:\sn\winports\pkgs\topcom_ex\topcom-1.1.2\examples\cube_2.dat'
+dat = r'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\pkgs\topcom_ex\topcom-1.1.2\examples\cube_2.dat'
 inp = open(dat,'rb').read()
-for cand in [r'D:\sn\winports\build\topcom\progs\points2placingtriang.exe',
-             r'D:\sn\winports\build\topcom\bin\points2placingtriang.exe',
+for cand in [r'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\build\topcom\progs\points2placingtriang.exe',
+             r'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\build\topcom\bin\points2placingtriang.exe',
              os.path.join(envroot,'Library','bin','points2placingtriang.exe')]:
     if not os.path.exists(cand):
         print(cand, 'MISSING'); continue

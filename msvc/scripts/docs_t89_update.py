@@ -25,5 +25,5 @@ kernel 宏/DLL 失配）。该模块已归档，Gauss 包改用自带的纯 GAP 
 核心稀疏矩阵运算已验证）。其他编译型 GAP 包（atlasrep 依赖的 orb）因同类原因仍不可用；
 deepthought/hap 还需要外部可执行程序。
 """
-append(r"D:\sn\singular-port\LIMITATIONS.md", en)
-append(r"D:\sn\singular-port\LIMITATIONS.zh-CN.md", zh)
+append(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\LIMITATIONS.md", en)
+append(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\LIMITATIONS.zh-CN.md", zh)

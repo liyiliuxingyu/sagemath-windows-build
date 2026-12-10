@@ -1,4 +1,4 @@
-p = r"D:\sn\sage-10.10\src\sage\interfaces\gp.py"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\interfaces\gp.py"
 t = open(p, encoding="utf-8").read()
 old = '''        Expect.__init__(self,
                         name='pari',
@@ -13,7 +13,7 @@ new = '''        command = f"gp --fast --emacs --quiet --stacksize {stacksize}"
             # libpari.dll used by the Sage Cython modules stays untouched.
             _gp_exe = os.environ.get("SAGE_GP_COMMAND")
             if not _gp_exe:
-                _candidate = r"D:\\sn\\winports\\pari-gcc\\gp.exe"
+                _candidate = r"D:\\Users\\liyi\\Documents\\deepseek-harness\\sagemath\\sn\\winports\\pari-gcc\\gp.exe"
                 if os.path.isfile(_candidate):
                     _gp_exe = _candidate
             if _gp_exe:

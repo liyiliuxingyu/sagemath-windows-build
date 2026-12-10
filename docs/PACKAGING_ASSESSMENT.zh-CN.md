@@ -4,11 +4,11 @@
 
 ## 现状
 当前 port 是工作目录布局，不可直接搬移分发：
-- Sage 源码/构建：`D:\sn\sage-10.10`（editable meson-python 构建 `build/cp312`），
+- Sage 源码/构建：`D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10`（editable meson-python 构建 `build/cp312`），
 - conda 环境 `sage-dev`：`D:\Users\liyi\...\envs\sage-dev`（约 3-4 GB），
-- 原生库/工具：`D:\sn\winports`（GAP、PARI、MiKTeX、graphviz、lrslib、TinyTeX 等），
-- 外置数据：`D:\sn\winports\sage-data`（4d 多面体数据约 11 GB），
-- port 脚本/文档：`D:\sn\singular-port`。
+- 原生库/工具：`D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports`（GAP、PARI、MiKTeX、graphviz、lrslib、TinyTeX 等），
+- 外置数据：`D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\sage-data`（4d 多面体数据约 11 GB），
+- port 脚本/文档：`D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port`。
 `env_sage_dev.bat`、activate.d 钩子、editable loader 与多个构建脚本中均为硬编码绝对路径。
 
 ## 可选方案

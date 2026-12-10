@@ -6,7 +6,7 @@ FFLAS-FFPACK and LinBox natively (MSVC ABI) to restore
 algorithms (`right_kernel(algorithm='linbox')`, ...).
 
 ## Key findings
-- Sources were already downloaded in `D:\sn\winports\linalg-src`
+- Sources were already downloaded in `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\linalg-src`
   (fflas-ffpack-2.5.0, linbox-1.7.0, givaro-4.2.0).
 - **FFLAS-FFPACK 2.5.0 is header-only** outside tests/examples/benchmarks;
   no compiled library is needed for the Sage use cases.
@@ -19,9 +19,9 @@ algorithms (`right_kernel(algorithm='linbox')`, ...).
   and alternative-token issues).
 
 ## What was done (working trees)
-### FFLAS-FFPACK: `D:\sn\winports\fflas-msvc\include\fflas-ffpack`
+### FFLAS-FFPACK: `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\fflas-msvc\include\fflas-ffpack`
 Patches applied (reproducible staging script:
-`D:\sn\singular-port\fflas_linbox_msvc_setup.py`):
+`D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\fflas_linbox_msvc_setup.py`):
 1. `config.h`: native Windows config (C++11, int128, little endian; no
    BLAS/LAPACK/pthreads).
 2. `config-blas.h`: complete reference CBLAS shim (float/double
@@ -39,7 +39,7 @@ Result: `fflas_test1.cpp` (all FFLAS headers) compiles with **clang-cl,
 0 errors**; `cl` still fails on Givaro `Modular<RNSIntegerMod>` eager
 template instantiation.
 
-### LinBox: `D:\sn\winports\linbox-msvc\include\linbox`
+### LinBox: `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\linbox-msvc\include\linbox`
 - Headers staged from `linbox-1.7.0/linbox`.
 - `config.h` rewritten for the native build (C++11, int128, little endian,
   FLINT/MPFR/NTL enabled, no pthreads/IML/OCL/MPI; `__LINBOX_SIZEOF_*`

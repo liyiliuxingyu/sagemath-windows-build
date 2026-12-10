@@ -1,8 +1,8 @@
 import json, subprocess, sys, os, glob, shutil
-ROOT = r"D:\sn\sage-10.10"
+ROOT = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10"
 DOCDIR = os.path.join(ROOT, "build", "cp312", "src", "doc")
 LATEX = os.path.join(DOCDIR, "latex")
-docs = json.load(open(r"D:\sn\singular-port\docs_manuals.json"))
+docs = json.load(open(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\docs_manuals.json"))
 python = sys.executable
 
 # remove stale auxiliary files so that lualatex starts from a clean state
@@ -25,8 +25,8 @@ print("removed stale aux files:", removed, flush=True)
 
 env = dict(os.environ)
 env["SAGE_DOCBUILD_SKIP_SOURCES"] = "1"
-cmd = [python, "-u", r"D:\sn\singular-port\build_docs_batch.py", "pdf"] + docs
-log = open(r"D:\sn\singular-port\docs_pdf_batch_all2.log", "wb")
+cmd = [python, "-u", r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\build_docs_batch.py", "pdf"] + docs
+log = open(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\docs_pdf_batch_all2.log", "wb")
 print("starting PDF batch for", len(docs), "manuals", flush=True)
-rc = subprocess.call(cmd, stdout=log, stderr=subprocess.STDOUT, cwd=r"D:\sn\singular-port", env=env)
+rc = subprocess.call(cmd, stdout=log, stderr=subprocess.STDOUT, cwd=r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port", env=env)
 print("PDF batch finished rc=", rc, flush=True)

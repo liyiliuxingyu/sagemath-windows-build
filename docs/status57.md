@@ -7,12 +7,12 @@ Newly available (feature -> True):
   package ships libmpg123-0.dll, and after aliasing it further transitive
   deps remained broken).  Instead the self-contained static ffmpeg 9.0.2 from
   the imageio-ffmpeg wheel was installed as
-  D:\sn\winports\ffmpeg\Library\bin\ffmpeg.exe (the broken conda exe is
+  D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\ffmpeg\Library\bin\ffmpeg.exe (the broken conda exe is
   kept as ffmpeg-conda.exe); "ffmpeg -version" prints 9.0.2 and the Sage
   FFmpeg feature is True.
 - imagemagick: conda-forge win-64 package unpacked into
-  D:\sn\winports\imagemagick; Library\bin (magick.exe) added to PATH.
-- jmol: conda-forge package unpacked into D:\sn\winports\jmol; JMOL_DIR
+  D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\imagemagick; Library\bin (magick.exe) added to PATH.
+- jmol: conda-forge package unpacked into D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\jmol; JMOL_DIR
   set to ...\Library\share\jmol (contains JmolData.jar), so
   JmolDataJar feature is True.
 - graph_genus (pip), phitigra (pip), dot2tex (pip): installed, features True.

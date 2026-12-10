@@ -4,7 +4,7 @@
 - Generated an import library for the official GAP 4.16.1 Windows
   libgap.dll: dumpbin listed 1598 exports -> libgap.def -> libgap.lib
   (MSVC lib.exe).
-- Headers copied into D:\sn\winports\gap\include\gap (97 headers) plus
+- Headers copied into D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap\include\gap (97 headers) plus
   shims: dlfcn.h (LoadLibrary/GetProcAddress), unistd.h, and a patched
   libgap-api.h with an MSC_VER branch using _AddressOfReturnAddress() for
   GAP_EnterStack().  /FI gap_msvc_compat.h provides __attribute__,

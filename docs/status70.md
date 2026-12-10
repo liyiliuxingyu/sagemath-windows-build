@@ -3,7 +3,7 @@
 ### Result
 - Maxima 5.49.0 was fully compiled with the conda ECL (see STATUS 69) and
   the runtime is now wired up:
-  - D:\sn\winports\maxima_loader.lisp is used as MAXIMA_FAS: it loads
+  - D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\maxima_loader.lisp is used as MAXIMA_FAS: it loads
     defsystem, loads the maxima system, installs a placeholder
     sb-bsd-sockets package (server.lisp requires it for #+(or ecl sbcl)),
     provides the maxima system and installs the Macsyma readtable.

@@ -10,9 +10,9 @@ document (~2-4 min Sage import each):
   reference sub-manuals, inventory for the 31 main documents, then HTML for
   both groups (chunk sizes 40 for inventory, 20 for HTML).
 Flags per document: --use-cdns --no-prune-empty-dirs --no-plot --keep-going.
-Logs and resume instructions: D:\sn\singular-port\docs_build\PROGRESS.md,
+Logs and resume instructions: D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\docs_build\PROGRESS.md,
 full2.log, inventory_batch.log, html_batch.log. Output:
-D:\sn\sage-10.10\build\cp312\src\doc\{inventory,html}.
+D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\build\cp312\src\doc\{inventory,html}.
 
 ### Windows portability patches needed by the docs build
 - sage_docbuild/builders.py get_module_docstring_title: some modules on this

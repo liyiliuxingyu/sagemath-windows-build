@@ -1,4 +1,4 @@
-p = r"D:\sn\winports\gap-msvc\src\gap.c"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\src\gap.c"
 t = open(p, encoding="utf-8", errors="replace").read()
 old = """#ifdef _WIN32
     char **gap_environ = *__p__environ();"""

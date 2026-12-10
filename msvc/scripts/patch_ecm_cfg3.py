@@ -1,4 +1,4 @@
-p = r"D:\sn\winports\build\ecm\config.h"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\build\ecm\config.h"
 t = open(p, encoding="ascii").read()
 if "HAVE_SYS_TIME_H" not in t:
     t = t.replace("#define HAVE_STDC_HEADERS", "") if "HAVE_STDC_HEADERS" in t else t
@@ -6,7 +6,7 @@ if "HAVE_SYS_TIME_H" not in t:
     t += "#define HAVE_SYS_RESOURCE_H 1" + chr(10)
     open(p, "w", encoding="ascii", newline=chr(10)).write(t)
     print("sys/time defines added")
-h = r"D:\sn\winports\build\ecm\msvc_compat_ecm.h"
+h = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\build\ecm\msvc_compat_ecm.h"
 c = open(h, encoding="ascii").read()
 if "htole32" not in c:
     c += chr(10) + "/* [local native-Windows patch] little-endian host macros */" + chr(10)

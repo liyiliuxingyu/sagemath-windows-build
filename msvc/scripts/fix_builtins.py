@@ -1,5 +1,5 @@
 import os, re
-p = r"D:\sn\winports\gap-msvc\include\gap_msvc_compat.h"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\include\gap_msvc_compat.h"
 t = open(p, encoding="ascii").read()
 # remove existing builtin fallback defines
 t = re.sub(r"#define __builtin_clz\(x\).*\n", "", t)

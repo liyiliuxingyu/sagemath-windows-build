@@ -6,7 +6,7 @@ import sys
 
 ENVROOT = r'D:\Users\liyi\Documents\deepseek-harness\sagemath\native\miniforge3\envs\sage-dev'
 MATHJAX_SRC = os.path.join(ENVROOT, 'share', 'mathjax')
-HTML_ROOT = r'D:\sn\sage-10.10\build\cp312\src\doc\html'
+HTML_ROOT = r'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\build\cp312\src\doc\html'
 STATIC = os.path.join(HTML_ROOT, '_static')
 MATHJAX_DST = os.path.join(STATIC, 'mathjax')
 CDN_PREFIX = 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js'

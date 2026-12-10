@@ -10,7 +10,7 @@
   running the installer silently (/VERYSILENT /SUPPRESSMSGBOXES /NORESTART
   /CURRENTUSER); because the distribution bundles its own MSYS2 runtime it
   went to C:\Program Files\GAP-4.16.1 regardless of /DIR, and a copy is now
-  in D:\sn\winports\gap.
+  in D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap.
 - Layout: an MSYS2 runtime tree plus a native GAP build in
   runtime\opt\gap-4.16.1 with gap.exe, libgap.dll, src/ headers
   (libgap-api.h, libgap-intern.h, gap.h, objects.h, boehm_gc.h, ...), pkg/,

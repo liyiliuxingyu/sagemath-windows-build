@@ -1,4 +1,4 @@
-p = r"D:\sn\winports\tex-alt\Library\miktex\texmfs\install\tex\latex\polyglossia\polyglossia.sty"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\tex-alt\Library\miktex\texmfs\install\tex\latex\polyglossia\polyglossia.sty"
 t = open(p, encoding="utf-8").read()
 old = """  unibidi-lua=default,
 }

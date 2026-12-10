@@ -1,6 +1,6 @@
 
 import zipfile, os, shutil
-whl = r'D:\sn\winports\mathjax_dl\sphinx_mathjax_offline-0.0.2-py3-none-any.whl'
+whl = r'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\mathjax_dl\sphinx_mathjax_offline-0.0.2-py3-none-any.whl'
 envroot = r'D:\Users\liyi\Documents\deepseek-harness\sagemath\native\miniforge3\envs\sage-dev'
 dest = os.path.join(envroot, 'share', 'mathjax')
 os.makedirs(dest, exist_ok=True)

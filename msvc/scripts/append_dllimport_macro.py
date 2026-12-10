@@ -1,4 +1,4 @@
-p = r'D:\sn\singular-port\gap_msvc_compat.h'
+p = r'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\gap_msvc_compat.h'
 t = open(p, encoding='utf-8').read()
 if 'NATIVE_WIN_EXTERN_DLLIMPORT' not in t:
     t += chr(10) + '/* [local native-Windows port] Sage extension modules link against libgap.dll;' + chr(10)

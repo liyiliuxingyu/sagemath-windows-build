@@ -6,9 +6,9 @@
 ## 快速开始
 
 ```bat
-call D:\sn\singular-port\env_sage_dev.bat
-set PATH=D:\sn\winports\gap-msvc;%PATH%
-cd /d D:\sn\singular-port
+call D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\env_sage_dev.bat
+set PATH=D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc;%PATH%
+cd /d D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port
 python port.py doctor
 python port.py verify --quick
 python check_final.py
@@ -60,11 +60,11 @@ check_final 30/31 通过（唯一失败是外部可选 `maxima` 可执行文件�
 
 ## 项目布局（关键路径）
 
-- Sage 源码：`D:\sn\sage-10.10`（meson 构建目录 `build/cp312`）
-- Port 工作区：`D:\sn\singular-port`（脚本、文档、补丁、日志）
-- 原生库：`D:\sn\winports`（gap-msvc、pari-gcc、tex-alt 等）
+- Sage 源码：`D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10`（meson 构建目录 `build/cp312`）
+- Port 工作区：`D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port`（脚本、文档、补丁、日志）
+- 原生库：`D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports`（gap-msvc、pari-gcc、tex-alt 等）
 - conda 环境：`D:\Users\liyi\Documents\deepseek-harness\sagemath\native\miniforge3\envs\sage-dev`
-- 外置数据：`D:\sn\winports\sage-data`（4d 多面体，经 POLYTOPE_DATA_DIR 指向）
+- 外置数据：`D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\sage-data`（4d 多面体，经 POLYTOPE_DATA_DIR 指向）
 
 ## 关键本地补丁（勿丢失）
 
@@ -73,22 +73,22 @@ check_final 30/31 通过（唯一失败是外部可选 `maxima` 可执行文件�
 - `multi_polynomial_libsingular.pyx` 与 `sage/interfaces/singular.py` 中的因式分解重试。
 - libSingular 必须用 NTL 一致归档链接：`libpolys_rebuild\libpolys_new.lib` + `kernel_rebuild\libkernel_new.lib`；
   并使用完整 MSVC link.exe 路径。
-- 不要恢复 `D:\sn\winports\gap\runtime\bin\link.exe`（Cygwin 工具会遮蔽 MSVC linker）。
+- 不要恢复 `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap\runtime\bin\link.exe`（Cygwin 工具会遮蔽 MSVC linker）。
 - doctest runner 必须使用文件重定向，不能用 subprocess PIPE。
 - MiKTeX 本地补丁：polyglossia 的 `\g__xpg_unibidi_str`、french.ldf 的 `\IfDocumentMetadataT` 回退；已安装 `hyph-utf8`。
 
 ## 验证命令
 
 ```bat
-cmd /c D:\sn\singular-port\run_verify.bat
-python D:\sn\singular-port\check_final.py
-python -u D:\sn\singular-port\run_doctest_baseline.py --include src/sage/misc --timeout 900
+cmd /c D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\run_verify.bat
+python D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\check_final.py
+python -u D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\run_doctest_baseline.py --include src/sage/misc --timeout 900
 sage -t --serial src/sage/interfaces/gap.py
 ```
 
 ## 继续工作须知
 
-1. 必须用 `env_sage_dev.bat` 激活；GAP 相关测试需把 `D:\sn\winports\gap-msvc` 加入 PATH。
+1. 必须用 `env_sage_dev.bat` 激活；GAP 相关测试需把 `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc` 加入 PATH。
 2. 重型 Sage 任务串行运行（共享 `~/.sage/cache` 可能竞争）。
 3. 任何新增文档都要同时提供英文原文与中文翻译，并登记到 BILINGUAL_INDEX.md。
 4. 完成任务后更新 STATUS.md/HANDOFF.md。

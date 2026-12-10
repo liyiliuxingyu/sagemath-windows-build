@@ -1,4 +1,4 @@
-p = r"D:\sn\winports\pkgs\maxima\src\maxima-5.49.0\src\maxima.system"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\pkgs\maxima\src\maxima-5.49.0\src\maxima.system"
 t = open(p, encoding="latin-1").read()
 old = """    ;; [local native-Windows patch] load the source first so that functions
     ;; used by macros in the same file are available at compile time.

@@ -3,7 +3,7 @@ import os, subprocess
 envroot = r'D:\Users\liyi\Documents\deepseek-harness\sagemath\native\miniforge3\envs\sage-dev'
 binp = os.path.join(envroot, 'Library', 'bin')
 env = dict(os.environ); env['PATH'] = binp + ';' + env.get('PATH', '')
-dat = r'D:\sn\winports\pkgs\topcom_ex\topcom-1.1.2\examples\cube_2.dat'
+dat = r'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\pkgs\topcom_ex\topcom-1.1.2\examples\cube_2.dat'
 inp = open(dat, 'rb').read()
 print('input:', inp[:200])
 for name in ['points2placingtriang', 'points2alltriangs']:

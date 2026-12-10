@@ -1,5 +1,5 @@
 import os, re
-root = r"D:\sn\sage-10.10\src\sage"
+root = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage"
 pats = re.compile(r"ffinit|FF_Flxq|t_FFELT|ffelt_init|FFELT")
 hits = []
 for dp, dn, fn in os.walk(root):

@@ -10,7 +10,7 @@ import sys
 import time
 
 PORT = os.path.dirname(os.path.abspath(__file__))
-SAGE_ROOT = r"D:\sn\sage-10.10"
+SAGE_ROOT = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10"
 
 
 def run(name, cmd, timeout):

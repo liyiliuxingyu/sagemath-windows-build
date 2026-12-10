@@ -1,4 +1,4 @@
-p = r"D:\sn\winports\gap\include\gap\libgap-api.h"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap\include\gap\libgap-api.h"
 t = open(p, encoding="utf-8", errors="replace").read()
 old = """#elif defined(USE_GASMAN)
 #error GASMAN requires a way to get the current stack frame base address     \

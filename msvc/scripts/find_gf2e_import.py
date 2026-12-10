@@ -1,5 +1,5 @@
 import os
-root = r"D:\sn\sage-10.10\src\sage"
+root = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage"
 hits = []
 for dp, dn, fn in os.walk(root):
     for f in fn:

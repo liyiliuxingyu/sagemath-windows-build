@@ -1,7 +1,7 @@
 @echo off
 call "D:\Users\liyi\Documents\deepseek-harness\sagemath\native\miniforge3\condabin\activate.bat" sage-dev
-cd /d D:\sn\sage-10.10
-set "LOGDIR=D:\sn\singular-port\doctests"
+cd /d D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10
+set "LOGDIR=D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\doctests"
 if not exist "%LOGDIR%" mkdir "%LOGDIR%"
 echo ==== GROUP A polyhedron ==== 
 sage -t --long src/sage/geometry/polyhedron/ > "%LOGDIR%\A_polyhedron.log" 2>&1

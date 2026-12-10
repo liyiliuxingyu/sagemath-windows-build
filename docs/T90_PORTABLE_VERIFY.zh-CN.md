@@ -3,11 +3,11 @@
 中文翻译版。英文原版：[T90_PORTABLE_VERIFY.md](T90_PORTABLE_VERIFY.md)。
 
 ## 真实迁移测试（用目录 junction 新建 bundle 根）
-在 `D:\sn\portable-test` 新建了第二个 bundle 根：`sage-10.10`、`native`、`winports` 为 junction，
+在 `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\portable-test` 新建了第二个 bundle 根：`sage-10.10`、`native`、`winports` 为 junction，
 真实目录 `singular-port` 中放入 launcher、portable layout 文件与生成的 portable 激活脚本。
 launcher 从新根正确解析所有目录：
 
-- bundle 根 `D:\sn\portable-test`，ports 目录 `...\singular-port`；
+- bundle 根 `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\portable-test`，ports 目录 `...\singular-port`；
 - sage root、env root、winports root、data root、激活脚本全部解析正确；
 - `--portable-info` 检查：sage-10.10/sage、env/python.exe、env/Scripts/sage.exe、winports、
   data/reflexive_polytopes、singular-port install、SINGULAR_BIN、POLYTOPE_DATA_DIR 全部 OK；

@@ -6,8 +6,8 @@ envroot = r'D:\Users\liyi\Documents\deepseek-harness\sagemath\native\miniforge3\
 env = dict(os.environ)
 env['PATH'] = os.path.join(envroot, 'Library', 'bin') + ';' + env.get('PATH', '')
 env['TERM'] = 'dumb'
-env['SINGULARPATH'] = r'D:\sn\singular-port\install\share\singular\LIB'
-exe = r'D:\sn\singular-port\install\bin\Singular.exe'
+env['SINGULARPATH'] = r'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\install\share\singular\LIB'
+exe = r'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\install\bin\Singular.exe'
 args = [exe, '-t', '--ticks-per-sec', '1000', '--cntrlc=a']
 p = PopenSpawn(args, timeout=30, maxread=4194304, env=env)
 p.closed = False

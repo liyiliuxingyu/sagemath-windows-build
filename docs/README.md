@@ -6,9 +6,9 @@ and MSVC (clang-cl/cl) on a 4 GB Windows machine, without WSL/Cygwin/MSYS2.
 ## Quick start
 
 ```bat
-call D:\sn\singular-port\env_sage_dev.bat
-set PATH=D:\sn\winports\gap-msvc;%PATH%
-cd /d D:\sn\singular-port
+call D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\env_sage_dev.bat
+set PATH=D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc;%PATH%
+cd /d D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port
 python port.py doctor
 python port.py verify --quick
 python check_final.py
@@ -76,11 +76,11 @@ English digests where needed; per-batch doctest reports:
 
 ## Project layout (key paths)
 
-- Sage source: `D:\sn\sage-10.10` (meson build dir `build/cp312`)
-- Port workspace: `D:\sn\singular-port` (scripts, docs, patches, logs)
-- Native libraries: `D:\sn\winports` (gap-msvc, pari-gcc, tex-alt, ...)
+- Sage source: `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10` (meson build dir `build/cp312`)
+- Port workspace: `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port` (scripts, docs, patches, logs)
+- Native libraries: `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports` (gap-msvc, pari-gcc, tex-alt, ...)
 - conda env: `D:\Users\liyi\Documents\deepseek-harness\sagemath\native\miniforge3\envs\sage-dev`
-- External data: `D:\sn\winports\sage-data` (4d polytopes via POLYTOPE_DATA_DIR)
+- External data: `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\sage-data` (4d polytopes via POLYTOPE_DATA_DIR)
 
 ## Critical local patches (do not lose)
 
@@ -91,7 +91,7 @@ English digests where needed; per-batch doctest reports:
   `sage/interfaces/singular.py`.
 - NTL-consistent libSingular link: `libpolys_rebuild\libpolys_new.lib` +
   `kernel_rebuild\libkernel_new.lib`; use the full MSVC link.exe path.
-- Do not restore `D:\sn\winports\gap\runtime\bin\link.exe` (Cygwin tool
+- Do not restore `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap\runtime\bin\link.exe` (Cygwin tool
   shadowing the MSVC linker).
 - Doctest runner must use file redirection, never subprocess PIPE.
 - MiKTeX local patches: polyglossia `\g__xpg_unibidi_str`, french.ldf
@@ -100,15 +100,15 @@ English digests where needed; per-batch doctest reports:
 ## Verification commands
 
 ```bat
-cmd /c D:\sn\singular-port\run_verify.bat
-python D:\sn\singular-port\check_final.py
-python -u D:\sn\singular-port\run_doctest_baseline.py --include src/sage/misc --timeout 900
+cmd /c D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\run_verify.bat
+python D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\check_final.py
+python -u D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\run_doctest_baseline.py --include src/sage/misc --timeout 900
 sage -t --serial src/sage/interfaces/gap.py
 ```
 
 ## Continuation rules
 
-1. Activate with `env_sage_dev.bat`; put `D:\sn\winports\gap-msvc` on PATH for GAP tests.
+1. Activate with `env_sage_dev.bat`; put `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc` on PATH for GAP tests.
 2. Run heavy Sage jobs serially (shared `~/.sage/cache` can race).
 3. Every new document must be added in English and Chinese and listed in
    BILINGUAL_INDEX.md.

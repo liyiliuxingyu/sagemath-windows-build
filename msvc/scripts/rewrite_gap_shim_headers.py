@@ -1,5 +1,5 @@
 import os, re
-inc = r"D:\sn\winports\gap-msvc\include"
+inc = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\include"
 
 def w(name, text):
     p = os.path.join(inc, name)
@@ -390,7 +390,7 @@ int uname(struct utsname *buf);
 print("headers rewritten (POSIX names, guards closed)")
 
 # ---- patch GAP sources: _setjmp/_longjmp -> setjmp/longjmp ----
-w2 = r"D:\sn\winports\gap-msvc\src"
+w2 = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\src"
 count = 0
 for fn in os.listdir(w2):
     if not fn.endswith((".c", ".h")):

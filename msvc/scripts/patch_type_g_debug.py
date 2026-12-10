@@ -1,5 +1,5 @@
 import shutil
-p = r"D:\sn\winports\gap\runtime\opt\gap-4.16.1\lib\type.g"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap\runtime\opt\gap-4.16.1\lib\type.g"
 bak = p + ".orig"
 shutil.copy(p, bak)
 lines = open(p, encoding="utf-8", errors="replace").read().split(chr(10))

@@ -1,7 +1,7 @@
-p = r"D:\sn\singular-port\t20_pdf_all.py"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\t20_pdf_all.py"
 t = open(p, encoding="utf-8").read()
-bad = 'r"D:\sn\singular-port\\build_docs_batch.py"'
-t2 = t.replace('r"D:\sn\singular-port\\build_docs_batch.py"', 'r"D:/sn/singular-port/build_docs_batch.py"')
+bad = 'r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\\build_docs_batch.py"'
+t2 = t.replace('r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\\build_docs_batch.py"', 'r"D:/sn/singular-port/build_docs_batch.py"')
 # robust: replace the whole line containing build_docs_batch
 lines = t2.split(chr(10))
 for i, line in enumerate(lines):

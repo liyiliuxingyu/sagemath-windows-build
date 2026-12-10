@@ -1,5 +1,5 @@
 import re
-p = r"D:\sn\winports\gap-msvc\symbols_exact.txt"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\symbols_exact.txt"
 names = set()
 pat = re.compile(r"\| (\S+)\s*$")
 for line in open(p, encoding="utf-8", errors="replace"):
@@ -15,7 +15,7 @@ for line in open(p, encoding="utf-8", errors="replace"):
         continue
     names.add(name)
 names.update(["GAP_True", "GAP_False", "GAP_Fail"])
-with open(r"D:\sn\winports\gap-msvc\gap_native_exact.def", "w", encoding="ascii", newline=chr(10)) as f:
+with open(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\gap_native_exact.def", "w", encoding="ascii", newline=chr(10)) as f:
     f.write("LIBRARY libgap.dll" + chr(10) + "EXPORTS" + chr(10))
     for n in sorted(names):
         f.write("  " + n + chr(10))

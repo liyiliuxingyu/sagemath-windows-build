@@ -36,7 +36,7 @@ T02/T03/T28, single root cause: the official GAP 4.16.1 Windows build is
 MSYS2/Cygwin-based (libgap.dll depends on cygwin1.dll); GAP_Initialize spins
 forever in the native Python process (see BLOCKED_REPORT.md).  The GAP
 extension modules were built successfully (T02 build phase) and are backed up
-in D:\sn\winports\gap_built_pyd; they are disabled to keep Sage working.
+in D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap_built_pyd; they are disabled to keep Sage working.
 Future options: MSVC libgap build from GAP sources, gap.exe subprocess
 interface (sage.interfaces.gap), or a Cygwin-hosted Sage.
 
@@ -59,11 +59,11 @@ interface (sage.interfaces.gap), or a Cygwin-hosted Sage.
 ## Environment
 
     D:\Users\liyi\Documents\deepseek-harness\sagemath\native\miniforge3\envs\sage-dev
-    D:\sn\sage-10.10\build\cp312        (meson-python editable build)
-    D:\sn\singular-port\env_sage_dev.bat (use this to activate the env)
-    D:\sn\winports\                       (custom optional-library prefixes)
-    D:\sn\winports\gap_built_pyd\        (backed-up GAP extension modules)
-    D:\sn\winports\pkgs\maxima\src\maxima-5.49.0 (source + binary-ecl fasls)
+    D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\build\cp312        (meson-python editable build)
+    D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\env_sage_dev.bat (use this to activate the env)
+    D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\                       (custom optional-library prefixes)
+    D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap_built_pyd\        (backed-up GAP extension modules)
+    D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\pkgs\maxima\src\maxima-5.49.0 (source + binary-ecl fasls)
 
 ## Documents
 

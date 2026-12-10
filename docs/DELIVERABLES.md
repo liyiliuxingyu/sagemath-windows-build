@@ -44,7 +44,7 @@
 - build_docs_batch.py, t20_pdf_all.py (documentation builds)
 - build_capability.py, format_capability.py (capability matrix)
 - run_t18_*.bat, patch_*.py (regression runs and documented local patches)
-- D:\sn\winports\: custom library prefixes (ecl, ecm, ffmpeg, imagemagick,
+- D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\: custom library prefixes (ecl, ecm, ffmpeg, imagemagick,
   jmol, homfly, braiding, coxeter3, mcqd, sirocco, lcalc, maxima, gap, tex-alt,
   7zip, innoextract), plus gap_built_pyd (backed-up GAP extension modules)
 

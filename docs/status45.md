@@ -1,7 +1,7 @@
 ## 45. Task-board execution: T20 started, T27 done (2026-12-05)
 
 ### T20 full PDF documentation build - STARTED (long running)
-- Driver: D:\sn\singular-port\t20_pdf_all.py + run_t20.bat.
+- Driver: D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\t20_pdf_all.py + run_t20.bat.
   It reads docs_build/list_main.txt and list_ref.txt (111 manuals, excluding
   reference_top), skips manuals whose PDF already exists at
   <doc>/pdf/<doc path>/<basename>.pdf, and builds the rest in chunks of 6
@@ -21,7 +21,7 @@
 
 ### T27 sagemath_doc_html feature - DONE
 - activate.d\zz_offline_tools.bat now exports
-  SAGE_DOC and SAGE_DOC_SRC = D:\sn\sage-10.10\build\cp312\src\doc.
+  SAGE_DOC and SAGE_DOC_SRC = D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\build\cp312\src\doc.
 - This is exactly the search path used by the sagemath_doc_html StaticFile
   feature (checks SAGE_DOC/html).
 - Verified: sagemath_doc_html().is_present() =

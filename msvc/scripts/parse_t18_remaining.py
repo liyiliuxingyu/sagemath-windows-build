@@ -1,7 +1,7 @@
 import glob, re, os
 total_t = total_f = 0
 rows = []
-for path in sorted(glob.glob(r"D:\sn\singular-port\t18_src_*.log")):
+for path in sorted(glob.glob(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\t18_src_*.log")):
     name = os.path.basename(path)[len("t18_src_"):-4].replace("_py", ".py").replace("_pyx", ".pyx")
     txt = open(path, encoding="utf-8", errors="replace").read()
     m = re.search(r"\[(\d+) tests, (\d+) failures", txt)

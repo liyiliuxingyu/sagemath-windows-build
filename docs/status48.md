@@ -2,7 +2,7 @@
 
 ### T12b libhomfly port - DONE (libbraiding deferred to T13)
 - libhomfly 1.05 for MSVC was obtained from the conda-forge win-64 package
-  (unpacked with conda_fetch.py into D:\sn\winports\homfly; no conda
+  (unpacked with conda_fetch.py into D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\homfly; no conda
   installation).  Files: Library/include/homfly.h, Library/lib/homfly.lib,
   Library/bin/homfly.dll.
 - src/sage/libs/meson.build gained a Windows branch that declares a

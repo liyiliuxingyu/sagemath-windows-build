@@ -1,5 +1,5 @@
 import re, os
-logs = [r"D:\sn\singular-port\t18_new_batch1.log", r"D:\sn\singular-port\t18_new_batch2.log"]
+logs = [r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\t18_new_batch1.log", r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\t18_new_batch2.log"]
 for path in logs:
     if not os.path.exists(path):
         continue

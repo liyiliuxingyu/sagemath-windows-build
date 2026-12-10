@@ -12,7 +12,7 @@ the corresponding features.
 - conda-forge has givaro / fflas-ffpack / linbox / brial but **no win-64
   builds**; no pre-built binaries can be unpacked.
 - Sources were downloaded from GitHub (SSL revocation workaround) and
-  extracted to `D:\sn\winports\linalg-src`:
+  extracted to `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\linalg-src`:
   - givaro-4.2.0 (970 KB)
   - fflas-ffpack-2.5.0 (1.1 MB)
   - linbox-1.7.0 (2.3 MB)

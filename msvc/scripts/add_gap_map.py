@@ -1,4 +1,4 @@
-p = r"D:\sn\singular-port\gap_link_exe.bat"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\gap_link_exe.bat"
 t = open(p, encoding="latin-1").read()
 if "/MAP:" not in t:
     t = t.replace('/link /SUBSYSTEM:CONSOLE', '/link /SUBSYSTEM:CONSOLE /MAP:"%W%\\gap.map"')

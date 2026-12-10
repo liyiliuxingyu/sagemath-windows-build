@@ -1,6 +1,6 @@
 import os, shutil
-root = r"D:\sn\sage-10.10\build\cp312\src"
-backup = r"D:\sn\winports\gap_built_pyd"
+root = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\build\cp312\src"
+backup = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap_built_pyd"
 moved = []
 for rel in [
     "sage/libs/gap",

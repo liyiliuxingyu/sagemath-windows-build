@@ -1,4 +1,4 @@
-p = r"D:\sn\winports\conpty.py"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\conpty.py"
 t = open(p, encoding="utf-8").read()
 if "class STARTUPINFOW" not in t:
     t = t.replace("""class STARTUPINFOEXW(ctypes.Structure):""", """class STARTUPINFOW(ctypes.Structure):

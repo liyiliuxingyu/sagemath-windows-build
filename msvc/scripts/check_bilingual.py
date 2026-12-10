@@ -1,5 +1,5 @@
 import os, glob
-root = r"D:\sn\singular-port"
+root = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port"
 mds = sorted(os.path.basename(p) for p in glob.glob(os.path.join(root, "*.md")))
 pairs = []
 missing = []

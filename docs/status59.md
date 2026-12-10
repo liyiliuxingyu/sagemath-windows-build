@@ -12,7 +12,7 @@
 
 ### T05 ECL / maxima_lib - IN PROGRESS (ECL itself now works)
 - conda-forge win-64 "ecl" package is exactly ECL 26.5.5 (the version Sage
-  10.10 requires); unpacked into D:\sn\winports\ecl.  Layout: ecl.dll,
+  10.10 requires); unpacked into D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\ecl.  Layout: ecl.dll,
   ecl.exe, ecl.lib and ecl/ecl.h at the prefix root, libgmp-10.dll and other
   dependencies in Library\bin.
 - Meson: src/sage/libs/meson.build now provides a Windows ecl

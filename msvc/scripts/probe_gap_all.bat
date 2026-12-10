@@ -1,6 +1,6 @@
 @echo off
 call "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Auxiliary\Build\vcvars64.bat" >nul
-set W=D:\sn\winports\gap-msvc
+set W=D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc
 if not exist "%W%\logs" mkdir "%W%\logs"
 del /q "%W%\logs\*.log" 2>nul
 del /q "%W%\logs\summary.txt" 2>nul

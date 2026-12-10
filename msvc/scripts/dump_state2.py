@@ -1,5 +1,5 @@
 import json
-s = json.load(open(r"D:\sn\singular-port\doctest_baseline_state.json"))
+s = json.load(open(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\doctest_baseline_state.json"))
 runs = list(s["runs"].values())
 ok = [r for r in runs if r.get("status") == "ok"]
 ex = [r for r in runs if r.get("status") == "expected"]

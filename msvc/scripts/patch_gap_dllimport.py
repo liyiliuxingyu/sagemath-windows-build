@@ -1,9 +1,9 @@
 import os, re
 
-src = r"D:\sn\winports\gap-msvc\src"
+src = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\src"
 
 # 1) remove the global 'extern' macro from the pyd compat header
-compat = r"D:\sn\singular-port\gap_msvc_compat.h"
+compat = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\gap_msvc_compat.h"
 t = open(compat, encoding="utf-8").read()
 t = t.replace("#define extern extern __declspec(dllimport)\n", "")
 open(compat, "w", encoding="utf-8", newline="\n").write(t)
@@ -58,7 +58,7 @@ for fn in files:
 print("patched data declarations:", changed)
 
 # 4) copy all headers into the include tree used by the Sage build
-inc = r"D:\sn\winports\gap\include\gap"
+inc = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap\include\gap"
 n = 0
 for fn in os.listdir(src):
     if fn.endswith(".h"):

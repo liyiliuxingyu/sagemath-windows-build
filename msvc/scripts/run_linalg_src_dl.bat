@@ -1,5 +1,5 @@
 @echo off
-set "D=D:\sn\winports\linalg-src"
+set "D=D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\linalg-src"
 if not exist "%D%" mkdir "%D%"
 cd /d "%D%"
 if not exist givaro-4.2.0.tar.gz curl.exe -L --ssl-no-revoke --retry 2 --max-time 1800 -o givaro-4.2.0.tar.gz "https://github.com/linbox-team/givaro/releases/download/v4.2.0/givaro-4.2.0.tar.gz" > dl_givaro.log 2>&1

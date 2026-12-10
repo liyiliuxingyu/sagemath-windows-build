@@ -1,7 +1,7 @@
 import json, os, time
-S = r"D:\sn\singular-port\doctest_baseline_state.json"
-E = r"D:\sn\singular-port\doctest_baseline_expected.json"
-C = r"D:\sn\singular-port\capability_matrix.json"
+S = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\doctest_baseline_state.json"
+E = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\doctest_baseline_expected.json"
+C = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\capability_matrix.json"
 s = json.load(open(S, encoding="utf-8"))
 exp = json.load(open(E, encoding="utf-8"))
 cap = json.load(open(C, encoding="utf-8"))
@@ -107,5 +107,5 @@ en.append("3. Timeouts (P0/P1): re-run with a larger timeout to see whether they
 en.append("4. Givaro-based failures (P1): start the Givaro-only MSVC port per LINBOX_PORT_ASSESSMENT.md.")
 en.append("5. Plot-enabled docs rebuild and relocatable packaging (P3).")
 en.append("")
-open(r"D:\sn\singular-port\UNFINISHED_LIST.md", "w", encoding="utf-8", newline="\n").write("\n".join(en))
+open(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\UNFINISHED_LIST.md", "w", encoding="utf-8", newline="\n").write("\n".join(en))
 print("wrote EN", len(en), "lines")

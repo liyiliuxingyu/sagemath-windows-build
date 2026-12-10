@@ -1,4 +1,4 @@
-p = r"D:\sn\sage-10.10\src\sage\interfaces\expect.py"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\interfaces\expect.py"
 t = open(p, encoding="utf-8").read()
 old = '''                if sys.platform == "win32":
                     # [local native-Windows patch] no pty available

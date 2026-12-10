@@ -22,7 +22,7 @@ Date: 2026-12-09.
   checks OK, GAPDoc/SmallGrp/guava -> true.
 ## Build
 1. `meson install -C build/cp312 --no-rebuild --skip-subprojects --destdir
-   D:\sn\wheel-stage` stages the Sage install tree. The three manually built
+   D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\wheel-stage` stages the Sage install tree. The three manually built
    LinBox modules (`matrix_modn_dense_float`, `matrix_modn_dense_double`,
    `matrix_rational_sparse`) are copied into the stage because meson's own
    install data does not know about them.
@@ -85,7 +85,7 @@ Result (all checks pass):
 
 - `tools/wheel/build_mega_wheel.py` (build script, paths configurable),
 - `tools/wheel/test_wheel.py` (functional test).
-- Requires the staged install tree (`D:\sn\wheel-stage`) and the
+- Requires the staged install tree (`D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\wheel-stage`) and the
   `sage-dev` environment of the native Windows port.
 
 ## Full GAP runtime (2026-12-09 update)

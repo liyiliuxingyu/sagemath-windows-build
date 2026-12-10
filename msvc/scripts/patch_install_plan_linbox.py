@@ -10,7 +10,7 @@ import json
 import os
 import sys
 
-BUILD = r"D:\sn\sage-10.10\build\cp312"
+BUILD = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\build\cp312"
 PLAN = os.path.join(BUILD, "meson-info", "intro-install_plan.json")
 MODULES = [
     "matrix_modn_dense_float",

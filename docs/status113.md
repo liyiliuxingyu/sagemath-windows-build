@@ -9,7 +9,7 @@
   `set_gftable_dir()` was never called on native Windows, so factory fell back
   to `feFopen("gftables/<q>")`, which could not resolve the path.
 - Fix: copied `subprojects/singular/factory/gftables` (146 files) to
-  `D:\sn\singular-port\install\share\singular\gftables` and added a
+  `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\install\share\singular\gftables` and added a
   ctypes call to the exported `set_gftable_dir()` of libSingular.dll in
   `sage/libs/singular/singular.pyx` (right after `siInit`), pointing at
   `$SINGULAR_ROOT_DIR/share/singular/`; reference to the ctypes DLL/bytes is

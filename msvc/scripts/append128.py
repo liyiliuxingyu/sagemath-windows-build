@@ -1,6 +1,6 @@
 import os
-p = r"D:\sn\singular-port\STATUS.md"
-ad = open(r"D:\sn\singular-port\status128.md", encoding="utf-8").read()
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\STATUS.md"
+ad = open(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\status128.md", encoding="utf-8").read()
 t = open(p, encoding="utf-8").read()
 if "## 128. T91 investigation" in t:
     print("already present")

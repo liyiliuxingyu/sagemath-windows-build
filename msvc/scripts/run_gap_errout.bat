@@ -1,4 +1,4 @@
 @echo off
-cd /d D:\sn\winports\gap-msvc
+cd /d D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc
 gap.exe -A -l "D:/sn/winports/gap/runtime/opt/gap-4.16.1" -m 64m -q -b -E < test_errout.g > gap_errout.log 2>&1
 echo RC=%ERRORLEVEL% >> gap_errout.log

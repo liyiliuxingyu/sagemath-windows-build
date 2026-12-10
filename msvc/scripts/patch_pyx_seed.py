@@ -1,4 +1,4 @@
-p = r"D:\sn\sage-10.10\src\sage\rings\polynomial\multi_polynomial_libsingular.pyx"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\rings\polynomial\multi_polynomial_libsingular.pyx"
 t = open(p, encoding="utf-8").read()
 anchor = "from sage.structure.element cimport Element\n"
 helper = '''

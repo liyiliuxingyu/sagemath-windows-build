@@ -1,4 +1,4 @@
-p = r'D:\sn\winports\gap-msvc\include\gap_msvc_compat.h'
+p = r'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\include\gap_msvc_compat.h'
 t = open(p, encoding='utf-8', errors='replace').read()
 import re
 new = '/* [local native-Windows port] Use the MSVC CRT setjmp/longjmp pair.' + chr(10) + '   Do not override them: MSVC setjmp.h maps setjmp to _setjmp and' + chr(10) + '   longjmp is the matching UCRT function. */' + chr(10)

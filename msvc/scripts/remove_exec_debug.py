@@ -1,4 +1,4 @@
-p = r"D:\sn\winports\gap-msvc\src\iostream.c"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\src\iostream.c"
 t = open(p, encoding="utf-8").read()
 dbg = """    {
         FILE * dbg = fopen("D:/sn/singular-port/exec_c_debug.txt", "a");

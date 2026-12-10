@@ -3,7 +3,7 @@ call "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Auxiliar
 call "D:\Users\liyi\Documents\deepseek-harness\sagemath\native\miniforge3\condabin\activate.bat" sage-dev >nul
 set "PATH=D:\Users\liyi\Documents\deepseek-harness\sagemath\native\miniforge3\envs\sage-dev\Library\bin;%PATH%"
 set "LIB=%CONDA_PREFIX%\Library\lib;%LIB%"
-cd /d D:\sn\singular-port
+cd /d D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port
 copy /Y "libpolys_rebuild\libpolys_new.lib" "dll_stage\libpolys.lib" >nul
 copy /Y "libpolys_rebuild\libpolys_new.lib" "install\lib\libpolys.lib" >nul
 copy /Y "kernel_rebuild\libkernel_new.lib" "dll_stage\libkernel.lib" >nul

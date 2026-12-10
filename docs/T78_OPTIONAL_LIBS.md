@@ -7,8 +7,8 @@ or portable upstream sources).
 
 - Date: 2026-12-08
 - Host: native Windows x86_64, Python 3.12.13 (conda env `sage-dev`), MSVC 2019 BuildTools 14.29, ECL 24.5.10
-- Sage: 10.10 (editable source tree `D:\sn\sage-10.10`)
-- Environment activation: `call D:\sn\singular-port\env_sage_dev.bat`
+- Sage: 10.10 (editable source tree `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10`)
+- Environment activation: `call D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\env_sage_dev.bat`
 - PyPI index used for installs: `https://mirrors.aliyun.com/pypi/simple/`
 - Conda availability checked with `https://api.anaconda.org/package/conda-forge/<name>`
 - GitHub/sources fetched with `curl --ssl-no-revoke`
@@ -50,7 +50,7 @@ the final Sage feature probe result on this host.
 | 11 | giac | official Windows installer xcaswininst.exe (NSIS, 260 MB); no conda-forge win-64; no PyPI | download started, but upstream server gave ~20 KB/s (2.6 MB in 2 min) so aborted; 7-Zip 26.06 can unpack NSIS | probe needs giac executable in PATH | Absent — feasible in principle (NSIS unpack + PATH); blocked by download bandwidth here |
 | 12 | gurobi | PyPI `gurobipy` 14.0.0 has cp312-win_amd64 wheel (10.4 MB) | not installed: feature needs the separate Cython SPKG `sage_numerical_backends_gurobi` (no backend in this sagelib) | FEATURE gurobi False | Absent — same situation as cplex |
 | 13 | jupymake | PyPI JuPyMake 0.9 sdist only; requires polymake (no native-Windows polymake) | none | JuPyMake not importable | Absent — infeasible without polymake |
-| 14 | kenzo | upstream `kenzo-1.1.10.tar.gz` (GitHub) + local ECL 24.5.10 | **built monolithic Kenzo** with ECL/ASDF (`kenzo.fasc`, 1,048,185 B); installed in D:\sn\winports\kenzo; set KENZO_FAS in env_sage_dev.bat | FEATURE kenzo True; standalone ECL `(cat:sphere 2)` -> [K1 Simplicial-Set]; embedded ECL require succeeds | **Now present** |
+| 14 | kenzo | upstream `kenzo-1.1.10.tar.gz` (GitHub) + local ECL 24.5.10 | **built monolithic Kenzo** with ECL/ASDF (`kenzo.fasc`, 1,048,185 B); installed in D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\kenzo; set KENZO_FAS in env_sage_dev.bat | FEATURE kenzo True; standalone ECL `(cat:sphere 2)` -> [K1 Simplicial-Set]; embedded ECL require succeeds | **Now present** |
 | 15 | khoca | PyPI sdist 1.5 only (28 wheels, none win_amd64); setup.py Windows branch hardcodes C:\msys64 GMP/PARI paths; C++ extension | `pip install khoca` attempted via aliyun; wheel build did not complete (killed after >8 min) | import khoca unavailable | Absent — no Windows wheel, no msys64 toolchain, C++/PARI build not viable here |
 | 16 | macaulay2 | no native Windows build | none | sage.interfaces.macaulay2 not functional | Absent — not feasible |
 | 17 | magma | commercial (license required) | none | interface not functional | Absent — not feasible |
@@ -84,18 +84,18 @@ the final Sage feature probe result on this host.
 | optimal.exe, dikcube.exe, size222.exe | rubiks 20070912 (C parts) | 208,896 / 151,552 / 127,488 |
 
 MSVC came from env_sage_dev.bat (VC 2019 BuildTools). Three small shim headers
-(`sys/times.h`, `unistd.h`, `jmp_shim.h`, directory D:\sn\winports\t78src\shim)
+(`sys/times.h`, `unistd.h`, `jmp_shim.h`, directory D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\t78src\shim)
 supply the POSIX APIs these legacy C programs use (`times()`, `sysconf(_SC_CLK_TCK)`,
 `sigsetjmp`/`siglongjmp`); the sources themselves were only minimally patched for
 C99 VLAs (buckygen) and are otherwise unmodified upstream code.
 
 ### 3.2 Kenzo (ECL / Common Lisp)
 
-- ECL runtime already available: D:\sn\winports\ecl\ecl.exe (ECL 24.5.10); ecl.dll in the env.
+- ECL runtime already available: D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\ecl\ecl.exe (ECL 24.5.10); ecl.dll in the env.
 - Kenzo 1.1.10 sources compiled via ASDF: `asdf:load-system :kenzo` succeeds.
 - For the Sage probe (which calls `(require :kenzo ...)` in the embedded ECL) a monolithic
   fasl was produced: asdf:concatenate-source-op -> patched *CMBN-CONTROL* to be bound at
-  compile time -> compile-file to D:\sn\winports\kenzo\kenzo.fasc (1,048,185 bytes).
+  compile time -> compile-file to D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\kenzo\kenzo.fasc (1,048,185 bytes).
 - env_sage_dev.bat gained one line (marked `[T78 libs-scout]`):
   `set "KENZO_FAS=D:/sn/winports/kenzo/kenzo.fasc"`
   (forward slashes avoid Common-Lisp string escaping issues).
@@ -162,6 +162,6 @@ re-instantiates the feature classes from `sage.features.*` and prints
 | T78_logs/sloane_install.log | OEIS data install + lookup verification |
 | T78_logs/compile3b.bat and compile_bz2.bat | MSVC build scripts for plantri/buckygen/benzene |
 | T78_logs/compile_rubiks.bat, T78_logs/compile_opt2.bat | MSVC build script for the six rubiks binaries |
-| D:\sn\winports\t78src (directory) | downloaded upstream sources (plantri, buckygen, benzene, rubiks, kenzo, OEIS gz) |
-| D:\sn\winports\t78src\shim (directory) | POSIX compatibility shims used for the MSVC builds |
-| D:\sn\winports\kenzo\kenzo.fasc | monolithic Kenzo fasl for the embedded ECL |
+| D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\t78src (directory) | downloaded upstream sources (plantri, buckygen, benzene, rubiks, kenzo, OEIS gz) |
+| D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\t78src\shim (directory) | POSIX compatibility shims used for the MSVC builds |
+| D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\kenzo\kenzo.fasc | monolithic Kenzo fasl for the embedded ECL |

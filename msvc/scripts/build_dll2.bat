@@ -3,13 +3,13 @@ call "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Auxiliar
 call "D:\Users\liyi\Documents\deepseek-harness\sagemath\native\miniforge3\condabin\activate.bat" sage-dev
 set "PATH=D:\Users\liyi\Documents\deepseek-harness\sagemath\native\miniforge3\envs\sage-dev\Library\bin;%PATH%"
 set "LIB=%CONDA_PREFIX%\Library\lib;%LIB%"
-set "INCLUDE=D:\sn\posixshim;D:\Users\liyi\Documents\deepseek-harness\sagemath\native\miniforge3\envs\sage-dev\Library\include;%INCLUDE%"
-cd /d D:\sn\singular-port\libpolys
+set "INCLUDE=D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\posixshim;D:\Users\liyi\Documents\deepseek-harness\sagemath\native\miniforge3\envs\sage-dev\Library\include;%INCLUDE%"
+cd /d D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\libpolys
 lib /nologo /OUT:libpolys.lib obj\*.obj
 echo POLYS_LIB=%ERRORLEVEL%
-copy /Y "libpolys.lib" "D:\sn\singular-port\install\lib\libpolys.lib" >nul
-cd /d D:\sn\singular-port
-clang-cl.exe /nologo /c /MD /O1 /std:c++14 -fno-delete-null-pointer-checks /W0 /I "D:\sn\singular-port\install\include" /I "D:\sn\posixshim" /I "D:\Users\liyi\Documents\deepseek-harness\sagemath\native\miniforge3\envs\sage-dev\Library\include" xalloc_stubs.cpp /Fo:xalloc_stubs.obj
+copy /Y "libpolys.lib" "D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\install\lib\libpolys.lib" >nul
+cd /d D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port
+clang-cl.exe /nologo /c /MD /O1 /std:c++14 -fno-delete-null-pointer-checks /W0 /I "D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\install\include" /I "D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\posixshim" /I "D:\Users\liyi\Documents\deepseek-harness\sagemath\native\miniforge3\envs\sage-dev\Library\include" xalloc_stubs.cpp /Fo:xalloc_stubs.obj
 echo STUBS=%ERRORLEVEL%
 copy /Y "install\lib\libpolys.lib" "dll_stage\" >nul
 copy /Y "install\lib\libkernel.lib" "dll_stage\" >nul

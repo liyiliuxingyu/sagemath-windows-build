@@ -3,13 +3,13 @@
 English original. Chinese translation: [T90_PORTABLE_VERIFY.zh-CN.md](T90_PORTABLE_VERIFY.zh-CN.md).
 
 ## Real relocation test (new bundle root with directory junctions)
-A second bundle root was created at `D:\sn\portable-test` with junctions
+A second bundle root was created at `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\portable-test` with junctions
 (`sage-10.10`, `native`, `winports`) and a real `singular-port` directory
 containing the launcher, the portable layout files and the generated portable
 activation script.  The launcher resolved every tree correctly from the new
 root:
 
-- bundle root `D:\sn\portable-test`, ports dir `...\singular-port`;
+- bundle root `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\portable-test`, ports dir `...\singular-port`;
 - sage root, env root, winports root, data root, activation script all OK;
 - `--portable-info` checks: sage-10.10/sage, env/python.exe,
   env/Scripts/sage.exe, winports, data/reflexive_polytopes,

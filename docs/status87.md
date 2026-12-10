@@ -55,10 +55,10 @@ of these modules (Python does not search PATH for dependent DLLs).
   PermutationGroup, PermutationGroupElement, GL, libgap (`_failed_modules`=0).
 
 ### Settings required at runtime
-- PATH must contain D:\sn\winports\gap-msvc (libgap.dll) and the conda
-  Library\bin (libgmp-10.dll/zlib.dll); GAP_PREFIX=D:\sn\winports\gap-msvc
+- PATH must contain D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc (libgap.dll) and the conda
+  Library\bin (libgmp-10.dll/zlib.dll); GAP_PREFIX=D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc
   can be set so sage/libs/gap/__init__.py adds the DLL directory.
-- D:\sn\winports\gap\runtime\bin\cygwin1.dll renamed to cygwin1.dll.bak.
+- D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap\runtime\bin\cygwin1.dll renamed to cygwin1.dll.bak.
   Some old Cygwin-linked module still tried to load it during
   `import sage.libs.gap.*`; the Cygwin runtime then crashed with a flood of
   access violations.  Now all GAP-linked modules are native, so it is no

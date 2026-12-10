@@ -3,19 +3,19 @@ import re, subprocess, os
 # get section virtual addresses from dumpbin headers
 bat = r'''@echo off
 call "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Auxiliary\Build\vcvars64.bat" >nul
-dumpbin /nologo /headers "D:\sn\winports\gap-msvc\gap.exe" > "D:\sn\winports\gap-msvc\headers.txt" 2>&1
+dumpbin /nologo /headers "D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\gap.exe" > "D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\headers.txt" 2>&1
 '''
-open(r"D:\sn\singular-port\get_headers.bat", "w", encoding="ascii", newline=chr(13)+chr(10)).write(bat)
-os.system(r"cmd /c D:\sn\singular-port\get_headers.bat")
+open(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\get_headers.bat", "w", encoding="ascii", newline=chr(13)+chr(10)).write(bat)
+os.system(r"cmd /c D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\get_headers.bat")
 
 sections = []
 in_sec = False
-for line in open(r"D:\sn\winports\gap-msvc\headers.txt", encoding="utf-8", errors="replace"):
+for line in open(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\headers.txt", encoding="utf-8", errors="replace"):
     m = re.match(r"\s*([0-9A-F]+)\s+name\s*=\s*(\S+)", line)
     # text format: "SECTION HEADER #1" then "name = .text"...
     pass
 cur = {}
-for line in open(r"D:\sn\winports\gap-msvc\headers.txt", encoding="utf-8", errors="replace"):
+for line in open(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\headers.txt", encoding="utf-8", errors="replace"):
     m = re.match(r"\s*SECTION HEADER #(\d+)", line)
     if m:
         cur = {"no": int(m.group(1))}
@@ -29,7 +29,7 @@ print("sections:", [(s.get("no"), hex(s.get("va", 0))) for s in sections])
 # parse map symbols
 syms = []
 pat = re.compile(r"^\s*([0-9A-F]{4}):([0-9A-F]{8})\s+(\S+)")
-for line in open(r"D:\sn\winports\gap-msvc\gap.map", encoding="utf-8", errors="replace"):
+for line in open(r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\gap.map", encoding="utf-8", errors="replace"):
     m = pat.match(line)
     if not m:
         continue

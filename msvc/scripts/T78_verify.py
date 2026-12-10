@@ -2,7 +2,7 @@ import glob, importlib, os, json, time
 t0 = time.time()
 from sage.version import version  # noqa
 
-featdir = r'D:\sn\sage-10.10\src\sage\features'
+featdir = r'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\features'
 mods = sorted(os.path.basename(p)[:-3] for p in glob.glob(featdir + r'\*.py'))
 mods = [m for m in mods if m not in ('__init__', 'all', 'gap')]
 
@@ -41,5 +41,5 @@ for name, reason in extras.items():
     rows.append({'name': name, 'present': False, 'reason': reason})
     print('%-32s %-8s %s' % (name, 'False', reason))
 print('secs', round(time.time()-t0,1))
-with open(r'D:\sn\singular-port\T78_verify.json', 'w', encoding='utf-8') as fh:
+with open(r'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\T78_verify.json', 'w', encoding='utf-8') as fh:
     json.dump(rows, fh, indent=1)

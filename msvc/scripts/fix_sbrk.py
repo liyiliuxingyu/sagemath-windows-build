@@ -1,13 +1,13 @@
 import re
 # config.h enable HAVE_SBRK
-p = r"D:\sn\winports\gap-msvc\build\config.h"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\build\config.h"
 t = open(p, encoding="utf-8", errors="replace").read()
 t = t.replace("/* #undef HAVE_SBRK */", "#define HAVE_SBRK 1")
 open(p, "w", encoding="utf-8", newline=chr(10)).write(t)
 print("HAVE_SBRK enabled")
 
 # shims.c: real sbrk based on VirtualAlloc
-p = r"D:\sn\winports\gap-msvc\src\shims.c"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap-msvc\src\shims.c"
 t = open(p, encoding="utf-8").read()
 old = "void *sbrk(long inc) { (void)inc; return (void *)-1; }"
 new = '''static char *gap_sbrk_base = NULL;

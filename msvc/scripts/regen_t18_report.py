@@ -1,7 +1,7 @@
 import json, time
-STATE = r"D:\sn\singular-port\doctest_baseline_state.json"
-EXP = r"D:\sn\singular-port\doctest_baseline_expected.json"
-REPORT = r"D:\sn\singular-port\T18_REGRESSION_auto.md"
+STATE = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\doctest_baseline_state.json"
+EXP = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\doctest_baseline_expected.json"
+REPORT = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\T18_REGRESSION_auto.md"
 state = json.load(open(STATE, encoding="utf-8"))
 exp = json.load(open(EXP, encoding="utf-8"))
 runs = sorted(state["runs"].values(), key=lambda r: r.get("rel", ""))

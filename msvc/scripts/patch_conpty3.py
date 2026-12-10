@@ -1,4 +1,4 @@
-p = r"D:\sn\winports\conpty.py"
+p = r"D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\conpty.py"
 t = open(p, encoding="utf-8").read()
 if "def read_nowait" not in t:
     old = '''    def read(self, timeout=1.0):

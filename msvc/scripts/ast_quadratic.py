@@ -1,5 +1,5 @@
 import ast
-p = r'D:\sn\sage-10.10\src\sage\rings\number_field\number_field.py'
+p = r'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\sage-10.10\src\sage\rings\number_field\number_field.py'
 src = open(p, encoding='utf-8').read()
 tree = ast.parse(src)
 for node in ast.walk(tree):

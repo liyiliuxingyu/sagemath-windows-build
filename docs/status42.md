@@ -10,7 +10,7 @@
   module still wins where it is built).
 - Verified (activated sage-dev env): imports, restore_cwd, redirection
   (single and reusable with close=False), and sage.misc.cython imports OK.
-  Evidence: D:\sn\singular-port\test_t06.py, t06_t07_tests.log.
+  Evidence: D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\test_t06.py, t06_t07_tests.log.
 
 ### T07 process fallback - DONE
 - sage/interfaces/process.pyx is POSIX-only (fork/pselect) and skipped on
@@ -45,7 +45,7 @@
 
 ### Workflow note: adding a pure-Python fallback for a Cython module
 1. Add the .py file to the directory's meson.build install_sources list.
-2. Run meson setup --reconfigure build/cp312 (see D:\sn\singular-port\reconfigure.bat)
+2. Run meson setup --reconfigure build/cp312 (see D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\reconfigure.bat)
    and then meson compile -C build/cp312 -j 1.
 3. The meson-python editable finder reads
    build/cp312/meson-info/intro-install_plan.json, so the new .py file becomes

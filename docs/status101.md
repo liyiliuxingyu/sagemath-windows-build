@@ -8,7 +8,7 @@
   `import sage.all`.
 - Fix: cache the parsed tree with `@functools.lru_cache(maxsize=1)`
   (`_skip_rebuild_tree()`), patch kept in
-  `D:\sn\singular-port\patch_editable_loader.py` (re-apply after any
+  `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\patch_editable_loader.py` (re-apply after any
   editable-hook reinstall).  `import sage.all` now takes **~7 s**.
 - This also explains and resolves: symbolic/special_functions
   `0xC0000409`/timeouts in check_final (they were 180 s timeouts during the

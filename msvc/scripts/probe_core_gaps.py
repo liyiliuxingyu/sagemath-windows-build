@@ -27,7 +27,7 @@ probe("factor symbolic", lambda: factor(x^2 - 1))
 print("=== plotting ===", flush=True)
 def plot_probe():
     p = plot(sin(x), (x, 0, 1))
-    fn = r'D:\sn\singular-port\sym_plot_test.png'
+    fn = r'D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\singular-port\sym_plot_test.png'
     p.save(fn)
     import os
     return os.path.exists(fn) and os.path.getsize(fn) > 1000

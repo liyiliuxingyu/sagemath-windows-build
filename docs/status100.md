@@ -28,6 +28,6 @@
   tagged `# not tested` with a comment (`gap.interrupt()` remains a no-op).
 
 ### Environment fix discovered
-- `D:\sn\winports\gap\runtime\bin\link.exe` (Cygwin hardlink tool) shadowed
+- `D:\Users\liyi\Documents\deepseek-harness\sagemath\sn\winports\gap\runtime\bin\link.exe` (Cygwin hardlink tool) shadowed
   the MSVC linker in PATH, making meson/ninja and hand links fail with
   exit code 0xC0000135.  Renamed to `link.exe.bak`; `ninja` rebuilds work.
