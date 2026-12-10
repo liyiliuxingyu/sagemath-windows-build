@@ -94,6 +94,16 @@ runs further before hitting a separate, deeper crash - see report).
 - `sage/schemes/hyperelliptic_curves/jacobian_homset_ramified.py`:
   0xC0000005 access violation during doctest; further diagnosis needed.
 
+
+### FAIL categories observed in the upstream suite (native Windows)
+- `Singular library function 'freeAlgebra' is not defined`: the Singular
+  installation in this environment does not provide the free-algebra library,
+  so `algebras/letterplace/*`, `algebras/free_algebra.py` and related tests
+  fail (`NameError`).  This is a third-party dependency limitation.
+- `0xC0000409`/`0xC0000005` crashes under load: some remaining heavy files
+  crash when many doctest processes run concurrently (memory pressure);
+  these are re-checked individually in the final post-processing pass.
+
 ## 4. Known platform-specific test differences
 - LLP64: C `long` is 32 bit -> `# needs !32_bit` tests in `arith/long.pxd` fail.
 - m4rie / GF(2^e): `Matrix_gf2e_dense` disabled by default
