@@ -1,6 +1,6 @@
 # Upstream Sage 10.10 doctest report (native Windows)
 
-Generated: 2026-12-10 09:11:20
+Generated: 2026-12-10 10:25:39
 
 Runner: run_upstream_doctests.py - each file runs in its own process
 with output redirected to a log file (no pipes); state is resumable.
@@ -9,10 +9,10 @@ with output redirected to a log file (no pipes); state is resumable.
 
 | status | count |
 |---|---|
-| PASS | 93 |
-| FAIL | 8 |
+| PASS | 1073 |
+| FAIL | 10 |
 | CRASH_0xC0000409 | 2 |
-| **total** | **123** |
+| **total** | **1095** |
 
 ## FAIL files
 
@@ -21,12 +21,16 @@ with output redirected to a log file (no pipes); state is resumable.
 - sage/algebras/fusion_rings/fast_parallel_fusion_ring_braid_repn.pyx (rc=1, 9.7s)
 - sage/algebras/fusion_rings/fusion_ring.py (rc=1, 16.9s)
 - sage/algebras/fusion_rings/shm_managers.pyx (rc=1, 11.6s)
+- sage/algebras/quaternion_algebra_element.py (rc=None, 0.0s)
 - sage/arith/long.pxd (rc=1, 26.6s)
-- sage/matrix/matrix2.pyx (rc=None, 0.0s)
-- sage/rings/polynomial/polynomial_element.pyx (rc=None, 0.0s)
+- sage/arith/misc.py (rc=3221226505, 27.0s)
+- sage/geometry/polyhedron/base_RDF.py (rc=None, 0.0s)
+- sage/graphs/mcqd.pyx (rc=None, 0.0s)
 
 ## CRASH files
 
 - sage/algebras/cluster_algebra.py (CRASH_0xC0000409, rc=3221226505)
 - sage/algebras/fusion_rings/f_matrix.py (CRASH_0xC0000409, rc=3221226505)
+- sage/libs/ntl/error.pyx (CRASH, rc=3221226505)
+- sage/schemes/hyperelliptic_curves/jacobian_homset_ramified.py (CRASH, rc=3221225477)
 

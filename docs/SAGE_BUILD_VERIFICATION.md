@@ -67,6 +67,15 @@ Fix applied in `sage/arith/misc.py`: `algdep` now uses
 height_bound=1000, proof=True)` works and the full `sage/arith/misc.py`
 doctest runs to completion (1190 tests, 2 failures that were caused by
 MemoryError under concurrent test load).
+
+### Second LLP64 fix (2026-12-10)
+`LaurentPolynomial_mpair.__hash__` used C `long` (32-bit on Windows) for
+`hash(c)`, so large coefficients raised `OverflowError: Python int too large
+to convert to C long` inside `cluster_algebra.py` (`F_polynomial`).
+Changed `result`, `exponent` and `c_hash` to `Py_ssize_t` (64-bit); the
+module was rebuilt with ninja/cl.  The OverflowError is gone (the file now
+runs further before hitting a separate, deeper crash - see report).
+
 ## 4. Known platform-specific test differences
 - LLP64: C `long` is 32 bit -> `# needs !32_bit` tests in `arith/long.pxd` fail.
 - m4rie / GF(2^e): `Matrix_gf2e_dense` disabled by default
