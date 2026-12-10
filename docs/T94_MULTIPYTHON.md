@@ -71,3 +71,30 @@ All checks passed for cp313 and cp314.
   subsequent imports are faster.
 - Files named in `docs/WHEEL_VERSIONS.md`: 3.7-3.11 unsupported upstream,
   3.15 excluded by Sage 10.10 metadata.
+
+## Full variants (with Cremona database and all bundled packages)
+
+Because the full wheels exceed GitHub's 2 GB per-asset limit, they are
+published as split 7-Zip archives in the same release:
+
+| archive | Python | parts | SHA-256 (each part) |
+|---|---|---|---|
+| `sagemath-10.10-cp312-full.7z.001/.002` | 3.12 | 1500.0 + 763.9 MiB | `34ea83afe7d051918f87f02cd1595b0237fe84f3333755c1f1454384f45b1b45` / `559a04eabdbed9471833b51daa4b497bb14198614618279b9750eb4a8bc21e9f` |
+| `sagemath-10.10-cp313-full.7z.001/.002` | 3.13.17 | 1500 + 440 MiB | `d29b1b0b44efd60fdb224019c7fbed69030ef4fb236ef0a41328eacc2b5bb3fe` / `00bb3829337c3f4d2f482f9809ea247d7bef839c2623001e8d5b49680ca0eaac` |
+| `sagemath-10.10-cp314-full.7z.001/.002` | 3.14.11 | 1500 + 411 MiB | `60d05a7e712e99bdc465440dc0b2f0fd5fe7ce67fd2d28f247d30c33648b28da` / `ee26945784575cd7481d8fff4fc841ae67ffb2044da9b680dc2618146e0c4f4c` |
+
+The full wheels are: cp312 2264 MiB, cp313 1940.4 MB
+(SHA-256 `1ed13dbcc909e990dbc496c90d51766f915a4c5705e6068a1372a8d912da51f7`),
+cp314 1910.9 MB (SHA-256 `219796ee5770e0e15ae9474349002a15970bfaa4ac02d78a8f9525f86238fe6b`).
+
+Extract and install:
+
+    7z x sagemath-10.10-cp313-full.7z.001
+    python -m venv C:\SageEnv
+    C:\SageEnv\Scripts\pip install --no-deps sagemath-10.10-cp313-cp313-win_amd64.whl
+
+Validation (fresh venvs, minimal PATH): both cp313 and cp314 full wheels
+passed the functional test (import, factorization, polynomial, matrix, groups,
+GAP 4.16.1 with GAPDoc/SmallGrp/guava, PARI, numpy/scipy) **and** the Cremona
+database check `CremonaDatabase().curves(11)` returned 1 curve
+(`CREMONA_RC=0`).

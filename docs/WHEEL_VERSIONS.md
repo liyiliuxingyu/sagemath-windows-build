@@ -30,4 +30,4 @@ either be rejected by pip or fail to load the compiled modules.
 - Validation: clean venv, minimal PATH, `pip install --no-deps`, then
   `from sage.all import *`, factorization, matrices, groups, GAP packages,
   PARI, numpy/scipy - all passed for 3.12, 3.13 and 3.14.
-- Linux/macOS users: use the official SageMath downloads or conda packages.
+- **Full variants** (including the Cremona database and all bundled dependency/\n  build packages) are published as split 7z archives: `sagemath-10.10-cp312-full.7z.001/.002`, `...cp313-full...`, `...cp314-full...`; extract with 7-Zip and pip-install the contained .whl. Validated for cp313/cp314 including the Cremona database.\n- Linux/macOS users: use the official SageMath downloads or conda packages.

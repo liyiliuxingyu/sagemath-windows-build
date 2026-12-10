@@ -123,6 +123,9 @@ Assets: `sagemath-10.10-cp312-cp312-win_amd64.whl` (1857 MiB),
 `...cp313-cp313...` (1649.9 MB), `...cp314-cp314...` (1618.6 MB). Each wheel
 bundles Sage 10.10, the Python dependencies for its ABI, runtime DLLs, share
 data and the full GAP 4.16.1 runtime including the optional package collection.
+Full variants (Cremona database + all bundled packages) are split 7z archives
+`sagemath-10.10-cp312-full.7z.001/.002`, `...cp313-full...`, `...cp314-full...`
+in the same release; extract with 7-Zip and pip-install the contained wheel.
 Builder/test scripts: `tools/wheel/`; details: `docs/T93_WHEEL.md` and
 `docs/T94_MULTIPYTHON.md`; Python 3.7-3.15 status: `docs/WHEEL_VERSIONS.md`.
 
@@ -222,9 +225,11 @@ https://github.com/liyiliuxingyu/sagemath-windows-build/releases/tag/wheel-multi
 资产：`sagemath-10.10-cp312-cp312-win_amd64.whl`（1857 MiB）、
 `...cp313-cp313...`（1649.9 MB）、`...cp314-cp314...`（1618.6 MB）。
 每个 wheel 内置 Sage 10.10、对应 ABI 的 Python 依赖、运行时 DLL、share
-数据以及完整 GAP 4.16.1 运行时（含可选包集合）。构建/测试脚本见
-`tools/wheel/`；说明见 `docs/T93_WHEEL.md`、`docs/T94_MULTIPYTHON.md`；
-Python 3.7-3.15 状态见 `docs/WHEEL_VERSIONS.zh-CN.md`。
+数据以及完整 GAP 4.16.1 运行时（含可选包集合）。完整版（含 Cremona 数据库
+与全部内置包）以分卷 7z 发布：`sagemath-10.10-cp312-full.7z.001/.002`、
+`...cp313-full...`、`...cp314-full...`，用 7-Zip 解压后 pip 安装其中的 .whl。
+构建/测试脚本见 `tools/wheel/`；说明见 `docs/T93_WHEEL.md`、
+`docs/T94_MULTIPYTHON.md`；Python 3.7-3.15 状态见 `docs/WHEEL_VERSIONS.zh-CN.md`。
 
 ## 许可证
 

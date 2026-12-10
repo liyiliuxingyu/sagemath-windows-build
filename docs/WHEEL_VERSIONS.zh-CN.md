@@ -27,4 +27,5 @@ Windows 扩展模块（`.pyd`）带 CPython ABI 标签，wheel 文件名与 `WHE
   运行时及可选包集合）。
 - 验证：干净 venv、精简 PATH、`pip install --no-deps` 后 `from sage.all import *`、
   因式分解、矩阵、群、GAP 包、PARI、numpy/scipy 全部通过（3.12/3.13/3.14）。
+- **完整版**（含 Cremona 数据库与全部内置依赖/构建包）以分卷 7z 发布：`sagemath-10.10-cp312-full.7z.001/.002`、`...cp313-full...`、`...cp314-full...`；用 7-Zip 解压后 pip 安装其中的 .whl。cp313/cp314 完整版已验证（含 Cremona 数据库）。
 - Linux/macOS：建议使用官方 SageMath 下载或 conda 包。

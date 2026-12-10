@@ -63,3 +63,29 @@ cp313 与 cp314 全部通过。
 - 首次导入需编译字节码，耗时数分钟；
 - 3.7-3.11 上游不支持、3.15 被 Sage 10.10 元数据排除，详见
   `docs/WHEEL_VERSIONS.md`。
+
+## 完整版（含 Cremona 数据库与全部内置包）
+
+完整版 wheel 超过 GitHub 单文件 2 GB 限制，因此以分卷 7-Zip 归档发布在同一
+Release 中：
+
+| 归档 | Python | 分卷 | SHA-256（各分卷） |
+|---|---|---|---|
+| `sagemath-10.10-cp312-full.7z.001/.002` | 3.12 | 1500.0 + 763.9 MiB | `34ea83afe7d051918f87f02cd1595b0237fe84f3333755c1f1454384f45b1b45` / `559a04eabdbed9471833b51daa4b497bb14198614618279b9750eb4a8bc21e9f` |
+| `sagemath-10.10-cp313-full.7z.001/.002` | 3.13.17 | 1500 + 440 MiB | `d29b1b0b44efd60fdb224019c7fbed69030ef4fb236ef0a41328eacc2b5bb3fe` / `00bb3829337c3f4d2f482f9809ea247d7bef839c2623001e8d5b49680ca0eaac` |
+| `sagemath-10.10-cp314-full.7z.001/.002` | 3.14.11 | 1500 + 411 MiB | `60d05a7e712e99bdc465440dc0b2f0fd5fe7ce67fd2d28f247d30c33648b28da` / `ee26945784575cd7481d8fff4fc841ae67ffb2044da9b680dc2618146e0c4f4c` |
+
+完整 wheel：cp312 2264 MiB、cp313 1940.4 MB
+（SHA-256 `1ed13dbcc909e990dbc496c90d51766f915a4c5705e6068a1372a8d912da51f7`）、
+cp314 1910.9 MB（SHA-256 `219796ee5770e0e15ae9474349002a15970bfaa4ac02d78a8f9525f86238fe6b`）。
+
+解压与安装：
+
+    7z x sagemath-10.10-cp313-full.7z.001
+    python -m venv C:\SageEnv
+    C:\SageEnv\Scripts\pip install --no-deps sagemath-10.10-cp313-cp313-win_amd64.whl
+
+验证（干净 venv、精简 PATH）：cp313 与 cp314 完整版均通过功能测试
+（导入、因式分解、多项式、矩阵、群、GAP 4.16.1 + GAPDoc/SmallGrp/guava、
+PARI、numpy/scipy），并且 Cremona 数据库检查
+`CremonaDatabase().curves(11)` 返回 1 条曲线（`CREMONA_RC=0`）。
