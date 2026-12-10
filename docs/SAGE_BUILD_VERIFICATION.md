@@ -104,6 +104,18 @@ runs further before hitting a separate, deeper crash - see report).
   crash when many doctest processes run concurrently (memory pressure);
   these are re-checked individually in the final post-processing pass.
 
+
+### Upstream test-suite progress (2026-12-10)
+- A resumable per-file runner has classified 2122 of 3829 files of
+  `src/sage` (PASS 1967, FAIL 72, TIMEOUT 51, CRASH/UNKNOWN 32).
+- The remaining files are being processed; progress is currently slowed by
+  unrelated other jobs on the test machine (wheel validation tasks).
+- Crash root causes fixed so far: (1) fpLLL default LLL crash in `algdep`
+  (fixed by using NTL:LLL), (2) LLP64 `long` overflow in
+  `LaurentPolynomial_mpair.__hash__` (fixed with Py_ssize_t + module rebuild).
+  Remaining crash classes are documented above (NTL without exceptions,
+  multiprocessing/shared-memory tests, Singular deep calls).
+
 ## 4. Known platform-specific test differences
 - LLP64: C `long` is 32 bit -> `# needs !32_bit` tests in `arith/long.pxd` fail.
 - m4rie / GF(2^e): `Matrix_gf2e_dense` disabled by default

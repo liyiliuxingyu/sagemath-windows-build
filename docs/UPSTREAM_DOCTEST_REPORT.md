@@ -1,6 +1,6 @@
 # Upstream Sage 10.10 doctest report (native Windows)
 
-Generated: 2026-12-10 15:11:26
+Generated: 2026-12-10 15:35:44
 
 Runner: per-file sage.doctest --serial, results reconstructed from
 logs / JSONL journals; statuses: PASS, FAIL, TIMEOUT, CRASH, UNKNOWN.
