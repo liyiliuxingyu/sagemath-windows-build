@@ -1,6 +1,6 @@
 # Upstream Sage 10.10 doctest report (native Windows)
 
-Generated: 2026-12-10 15:35:44
+Generated: 2026-12-10 16:06:35
 
 Runner: per-file sage.doctest --serial, results reconstructed from
 logs / JSONL journals; statuses: PASS, FAIL, TIMEOUT, CRASH, UNKNOWN.
@@ -10,13 +10,13 @@ logs / JSONL journals; statuses: PASS, FAIL, TIMEOUT, CRASH, UNKNOWN.
 | status | count |
 |---|---|
 | CRASH? | 4 |
-| FAIL | 72 |
-| PASS | 1967 |
-| TIMEOUT | 51 |
+| FAIL | 86 |
+| PASS | 2045 |
+| TIMEOUT | 58 |
 | UNKNOWN | 28 |
-| **total classified** | **2122** |
+| **total classified** | **2221** |
 
-## FAIL files (72)
+## FAIL files (86)
 
 - sage/algebras/askey_wilson.py
 - sage/algebras/free_algebra.py
@@ -54,6 +54,20 @@ logs / JSONL journals; statuses: PASS, FAIL, TIMEOUT, CRASH, UNKNOWN.
 - sage/categories/examples/filtered_algebras_with_basis.py
 - sage/categories/finite_dimensional_algebras_with_basis.py
 - sage/categories/finite_dimensional_lie_algebras_with_basis.py
+- sage/categories/finite_monoids.py
+- sage/categories/finite_posets.py
+- sage/categories/loop_crystals.py
+- sage/categories/posets.py
+- sage/categories/primer.py
+- sage/categories/pushout.py
+- sage/categories/quotient_fields.py
+- sage/categories/vector_spaces.py
+- sage/coding/abstract_code.py
+- sage/coding/code_bounds.py
+- sage/coding/linear_code.py
+- sage/coding/subfield_subcode.py
+- sage/coding/two_weight_db.py
+- sage/combinat/alternating_sign_matrix.py
 - sage/databases/db_modular_polynomials.py
 - sage/geometry/polyhedron/backend_cdd_rdf.py
 - sage/geometry/polyhedron/backend_number_field.py
@@ -91,7 +105,7 @@ logs / JSONL journals; statuses: PASS, FAIL, TIMEOUT, CRASH, UNKNOWN.
 - sage/symbolic/operators.py
 - sage/symbolic/series_impl.pxi
 
-## TIMEOUT files (51)
+## TIMEOUT files (58)
 
 - sage/algebras/hecke_algebras/cubic_hecke_base_ring.py
 - sage/algebras/hecke_algebras/cubic_hecke_matrix_rep.py
@@ -144,6 +158,13 @@ logs / JSONL journals; statuses: PASS, FAIL, TIMEOUT, CRASH, UNKNOWN.
 - sage/categories/finite_coxeter_groups.py
 - sage/categories/finite_dimensional_modules_with_basis.py
 - sage/categories/finite_dimensional_semisimple_algebras_with_basis.py
+- sage/categories/simplicial_sets.py
+- sage/combinat/cluster_algebra_quiver/cluster_seed.py
+- sage/combinat/cluster_algebra_quiver/quiver.py
+- sage/combinat/cluster_algebra_quiver/quiver_mutation_type.py
+- sage/combinat/colored_permutations.py
+- sage/combinat/combinat.py
+- sage/combinat/combinat_cython.pyx
 
 ## UNKNOWN files (28)
 
