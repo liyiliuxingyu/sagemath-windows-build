@@ -109,25 +109,22 @@ Checksums, sizes and file lists are in `docs/BACKUPS_MANIFEST.md`. The
 repository itself (scripts, patches, reports) is the primary deliverable;
 the archives are a complete snapshot including build outputs and caches.
 
-## Installable wheel (pip)
+## Installable wheels (pip)
 
-A self-contained wheel for CPython 3.12 on Windows x64 is published in the
-GitHub release **wheel-2026-12-09**:
-https://github.com/liyiliuxingyu/sagemath-windows-build/releases/tag/wheel-2026-12-09
+Self-contained wheels for CPython 3.12, 3.13 and 3.14 on Windows x64 are
+published in the GitHub release **wheel-multiabi-2026-12-10**:
+https://github.com/liyiliuxingyu/sagemath-windows-build/releases/tag/wheel-multiabi-2026-12-10
 
-    py -3.12 -m venv C:\SageEnv
-    C:\SageEnv\Scripts\pip install sagemath-10.10-cp312-cp312-win_amd64.whl
-    C:\SageEnv\Scripts\python -c "from sage.all import *; print(factor(2024))"
-    C:\SageEnv\Scripts\sage --version
+    py -3.13 -m venv C:\SageEnv
+    C:\SageEnv\Scripts\pip install sagemath-10.10-cp313-cp313-win_amd64.whl
+    C:\SageEnv\Scripts\sage -c "print(factor(2024))"
 
-The wheel bundles Sage 10.10, its Python dependencies, the runtime DLLs,
-the share data and the **complete GAP 4.16.1 runtime including the optional
-package collection**; no conda environment is needed. Release assets:
-`sagemath-10.10-cp312-cp312-win_amd64.whl` (single file, 1.86 GB) and
-`sagemath-10.10-fullgap.7z.001/002` (complete wheel incl. the Cremona
-database, 2.26 GB compressed). Only CPython 3.12 is supported - see
-`docs/WHEEL_VERSIONS.md` for Python 3.7-3.15 details.
-Builder/test scripts: `tools/wheel/`. Details: `docs/T93_WHEEL.md`.
+Assets: `sagemath-10.10-cp312-cp312-win_amd64.whl` (1857 MiB),
+`...cp313-cp313...` (1649.9 MB), `...cp314-cp314...` (1618.6 MB). Each wheel
+bundles Sage 10.10, the Python dependencies for its ABI, runtime DLLs, share
+data and the full GAP 4.16.1 runtime including the optional package collection.
+Builder/test scripts: `tools/wheel/`; details: `docs/T93_WHEEL.md` and
+`docs/T94_MULTIPYTHON.md`; Python 3.7-3.15 status: `docs/WHEEL_VERSIONS.md`.
 
 ## License
 
@@ -214,21 +211,20 @@ https://github.com/liyiliuxingyu/sagemath-windows-build/releases/tag/backups-202
 
 ## 可安装 wheel（pip）
 
-面向 CPython 3.12 / Windows x64 的自包含 wheel 发布在 GitHub Release
-**wheel-2026-12-09**：
-https://github.com/liyiliuxingyu/sagemath-windows-build/releases/tag/wheel-2026-12-09
+面向 CPython 3.12 / 3.13 / 3.14 的自包含 Windows x64 wheel 发布在 GitHub
+Release **wheel-multiabi-2026-12-10**：
+https://github.com/liyiliuxingyu/sagemath-windows-build/releases/tag/wheel-multiabi-2026-12-10
 
-    py -3.12 -m venv C:\SageEnv
-    C:\SageEnv\Scripts\pip install sagemath-10.10-cp312-cp312-win_amd64.whl
-    C:\SageEnv\Scripts\python -c "from sage.all import *; print(factor(2024))"
-    C:\SageEnv\Scripts\sage --version
+    py -3.13 -m venv C:\SageEnv
+    C:\SageEnv\Scripts\pip install sagemath-10.10-cp313-cp313-win_amd64.whl
+    C:\SageEnv\Scripts\sage -c "print(factor(2024))"
 
-wheel 内置 Sage 10.10、Python 依赖、运行时 DLL、share 数据及 **完整 GAP 4.16.1
-运行时（含可选包集合）**，无需 conda 环境。Release 资产：
-`sagemath-10.10-cp312-cp312-win_amd64.whl`（单文件，1.86 GB）与
-`sagemath-10.10-fullgap.7z.001/002`（含 Cremona 数据库的完整 wheel，压缩后 2.26 GB）。
-仅支持 CPython 3.12，Python 3.7-3.15 说明见 `docs/WHEEL_VERSIONS.zh-CN.md`。
-构建/测试脚本见 `tools/wheel/`，说明见 `docs/T93_WHEEL.md`。
+资产：`sagemath-10.10-cp312-cp312-win_amd64.whl`（1857 MiB）、
+`...cp313-cp313...`（1649.9 MB）、`...cp314-cp314...`（1618.6 MB）。
+每个 wheel 内置 Sage 10.10、对应 ABI 的 Python 依赖、运行时 DLL、share
+数据以及完整 GAP 4.16.1 运行时（含可选包集合）。构建/测试脚本见
+`tools/wheel/`；说明见 `docs/T93_WHEEL.md`、`docs/T94_MULTIPYTHON.md`；
+Python 3.7-3.15 状态见 `docs/WHEEL_VERSIONS.zh-CN.md`。
 
 ## 许可证
 
