@@ -129,6 +129,19 @@ in the same release; extract with 7-Zip and pip-install the contained wheel.
 Builder/test scripts: `tools/wheel/`; details: `docs/T93_WHEEL.md` and
 `docs/T94_MULTIPYTHON.md`; Python 3.7-3.15 status: `docs/WHEEL_VERSIONS.md`.
 
+## MinGW-w64 portable SageMath (passagemath 10.8.15)
+
+A runnable MinGW-w64 (UCRT64) build of SageMath is published in the
+release **mingw64-sage-2026-12-11**:
+https://github.com/liyiliuxingyu/sagemath-windows-build/releases/tag/mingw64-sage-2026-12-11
+
+It is the modular passagemath 10.8.15 distribution built with gcc 16.2.0
+and Python 3.14.10 via MSYS2. Extract
+`sagemath-mingw64-passagemath10.8.15.7z.001` with 7-Zip and run
+`SageMath-MinGW64-10.8.15\sage.cmd --version` /
+`...\sage.cmd -c "print(factor(2024))"`. The bundle is relocatable
+(verified after moving and after extraction). Details and limitations:
+`docs/MINGW64_SAGE.md`.
 ## License
 
 MIT (see `LICENSE`). Third-party components (SageMath, GAP, Singular,
@@ -231,6 +244,17 @@ https://github.com/liyiliuxingyu/sagemath-windows-build/releases/tag/wheel-multi
 构建/测试脚本见 `tools/wheel/`；说明见 `docs/T93_WHEEL.md`、
 `docs/T94_MULTIPYTHON.md`；Python 3.7-3.15 状态见 `docs/WHEEL_VERSIONS.zh-CN.md`。
 
+## MinGW-w64 便携版 SageMath（passagemath 10.8.15）
+
+可运行的 MinGW-w64（UCRT64）版 SageMath 发布在 Release
+**mingw64-sage-2026-12-11**：
+https://github.com/liyiliuxingyu/sagemath-windows-build/releases/tag/mingw64-sage-2026-12-11
+
+它是 MSYS2 中用 gcc 16.2.0 + Python 3.14.10 构建的 passagemath 10.8.15
+模块化发行版。用 7-Zip 解压 `sagemath-mingw64-passagemath10.8.15.7z.001`，
+运行 `SageMath-MinGW64-10.8.15\sage.cmd --version` /
+`...\sage.cmd -c "print(factor(2024))"`。该包已验证可换路径使用（移动后
+及解压后均可运行）。详情与限制见 `docs/MINGW64_SAGE.md`。
 ## 许可证
 
 MIT（见 `LICENSE`）；SageMath、GAP、Singular、Givaro、FFLAS-FFPACK、LinBox
