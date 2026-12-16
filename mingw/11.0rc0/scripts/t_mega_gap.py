@@ -1,0 +1,13 @@
+from sage.all import *
+G=SymmetricGroup(4)
+print('GAP_ORDER', G.order())
+print('GAP_LIST', G.list()[:4])
+print('GAP_SGS', len(G.strong_generating_system(implementation='gap')))
+print('GAP_CC', len(G.conjugacy_classes()))
+print('GAP_CHAR', G.character_table().nrows())
+print('GAP_TRANS', TransitiveGroup(5,2))
+print('FACTOR', factor(123456))
+x=var('x'); print('SOLVE', solve(x**2-1==0,x)[0])
+K=NumberField(x**2+1,'a'); print('DISC', K.discriminant())
+print('MAXIMA', maxima('1+1'))
+print('DONE')

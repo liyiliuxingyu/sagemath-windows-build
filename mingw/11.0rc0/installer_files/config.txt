@@ -1,0 +1,4 @@
+;!@Install@!UTF-8!
+Title="SageMath 11.0.rc0 (MinGW-w64)"
+RunProgram="install.bat"
+;!@InstallEnd@!

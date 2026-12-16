@@ -1,40 +1,30 @@
-# MinGW-w64 build track (future work, not started)
+# MinGW-w64 build track — SageMath 11.0.rc0 (completed 2026-12-16)
 
-This directory is a placeholder for a possible **from-scratch MinGW-w64**
-build of SageMath on Windows. Nothing here is built or verified yet; the
-working, verified track is the native MSVC/clang-cl build in `../msvc/`.
+This directory documents the from-scratch **MinGW-w64/UCRT64** build of SageMath 11.0.rc0.
 
-## Why a separate track
+- Build/release report: [../docs/MINGW64_SAGE_11.0rc0.md](../docs/MINGW64_SAGE_11.0rc0.md)
+- Release: https://github.com/liyiliuxingyu/sagemath-windows-build/releases/tag/mingw64-sage-11.0rc0-2026-12-16
+- Scripts and installer sources: `11.0rc0/scripts/`, `11.0rc0/installer_files/`
+- Plan: `11.0rc0/MINGW64_FULL_SAGE_PLAN.md`
 
-The MSVC track deliberately avoided MinGW, but a MinGW-w64 build (MSYS2
-`mingw-w64-x86_64-gcc`) is interesting because many Sage dependencies
-(GAP, Givaro, FFLAS-FFPACK, LinBox, ...) are GNU autotools/GCC-oriented and
-build more naturally in that environment. It also allows reusing upstream
-Sage-on-Windows recipes.
+## Deliverables (release assets)
 
-## Sketch of the build
+- `SageMath-11.0.rc0-win64-setup.exe` (single EXE installer)
+- `SageMath-11.0.rc0-win64-portable.7z` (portable)
+- `sagemath-11.0rc0-cp312-cp312-win_amd64.whl`
+- `sagemath-11.0rc0-cp313-cp313-win_amd64.whl`
+- `sagemath-11.0rc0-cp314-cp314-mingw_x86_64_ucrt_gnu.whl`
+- `sagemath-11.0rc0-cp315-cp315-win_amd64.whl`
+- `SHA256SUMS.txt`, README/gate reports
 
-1. **Toolchain**: MSYS2 + `mingw-w64-x86_64-gcc`/g++/gfortran, cmake, ninja,
-   meson, pkg-config; Python 3.12 built for MinGW or a CPython-compatible
-   setup (CPython itself is MSVC-built; extension ABI must match).
-2. **Dependencies** (build from source with the MinGW toolchain where no
-   MinGW package exists): GMP, MPFR, MPC, FLINT, NTL, PARI/GP, Singular,
-   Givaro, FFLAS-FFPACK, LinBox, GAP (kernel), cypari2, ...
-3. **Sage source**: apply the generic parts of
-   `../msvc/sage-patches/` (LLP64 fixes, platform guards) and revert the
-   MSVC-specific ones (`/FI` preludes, `__declspec`, `msvc_prelude_*.h`,
-   `.lib` build scripts).
-4. **Known hard parts**: GAP kernel port, Singular/factory build, Python
-   extension ABI (MSVC-built CPython vs MinGW gcc), BLAS/LAPACK linkage,
-   and the packaging of the resulting tree.
+## Included optional components
 
-## Suggested repository layout for this track
+- GAP 4.16.1 MinGW-native kernel + full GAP package set (157 package directories; Cygwin external executables removed)
+- gfan 0.6.2 (55 `.exe` dispatchers, stripped; `.exe` dispatch fix)
+- fpylll 0.6.4, pplpy + ppl, cvxopt 1.3.3 for cp312/cp313/cp314/cp315
+- Maxima/ECL, PARI/GP, Singular, FLINT, and the full Sage 11.0.rc0 core
 
+## Purity
 
-    mingw/
-      README.md            (this file)
-      scripts/             (toolchain bootstrap, dependency builds)
-      patches/             (MinGW-specific source patches)
-      notes/               (results, problems, comparisons with MSVC)
+Sage/Maxima/ECL/GAP/readline/gfan and all runtime binaries are MinGW-w64/UCRT64; no Cygwin or MSYS2 components are bundled. Official CPython 3.12/3.13/3.15 and PyPI binary dependencies (numpy/scipy) are external wheels, as is standard for Windows Python packaging. Commercial/LaTeX external Sage features (Magma, Maple, Mathematica, Matlab, LaTeX, ...) are not bundled.
 
-Contributions/experiments are welcome; keep them isolated from `../msvc/`.

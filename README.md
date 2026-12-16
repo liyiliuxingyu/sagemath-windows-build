@@ -1,13 +1,15 @@
 # SageMath 10.10 - Native Windows build (MSVC / clang-cl)
 
-[中文说明见下方](#中文说明)
+[ä¸­æè¯´æè§ä¸æ¹](#ä¸­æè¯´æ)
 
 This repository contains the scripts, patches, configuration and bilingual
 engineering reports for building **SageMath 10.10 natively on Windows 10/11
 x64** with the MSVC toolchain (MSVC 19.29 / clang-cl, MSVC ABI), without
 WSL, Cygwin, MSYS2 or MinGW in the final build.
 
-Status (2026-12-09): all porting tasks are complete (task board 94/94),
+**MinGW-w64 track (2026-12-16): SageMath 11.0.0.rc0 from-scratch MinGW-w64 build is complete** — single EXE installer, portable 7z, cp312/cp313/cp314/cp315 self-contained wheels, MinGW-native GAP 4.16.1 + full GAP package set, gfan, fpylll/pplpy/cvxopt, Maxima/PARI/Singular/FLINT. See [docs/MINGW64_SAGE_11.0rc0.md](docs/MINGW64_SAGE_11.0rc0.md) and release [mingw64-sage-11.0rc0-2026-12-16](https://github.com/liyiliuxingyu/sagemath-windows-build/releases/tag/mingw64-sage-11.0rc0-2026-12-16).
+
+Status (2026-12-09, MSVC track): all porting tasks are complete (task board 94/94),
 full CI PASS, and the remaining known limitations are documented in
 `docs/LIMITATIONS.md`.
 
@@ -17,7 +19,7 @@ full CI PASS, and the remaining known limitations are documented in
 |---|---|
 | `msvc/` | the native MSVC/clang-cl build track: build/verification scripts, Sage source patches, winports (Givaro, GAP, FFLAS-FFPACK, LinBox) build assets |
 | `vm/` | historical Note: the early project phase tried to use a Cygwin/MSYS2-style toolchain (and a VM) - the notes and Cygwin-scan scripts are kept here; the final MSVC track does not depend on them |
-| `mingw/` | placeholder/plan for a future from-scratch MinGW-w64 build |
+| `mingw/` | MinGW-w64 track: `11.0rc0/` scripts + full-optional SageMath 11.0.rc0 build/release (2026-12-16); older `README.md` context |
 | `docs/` | bilingual (EN + zh-CN) project reports, status/handoff logs, limitations, usage notes, bilingual index |
 | `tools/` | helper scripts (e.g. `make_sage_patches.py`) |
 
@@ -150,112 +152,112 @@ repository only contains build scripts, patches and reports.
 
 ---
 
-# 中文说明
+# ä¸­æè¯´æ
 
-本仓库包含在 **Windows 10/11 x64 上原生构建 SageMath 10.10**（MSVC 19.29 /
-clang-cl，MSVC ABI；最终构建不依赖 WSL/Cygwin/MSYS2/MinGW）所需的脚本、补丁、
-配置和双语文档。
+æ¬ä»åºåå«å¨ **Windows 10/11 x64 ä¸åçæå»º SageMath 10.10**ï¼MSVC 19.29 /
+clang-clï¼MSVC ABIï¼æç»æå»ºä¸ä¾èµ WSL/Cygwin/MSYS2/MinGWï¼æéçèæ¬ãè¡¥ä¸ã
+éç½®ååè¯­ææ¡£ã
 
-状态（2026-12-09）：所有移植任务完成（任务板 94/94），完整 CI PASS；剩余已知
-限制见 `docs/LIMITATIONS.md`。
+ç¶æï¼2026-12-09ï¼ï¼ææç§»æ¤ä»»å¡å®æï¼ä»»å¡æ¿ 94/94ï¼ï¼å®æ´ CI PASSï¼å©ä½å·²ç¥
+éå¶è§ `docs/LIMITATIONS.md`ã
 
-## 目录结构
+## ç®å½ç»æ
 
-| 目录 | 内容 |
+| ç®å½ | åå®¹ |
 |---|---|
-| `msvc/` | 原生 MSVC/clang-cl 构建线：构建/验证脚本、Sage 源码补丁、winports（Givaro、GAP、FFLAS-FFPACK、LinBox）构建资料 |
-| `vm/` | 早期尝试过的 Cygwin/MSYS2/虚拟机路线的历史文档与 Cygwin 扫描脚本；最终构建线不依赖它们 |
-| `mingw/` | 未来 MinGW-w64 从零构建的计划占位 |
-| `docs/` | 双语（EN + zh-CN）工程报告、状态/交接日志、限制说明、用法说明、双语索引 |
-| `tools/` | 辅助脚本（如生成 Sage 补丁的 `make_sage_patches.py`） |
+| `msvc/` | åç MSVC/clang-cl æå»ºçº¿ï¼æå»º/éªè¯èæ¬ãSage æºç è¡¥ä¸ãwinportsï¼GivaroãGAPãFFLAS-FFPACKãLinBoxï¼æå»ºèµæ |
+| `vm/` | æ©æå°è¯è¿ç Cygwin/MSYS2/èææºè·¯çº¿çåå²ææ¡£ä¸ Cygwin æ«æèæ¬ï¼æç»æå»ºçº¿ä¸ä¾èµå®ä»¬ |
+| `mingw/` | æªæ¥ MinGW-w64 ä»é¶æå»ºçè®¡åå ä½ |
+| `docs/` | åè¯­ï¼EN + zh-CNï¼å·¥ç¨æ¥åãç¶æ/äº¤æ¥æ¥å¿ãéå¶è¯´æãç¨æ³è¯´æãåè¯­ç´¢å¼ |
+| `tools/` | è¾å©èæ¬ï¼å¦çæ Sage è¡¥ä¸ç `make_sage_patches.py`ï¼ |
 
-## MSVC 构建线（概要）
+## MSVC æå»ºçº¿ï¼æ¦è¦ï¼
 
-1. **主机依赖**：Windows 10/11 x64、VS2019 BuildTools、clang-cl、conda 环境
-   `sage-dev`（GMP/MPFR/FLINT/NTL/PARI/Singular 等）、Python 3.12、meson-python。
-2. **Givaro 4.2.0**：`msvc/winports/givaro-msvc/` 用 clang-cl 构建 `givaro.lib`。
-3. **GAP 4.16.1**：官方 Windows GAP runtime + 用 clang-cl 重建的原生
-   `libgap.dll`（脚本见 `msvc/winports/` 与根级 `rebuild_gap_*.bat`、
-   `gap_link_attempt3.bat` 等）。
-4. **FFLAS-FFPACK 2.5.0 / LinBox 1.7.0**：`fflas_linbox_msvc_setup.py` 生成并
-   打补丁头文件树；`build_linbox_native.bat` 构建 `liblinbox.lib` 及依赖 LinBox
-   的三个 Sage 模块（float/double 模矩阵、稀疏有理矩阵），
-   `patch_install_plan_linbox.py` 注册到 editable install。
-5. **Sage 源码树**：把 `msvc/sage-patches/sagemath-10.10-native-windows.patch`
-   应用到干净的 `sagemath-10.10/src`（或直接使用 `files/` 下的完整修改文件），
-   在 `sage-dev` 环境中用 meson-python 构建。
-6. **构建后**：安装 Singular gftables、注册手工构建的 LinBox 模块，运行
-   `msvc/scripts/run_verify.bat` 与 `run_ci.bat --with-check-final`。
+1. **ä¸»æºä¾èµ**ï¼Windows 10/11 x64ãVS2019 BuildToolsãclang-clãconda ç¯å¢
+   `sage-dev`ï¼GMP/MPFR/FLINT/NTL/PARI/Singular ç­ï¼ãPython 3.12ãmeson-pythonã
+2. **Givaro 4.2.0**ï¼`msvc/winports/givaro-msvc/` ç¨ clang-cl æå»º `givaro.lib`ã
+3. **GAP 4.16.1**ï¼å®æ¹ Windows GAP runtime + ç¨ clang-cl éå»ºçåç
+   `libgap.dll`ï¼èæ¬è§ `msvc/winports/` ä¸æ ¹çº§ `rebuild_gap_*.bat`ã
+   `gap_link_attempt3.bat` ç­ï¼ã
+4. **FFLAS-FFPACK 2.5.0 / LinBox 1.7.0**ï¼`fflas_linbox_msvc_setup.py` çæå¹¶
+   æè¡¥ä¸å¤´æä»¶æ ï¼`build_linbox_native.bat` æå»º `liblinbox.lib` åä¾èµ LinBox
+   çä¸ä¸ª Sage æ¨¡åï¼float/double æ¨¡ç©éµãç¨çæçç©éµï¼ï¼
+   `patch_install_plan_linbox.py` æ³¨åå° editable installã
+5. **Sage æºç æ **ï¼æ `msvc/sage-patches/sagemath-10.10-native-windows.patch`
+   åºç¨å°å¹²åç `sagemath-10.10/src`ï¼æç´æ¥ä½¿ç¨ `files/` ä¸çå®æ´ä¿®æ¹æä»¶ï¼ï¼
+   å¨ `sage-dev` ç¯å¢ä¸­ç¨ meson-python æå»ºã
+6. **æå»ºå**ï¼å®è£ Singular gftablesãæ³¨åæå·¥æå»ºç LinBox æ¨¡åï¼è¿è¡
+   `msvc/scripts/run_verify.bat` ä¸ `run_ci.bat --with-check-final`ã
 
-关键文档：`docs/STATUS.md`（完整工程日志）、`docs/HANDOFF.md`、
-`docs/BILINGUAL_INDEX.md`（双语报告索引）、`docs/T92_FFLAS_LINBOX_MODULES.md`、
-`docs/T91_GAP_FIX.md`、`docs/LIMITATIONS.md`。
+å³é®ææ¡£ï¼`docs/STATUS.md`ï¼å®æ´å·¥ç¨æ¥å¿ï¼ã`docs/HANDOFF.md`ã
+`docs/BILINGUAL_INDEX.md`ï¼åè¯­æ¥åç´¢å¼ï¼ã`docs/T92_FFLAS_LINBOX_MODULES.md`ã
+`docs/T91_GAP_FIX.md`ã`docs/LIMITATIONS.md`ã
 
-## 补丁
+## è¡¥ä¸
 
-`msvc/sage-patches/sagemath-10.10-native-windows.patch` 是相对官方 SageMath
-10.10 源码树的统一 diff；`files/` 另含完整修改文件，`FILES.md` 列出清单。
+`msvc/sage-patches/sagemath-10.10-native-windows.patch` æ¯ç¸å¯¹å®æ¹ SageMath
+10.10 æºç æ çç»ä¸ diffï¼`files/` å¦å«å®æ´ä¿®æ¹æä»¶ï¼`FILES.md` ååºæ¸åã
 
     git apply -p1 msvc/sage-patches/sagemath-10.10-native-windows.patch
 
-## 虚拟机路线
+## èææºè·¯çº¿
 
-早期研究过虚拟机/Cygwin 风格构建；由于官方 GAP runtime 的 Cygwin/MSYS2 ABI
-限制而终止，相关历史文档在 `vm/notes/`，Cygwin 依赖扫描脚本在
-`vm/scripts/`。最终构建线为原生 MSVC。
+æ©æç ç©¶è¿èææº/Cygwin é£æ ¼æå»ºï¼ç±äºå®æ¹ GAP runtime ç Cygwin/MSYS2 ABI
+éå¶èç»æ­¢ï¼ç¸å³åå²ææ¡£å¨ `vm/notes/`ï¼Cygwin ä¾èµæ«æèæ¬å¨
+`vm/scripts/`ãæç»æå»ºçº¿ä¸ºåç MSVCã
 
-## MinGW 路线（尚未开始）
+## MinGW è·¯çº¿ï¼å°æªå¼å§ï¼
 
-`mingw/` 是未来 MinGW-w64 从零构建的计划占位，包含与 MSVC 路线的差异说明；
-目前没有经过构建或验证。
+`mingw/` æ¯æªæ¥ MinGW-w64 ä»é¶æå»ºçè®¡åå ä½ï¼åå«ä¸ MSVC è·¯çº¿çå·®å¼è¯´æï¼
+ç®åæ²¡æç»è¿æå»ºæéªè¯ã
 
-## 完整工程备份（GitHub Releases）
+## å®æ´å·¥ç¨å¤ä»½ï¼GitHub Releasesï¼
 
-完整开发目录以分卷 7-Zip 形式归档在 GitHub Release **backups-2026-12-09**：
+å®æ´å¼åç®å½ä»¥åå· 7-Zip å½¢å¼å½æ¡£å¨ GitHub Release **backups-2026-12-09**ï¼
 https://github.com/liyiliuxingyu/sagemath-windows-build/releases/tag/backups-2026-12-09
 
-| 归档 | 内容 |
+| å½æ¡£ | åå®¹ |
 |---|---|
-| `singular-port.7z.001` | 全部移植脚本、日志与任务产物（原始约 22 GiB） |
-| `sage-10.10.7z.001` | Sage 10.10 源码 + 构建树（原始约 5 GiB） |
-| `winports.7z.*` | 原生依赖/构建目录（GAP、Givaro、FFLAS/LinBox、TeX、缓存） |
-| `conda-env-sage-dev.7z.*` | `sage-dev` conda 二进制环境 |
+| `singular-port.7z.001` | å¨é¨ç§»æ¤èæ¬ãæ¥å¿ä¸ä»»å¡äº§ç©ï¼åå§çº¦ 22 GiBï¼ |
+| `sage-10.10.7z.001` | Sage 10.10 æºç  + æå»ºæ ï¼åå§çº¦ 5 GiBï¼ |
+| `winports.7z.*` | åçä¾èµ/æå»ºç®å½ï¼GAPãGivaroãFFLAS/LinBoxãTeXãç¼å­ï¼ |
+| `conda-env-sage-dev.7z.*` | `sage-dev` conda äºè¿å¶ç¯å¢ |
 
-解压命令：`7z x <archive>.7z.001 -o<目标目录>`；校验和、大小与文件清单见
-`docs/BACKUPS_MANIFEST.md`。仓库本身的脚本/补丁/报告是主要交付物，
-归档是包含构建产物与缓存的完整快照。
+è§£åå½ä»¤ï¼`7z x <archive>.7z.001 -o<ç®æ ç®å½>`ï¼æ ¡éªåãå¤§å°ä¸æä»¶æ¸åè§
+`docs/BACKUPS_MANIFEST.md`ãä»åºæ¬èº«çèæ¬/è¡¥ä¸/æ¥åæ¯ä¸»è¦äº¤ä»ç©ï¼
+å½æ¡£æ¯åå«æå»ºäº§ç©ä¸ç¼å­çå®æ´å¿«ç§ã
 
-## 可安装 wheel（pip）
+## å¯å®è£ wheelï¼pipï¼
 
-面向 CPython 3.12 / 3.13 / 3.14 的自包含 Windows x64 wheel 发布在 GitHub
-Release **wheel-multiabi-2026-12-10**：
+é¢å CPython 3.12 / 3.13 / 3.14 çèªåå« Windows x64 wheel åå¸å¨ GitHub
+Release **wheel-multiabi-2026-12-10**ï¼
 https://github.com/liyiliuxingyu/sagemath-windows-build/releases/tag/wheel-multiabi-2026-12-10
 
     py -3.13 -m venv C:\SageEnv
     C:\SageEnv\Scripts\pip install sagemath-10.10-cp313-cp313-win_amd64.whl
     C:\SageEnv\Scripts\sage -c "print(factor(2024))"
 
-资产：`sagemath-10.10-cp312-cp312-win_amd64.whl`（1857 MiB）、
-`...cp313-cp313...`（1649.9 MB）、`...cp314-cp314...`（1618.6 MB）。
-每个 wheel 内置 Sage 10.10、对应 ABI 的 Python 依赖、运行时 DLL、share
-数据以及完整 GAP 4.16.1 运行时（含可选包集合）。完整版（含 Cremona 数据库
-与全部内置包）以分卷 7z 发布：`sagemath-10.10-cp312-full.7z.001/.002`、
-`...cp313-full...`、`...cp314-full...`，用 7-Zip 解压后 pip 安装其中的 .whl。
-构建/测试脚本见 `tools/wheel/`；说明见 `docs/T93_WHEEL.md`、
-`docs/T94_MULTIPYTHON.md`；Python 3.7-3.15 状态见 `docs/WHEEL_VERSIONS.zh-CN.md`。
+èµäº§ï¼`sagemath-10.10-cp312-cp312-win_amd64.whl`ï¼1857 MiBï¼ã
+`...cp313-cp313...`ï¼1649.9 MBï¼ã`...cp314-cp314...`ï¼1618.6 MBï¼ã
+æ¯ä¸ª wheel åç½® Sage 10.10ãå¯¹åº ABI ç Python ä¾èµãè¿è¡æ¶ DLLãshare
+æ°æ®ä»¥åå®æ´ GAP 4.16.1 è¿è¡æ¶ï¼å«å¯éåéåï¼ãå®æ´çï¼å« Cremona æ°æ®åº
+ä¸å¨é¨åç½®åï¼ä»¥åå· 7z åå¸ï¼`sagemath-10.10-cp312-full.7z.001/.002`ã
+`...cp313-full...`ã`...cp314-full...`ï¼ç¨ 7-Zip è§£åå pip å®è£å¶ä¸­ç .whlã
+æå»º/æµè¯èæ¬è§ `tools/wheel/`ï¼è¯´æè§ `docs/T93_WHEEL.md`ã
+`docs/T94_MULTIPYTHON.md`ï¼Python 3.7-3.15 ç¶æè§ `docs/WHEEL_VERSIONS.zh-CN.md`ã
 
-## MinGW-w64 便携版 SageMath（passagemath 10.8.15）
+## MinGW-w64 ä¾¿æºç SageMathï¼passagemath 10.8.15ï¼
 
-可运行的 MinGW-w64（UCRT64）版 SageMath 发布在 Release
-**mingw64-sage-2026-12-11**：
+å¯è¿è¡ç MinGW-w64ï¼UCRT64ï¼ç SageMath åå¸å¨ Release
+**mingw64-sage-2026-12-11**ï¼
 https://github.com/liyiliuxingyu/sagemath-windows-build/releases/tag/mingw64-sage-2026-12-11
 
-它是 MSYS2 中用 gcc 16.2.0 + Python 3.14.10 构建的 passagemath 10.8.15
-模块化发行版。用 7-Zip 解压 `sagemath-mingw64-passagemath10.8.15.7z.001`，
-运行 `SageMath-MinGW64-10.8.15\sage.cmd --version` /
-`...\sage.cmd -c "print(factor(2024))"`。该包已验证可换路径使用（移动后
-及解压后均可运行）。详情与限制见 `docs/MINGW64_SAGE.md`。
-## 许可证
+å®æ¯ MSYS2 ä¸­ç¨ gcc 16.2.0 + Python 3.14.10 æå»ºç passagemath 10.8.15
+æ¨¡åååè¡çãç¨ 7-Zip è§£å `sagemath-mingw64-passagemath10.8.15.7z.001`ï¼
+è¿è¡ `SageMath-MinGW64-10.8.15\sage.cmd --version` /
+`...\sage.cmd -c "print(factor(2024))"`ãè¯¥åå·²éªè¯å¯æ¢è·¯å¾ä½¿ç¨ï¼ç§»å¨å
+åè§£åååå¯è¿è¡ï¼ãè¯¦æä¸éå¶è§ `docs/MINGW64_SAGE.md`ã
+## è®¸å¯è¯
 
-MIT（见 `LICENSE`）；SageMath、GAP、Singular、Givaro、FFLAS-FFPACK、LinBox
-等第三方组件保留各自许可证。本仓库只包含构建脚本、补丁与报告。
+MITï¼è§ `LICENSE`ï¼ï¼SageMathãGAPãSingularãGivaroãFFLAS-FFPACKãLinBox
+ç­ç¬¬ä¸æ¹ç»ä»¶ä¿çåèªè®¸å¯è¯ãæ¬ä»åºåªåå«æå»ºèæ¬ãè¡¥ä¸ä¸æ¥åã
