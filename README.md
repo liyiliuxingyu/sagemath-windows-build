@@ -9,6 +9,8 @@ WSL, Cygwin, MSYS2 or MinGW in the final build.
 
 **MinGW-w64 track (2026-12-16): SageMath 11.0.0.rc0 from-scratch MinGW-w64 build is complete** — single EXE installer, portable 7z, cp312/cp313/cp314/cp315 self-contained wheels, MinGW-native GAP 4.16.1 + full GAP package set, gfan, fpylll/pplpy/cvxopt, Maxima/PARI/Singular/FLINT. See [docs/MINGW64_SAGE_11.0rc0.md](docs/MINGW64_SAGE_11.0rc0.md) and release [mingw64-sage-11.0rc0-2026-12-16](https://github.com/liyiliuxingyu/sagemath-windows-build/releases/tag/mingw64-sage-11.0rc0-2026-12-16).
 
+**Round 426 update (2026-12-17): all Python versions are now MinGW CPython.** cp312 = MinGW CPython 3.12.12, cp313 = MinGW CPython 3.13.11, cp314 = MinGW CPython 3.14.11, cp315 = from-source MinGW CPython 3.15.3. New wheel tags are `cp312-cp312-mingw_x86_64_ucrt_gnu`, `cp313-cp313-mingw_x86_64_ucrt_gnu`, `cp315-cp315-mingw_x86_64_ucrt_gnu`; the old MSVC-CPython `*win_amd64.whl` assets were removed. Three self-contained MinGW CPython runtime zips (`mingw-python-3.12.12-ucrt64-runtime.zip`, `...3.13.11...`, `...3.15.3...`) plus updated `README-WHEELS.md`/`SHA256SUMS.txt` were added to the same release.
+
 Status (2026-12-09, MSVC track): all porting tasks are complete (task board 94/94),
 full CI PASS, and the remaining known limitations are documented in
 `docs/LIMITATIONS.md`.
