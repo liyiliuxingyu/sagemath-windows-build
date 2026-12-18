@@ -1,43 +1,43 @@
-# SageMath 11.0.rc0 MinGW-w64 æå»ºè®¡åä¸é¨ç¦è®°å½
+# SageMath 11.0.rc0 MinGW-w64 构建计划与门禁记录
 
-> è¯´æï¼æ¬æä»¶å¨æå»ºåæè¡¥å»ºï¼åå§ `docs/MINGW64_FULL_SAGE_PLAN.md` å¨æ¥ææ¶ä¸å­å¨ãä»¥ä¸ä¸ºå®éæ§è¡çåé¶æ®µè®¡åãé¨ç¦ä¸ç»æï¼è¯¦ç»æ¥å¿è§ `mingw/ROUND258_STATUS.md` ä¸ `mingw/dist/GATE_REPORT_R284.md`ã
+> 说明：本文件在构建后期补建；原始 `docs/MINGW64_FULL_SAGE_PLAN.md` 在接手时不存在。以下为实际执行的分阶段计划、门禁与结果，详细日志见 `mingw/ROUND258_STATUS.md` 与 `mingw/dist/GATE_REPORT_R284.md`。
 
-## ç®æ ä¸çº¦æ
+## 目标与约束
 
-- åºäº GitHub ææ°ç SageMath 11.0.rc0 æºç ï¼å¨ Windows x64 ä¸ä»¥ MinGW-w64/UCRT64 æå»ºï¼
-- ä¸æç» Cygwin/MSYS2 ç»ä»¶ï¼PE å¯¼å¥è¡¨å®¡è®¡ï¼ï¼
-- äº¤ä»ï¼åä¸ª EXE å®è£å¨ãä¾¿æº 7zãCPython 3.12/3.13/3.14/3.15 ç whlï¼
-- æé¶æ®µé¨ç¦æ¨è¿å¹¶æ±æ¥ã
+- 基于 GitHub 最新版 SageMath 11.0.rc0 源码，在 Windows x64 上以 MinGW-w64/UCRT64 构建；
+- 不捆绑 Cygwin/MSYS2 组件（PE 导入表审计）；
+- 交付：单个 EXE 安装器、便携 7z、CPython 3.12/3.13/3.14/3.15 的 whl；
+- 按阶段门禁推进并汇报。
 
-## é¶æ®µä¸é¨ç¦
+## 阶段与门禁
 
-| é¶æ®µ | åå®¹ | é¨ç¦/ç»æ |
+| 阶段 | 内容 | 门禁/结果 |
 |---|---|---|
-| P0 å·¥å·é¾ | MSYS2 UCRT64 gcc 16.2ãPython 3.14ãmeson/ninjaï¼å¤çæ¬ CPython 3.12/3.13/3.15 | â |
-| P1 åºç¡åº | GMP/MPFR/MPC/PARI/FLINT/NTL/Singular/ECL/Maxima ç­ MinGW æå»ºï¼ECL/Maxima ä¿®å¤ | â Maxima è¿ç¨åå¯ç¨ |
-| P2 sagelib | 561 ä¸ªæ©å±ç¼è¯ï¼PARI 64-bitãNTL/squarefreeãRIF/AA ä¿®å¤ | â 561/561 |
-| P3 å¤çæ¬ | build_ext_ver.py éç¼ cp312/313/315ï¼cypari2 ç­ä¾èµ | â åä¸ª Python çæ¬ |
-| P4 è¿è¡æ¶ | ç²¾ç® ECL/Maximaï¼bootstrapï¼libffi é¢å è½½ï¼çº¯åæ§å®¡è®¡ | â æ  Cygwin/MSYS2 å¯¼å¥ |
-| P5 GAP | GAP 4.16.1 éæ | â  éç¨åç MSVC GAP ç§»æ¤ï¼MinGW åç GAP åæ ¸ä»å¤±è´¥ï¼ï¼Sage GAP åè½å¨é¨éªè¯éè¿ |
-| P6 äº¤ä»ç© | ä¾¿æº 7zãå EXE å®è£å¨ãmega wheelãcp314 wheel | â å¨é¨éå»ºå¹¶å®æµ |
+| P0 工具链 | MSYS2 UCRT64 gcc 16.2、Python 3.14、meson/ninja；多版本 CPython 3.12/3.13/3.15 | ✔ |
+| P1 基础库 | GMP/MPFR/MPC/PARI/FLINT/NTL/Singular/ECL/Maxima 等 MinGW 构建；ECL/Maxima 修复 | ✔ Maxima 进程内可用 |
+| P2 sagelib | 561 个扩展编译；PARI 64-bit、NTL/squarefree、RIF/AA 修复 | ✔ 561/561 |
+| P3 多版本 | build_ext_ver.py 重编 cp312/313/315；cypari2 等依赖 | ✔ 四个 Python 版本 |
+| P4 运行时 | 精简 ECL/Maxima；bootstrap；libffi 预加载；纯净性审计 | ✔ 无 Cygwin/MSYS2 导入 |
+| P5 GAP | GAP 4.16.1 集成 | ⚠ 采用原生 MSVC GAP 移植（MinGW 原生 GAP 内核仍失败）；Sage GAP 功能全部验证通过 |
+| P6 交付物 | 便携 7z、单 EXE 安装器、mega wheel、cp314 wheel | ✔ 全部重建并实测 |
 
-## äº¤ä»ç»æ
+## 交付结果
 
-- ä¾¿æº 7zï¼`mingw/dist/SageMath-11.0.rc0-win64-portable.7z`ï¼836.7 MiBï¼å« GAPï¼ï¼
-- å EXE å®è£å¨ï¼`mingw/dist/SageMath-11.0.rc0-win64-setup.exe`ï¼837.4 MiBï¼EXIT=0/INSTALLED_OKï¼ï¼
-- mega wheelï¼cp312 889.3 MiBãcp313 834.9 MiBãcp315 889.4 MiBï¼åå« GAPï¼å¨æ° CPython ç¬ç«éªè¯ï¼ï¼
-- cp314 wheelï¼74.5 MiBï¼éåä¾¿æºç/å®è£å¨åç¼ï¼GAP å¯ç¨ï¼ï¼
-- æ ¡éªåï¼`mingw/dist/SHA256SUMS.txt`ã
+- 便携 7z：`mingw/dist/SageMath-11.0.rc0-win64-portable.7z`（836.7 MiB，含 GAP）；
+- 单 EXE 安装器：`mingw/dist/SageMath-11.0.rc0-win64-setup.exe`（837.4 MiB，EXIT=0/INSTALLED_OK）；
+- mega wheel：cp312 889.3 MiB、cp313 834.9 MiB、cp315 889.4 MiB（均含 GAP，全新 CPython 独立验证）；
+- cp314 wheel：74.5 MiB（配合便携版/安装器前缀，GAP 可用）；
+- 校验和：`mingw/dist/SHA256SUMS.txt`。
 
-## ä¸ä¸¥æ ¼âçº¯ MinGW-w64âçåå·®
+## 与严格“纯 MinGW-w64”的偏差
 
-- GAP è¿è¡æ¶ä¸º GAP å®æ¹åç Windows MSVC ç§»æ¤ï¼`libgap.dll`/`gap-msvc.exe`ï¼ï¼ä¸å¼å¥ Cygwin/MSYS2ï¼å¶ä½å¨é¨ç»ä»¶ä¸º MinGW-w64/UCRT64 æå»ºï¼
-- MinGW åç GAP åæ ¸å®éªï¼GASMANï¼å flags å¨ `type.g:344` å¤±è´¥ï¼æå° flags å¯è¿ `type.g`ï¼ä½å¨ `vecmat.gd` å¤å¨å±åéä¸¢å¤±ï¼ãBoehm GCï¼`GC_set_handle_fork` å¨ MinGW æèµ·ï¼ä¿®è¡¥åä»å¨å±åéä¸¢å¤±ï¼åæªæåï¼
-- å¦å¿é¡»âææäºè¿å¶åç± MinGW ç¼è¯âï¼GAP æ¯å¯ä¸æªæ»¡è¶³é¡¹ã
+- GAP 运行时为 GAP 官方原生 Windows MSVC 移植（`libgap.dll`/`gap-msvc.exe`），不引入 Cygwin/MSYS2；其余全部组件为 MinGW-w64/UCRT64 构建；
+- MinGW 原生 GAP 内核实验：GASMAN（原 flags 在 `type.g:344` 失败；最小 flags 可过 `type.g`，但在 `vecmat.gd` 处全局变量丢失）、Boehm GC（`GC_set_handle_fork` 在 MinGW 挂起，修补后仍全局变量丢失）均未成功；
+- 如必须“所有二进制均由 MinGW 编译”，GAP 是唯一未满足项。
 
-## å·²ç¥éå¶
+## 已知限制
 
-- GAP åç²¾ç®ä¸º 13 ä¸ªçº¯ GAP åï¼anupq/cohomolo/guava ç Cygwin å¤é¨ exe å·²ç§»é¤ï¼
-- å¯éå gfan/pplpy/fpylll ç­æªçº³å¥ï¼
-- é¨å PowerShell èªå¨åå®¿ä¸»ç´æ¥å¯å¨ python æ¶ GAP å¯è½ fastfailï¼å»ºè®® cmd/`sage.bat`ã
+- GAP 包精简为 13 个纯 GAP 包；anupq/cohomolo/guava 的 Cygwin 外部 exe 已移除；
+- 可选包 gfan/pplpy/fpylll 等未纳入；
+- 部分 PowerShell 自动化宿主直接启动 python 时 GAP 可能 fastfail，建议 cmd/`sage.bat`。
 
