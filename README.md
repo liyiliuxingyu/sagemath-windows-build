@@ -277,3 +277,17 @@ https://github.com/liyiliuxingyu/sagemath-windows-build/releases/tag/sagemath-11
 
 The previous 10.10 conda-forge QEMU release (sagemath-10.10-qemu-2026-12-18) has been superseded and deleted.
 
+## QEMU 便携虚拟机（SageMath 11.0rc0 GitHub MinGW 完整版，2026-12-18）
+
+免安装的 QEMU 虚拟机版已发布在 Release **sagemath-11.0rc0-qemu-2026-12-18**：
+
+https://github.com/liyiliuxingyu/sagemath-windows-build/releases/tag/sagemath-11.0rc0-qemu-2026-12-18
+
+- 4 个分卷：`SageMath-11.0rc0-QEMU.7z.001` / `.002` / `.003` / `.004`；
+- 解压 `.001` 分卷，双击 `run-sage-qemu.bat`；
+- Ubuntu 24.04.5 LTS + Wine 9.0 运行 GitHub Release 的 **SageMath 11.0rc0 MinGW 完整版（4.37 GB）**，自动登录后直接进入 `sage:` 提示符；
+- 无需安装、无需管理员权限、无需联网；QEMU TCG 启动约 3–6 分钟（启动参数必须保留 `-cpu max`）；
+- 构建记录：`qemu/README.md`；用户说明：`qemu/dist/README.md`；合并版：`docs/QEMU_11.0rc0_VM.md`。
+
+此前基于 conda-forge 10.10 的 QEMU release（sagemath-10.10-qemu-2026-12-18）已被取代并删除。
+
