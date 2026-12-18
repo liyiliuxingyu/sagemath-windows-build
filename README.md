@@ -262,18 +262,18 @@ https://github.com/liyiliuxingyu/sagemath-windows-build/releases/tag/mingw64-sag
 MITï¼è§ `LICENSE`ï¼ï¼SageMathãGAPãSingularãGivaroãFFLAS-FFPACKãLinBox
 ç­ç¬¬ä¸æ¹ç»ä»¶ä¿çåèªè®¸å¯è¯ãæ¬ä»åºåªåå«æå»ºèæ¬ãè¡¥ä¸ä¸æ¥åã
 
-## QEMU portable VM (SageMath 10.10, Linux guest, 2026-12-18)
+## QEMU portable VM (SageMath 11.0rc0 GitHub MinGW release, full content, 2026-12-18)
 
-A no-install QEMU VM edition is published in release **sagemath-10.10-qemu-2026-12-18**:
+A no-install QEMU VM edition is published in release **sagemath-11.0rc0-qemu-2026-12-18**:
 
-https://github.com/liyiliuxingyu/sagemath-windows-build/releases/tag/sagemath-10.10-qemu-2026-12-18
+https://github.com/liyiliuxingyu/sagemath-windows-build/releases/tag/sagemath-11.0rc0-qemu-2026-12-18
 
-- 3 split 7z volumes: `SageMath-10.10-QEMU.7z.001` / `.002` / `.003`;
+- 4 split 7z volumes: `SageMath-11.0rc0-QEMU.7z.001` / `.002` / `.003` / `.004`;
 - extract the `.001` volume, double-click `run-sage-qemu.bat`;
-- Ubuntu 24.04.5 LTS + conda-forge SageMath 10.10 auto-login straight to the `sage:` prompt;
-- no installation, no admin rights, no network needed;
-- build notes: `qemu/README.md`, user guide: `qemu/dist/README.md`, combined: `docs/QEMU_10.10_VM.md`.
+- Ubuntu 24.04.5 LTS + Wine 9.0 runs the GitHub Release **SageMath 11.0rc0 MinGW full build (4.37 GB)**
+  and auto-login lands on the `sage:` prompt;
+- no installation, no admin rights, no network needed; boots to Sage in 3-6 min (QEMU TCG; keep `-cpu max`);
+- build notes: `qemu/README.md`, user guide: `qemu/dist/README.md`, combined: `docs/QEMU_11.0rc0_VM.md`.
 
-Note: the Linux guest ships SageMath 10.10 (latest prebuilt conda-forge Linux version); the
-Windows tracks ship 11.0.rc0 (MinGW) / 10.10 (MSVC) separately.
+The previous 10.10 conda-forge QEMU release (sagemath-10.10-qemu-2026-12-18) has been superseded and deleted.
 
