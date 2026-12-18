@@ -11,6 +11,8 @@ WSL, Cygwin, MSYS2 or MinGW in the final build.
 
 **Round 426 update (2026-12-17): all Python versions are now MinGW CPython.** cp312 = MinGW CPython 3.12.12, cp313 = MinGW CPython 3.13.11, cp314 = MinGW CPython 3.14.11, cp315 = from-source MinGW CPython 3.15.3. New wheel tags are `cp312-cp312-mingw_x86_64_ucrt_gnu`, `cp313-cp313-mingw_x86_64_ucrt_gnu`, `cp315-cp315-mingw_x86_64_ucrt_gnu`; the old MSVC-CPython `*win_amd64.whl` assets were removed. Three self-contained MinGW CPython runtime zips (`mingw-python-3.12.12-ucrt64-runtime.zip`, `...3.13.11...`, `...3.15.3...`) plus updated `README-WHEELS.md`/`SHA256SUMS.txt` were added to the same release. **Round 427 update (2026-12-18): the MinGW cp312/cp313/cp315 wheels were rebuilt with the full optional dependency set (scipy 1.17.1, matplotlib 3.10.9, pillow 13.0.0, psutil, pyzmq, tornado, debugpy, contourpy, kiwisolver, markupsafe, fonttools, argon2-cffi-bindings; cp315 additionally fpylll/pplpy/primecountpy) plus a complete `sage/_runtime/bin` DLL set, re-verified from scratch (fresh MinGW CPython + pip + clean PATH + cmd), and re-uploaded with updated SHA-256 (see SHA256SUMS.txt in the release).**
 
+**Round 428 (2026-12-18):** the release now keeps both wheel families — the MinGW wheels (`*-mingw_x86_64_ucrt_gnu`) and the MSVC-CPython wheels (`*-win_amd64`) for 11.0.rc0. The complete portable build kit (scripts + patches + step-by-step guide) is committed under [`mingw/toolkit/`](mingw/toolkit/) and [`docs/MINGW_BUILD_HOWTO.md`](docs/MINGW_BUILD_HOWTO.md), so the whole build can be reproduced on another Windows machine.
+
 Status (2026-12-09, MSVC track): all porting tasks are complete (task board 94/94),
 full CI PASS, and the remaining known limitations are documented in
 `docs/LIMITATIONS.md`.
