@@ -1,40 +1,40 @@
-# qemu/ — SageMath Linux VM (QEMU, Windows host) build notes
+# qemu/ — SageMath 11.0rc0 QEMU portable VM (Windows host) — build notes
 
 Status: **built & verified** (2026-12-18).
 
+The VM runs the **GitHub Release SageMath 11.0rc0 MinGW build (full content, 4.37 GB)** inside Ubuntu 24.04.5 LTS via **Wine 9.0**.
+A Windows-host launcher (`run-sage-qemu.bat`, QEMU TCG) boots the VM, auto-login → `~/run-sage11.sh` → `wine64 cmd /c sage.bat` → `sage:` prompt.
+
 ## Layout
 
-- `downloads/` — upstream inputs: `ubuntu-24.04-cloudimg.img` (Ubuntu 24.04.5 LTS cloud image), `qemu-w64-setup.exe` (QEMU for Windows 20261213)
-- `win64-qemu/` — QEMU for Windows installation (qemu-system-x86_64.exe, qemu-img.exe, `share/` BIOS/firmware)
-- `vm/` — the working VM: `sage.qcow2` (uncompressed work disk), `cidata.iso` (cloud-init NoCloud seed), `user-data`/`meta-data`, `id_sage` (SSH key), scripts (`start_vm.ps1`, `vmrun.py`, `ssh_test.py`), `serial.log`
-- `dist/` — final deliverable: `sage-10.10.qcow2` (zstd-compressed qcow2), `run-sage-qemu.bat`, `README.md`, plus `win64-qemu/` copy for the 7z archive
+- `downloads/` — upstream inputs (ubuntu-24.04-cloudimg.img, qemu-w64-setup.exe)
+- `vm/` — working VM disk `sage.qcow2`, cloud-init seed (`cidata.iso`, `user-data`, `meta-data`), SSH key, `start_vm.ps1`, `vmrun.py`, serial logs
+- `dist/` — final deliverables: `SageMath-11.0rc0-QEMU.7z.00x` (split 7z), `SageMath-11.0rc0-QEMU/` staging (= extracted tree: win64-qemu, sage-11.0rc0.qcow2, run-sage-qemu.bat, README.md), SHA256SUMS.txt
+- `dist/SageMath-11.0rc0-QEMU/win64-qemu/` — QEMU for Windows portable (moved from qemu/win64-qemu after staging)
 
-## Build summary (what was done)
+## Build summary
 
-1. **Inputs**: QEMU for Windows from qemu.weilnetz.de; Ubuntu 24.04 cloud image (qcow2, 3.5 GB virtual) → copied to `vm/sage.qcow2`, `qemu-img resize` → 20 GB.
-2. **cloud-init seed** (`vm/user-data`, `vm/meta-data`, `vm/cidata.iso`): user `ubuntu` with SSH key, sudo; creates NoCloud seed ISO with volume label CIDATA (pycdlib, no Rock Ridge).
-3. **Boot** (QEMU TCG, no KVM needed):
-   `qemu-system-x86_64 -accel tcg,thread=multi -smp 4 -m 2048 -drive file=sage.qcow2,if=virtio,format=qcow2 -drive file=cidata.iso,media=cdrom,readonly=on -netdev user,id=n0,hostfwd=tcp:127.0.0.1:2222-:22 -device virtio-net-pci,netdev=n0 -display none -serial file:serial.log -monitor none -L share`
-   (see `vm/start_vm.ps1`; TCG boot took ~100–170 s).
-4. **Install Sage** inside VM (via SSH, paramiko):
-   - created 4 GB swapfile (`/swapfile`),
-   - downloaded micromamba 2.10.0 → `~/bin/micromamba`,
-   - `micromamba create -y -p /home/ubuntu/sage -c conda-forge sage` → SageMath 10.10 (Python 3.14.11, GAP 4.15.1, ...). Took ~1.5 h under TCG.
-   - verified: `~/sage/bin/sage --version` → 10.10; `factor(123456)` → 2^6*3*643; `SymmetricGroup(4).order()` → 24.
-5. **Auto-login / auto-Sage**:
-   - `/etc/systemd/system/serial-getty@ttyS0.service.d/autologin.conf` and `getty@tty1.service.d/autologin.conf` →
-     `ExecStart=-/sbin/agetty --autologin ubuntu --keep-baud 115200,38400,9600 - $TERM`
-   - `~/.profile` (and `~/.bash_profile`) block: on ttyS0/tty1 → `export TERM=dumb; sage` (i.e. the login shell becomes the Sage prompt).
-   - `usermod -s /bin/bash ubuntu` (cloud image default shell was `/bin/sh`), `~/.bashrc` adds `~/sage/bin` to PATH.
-6. **Cleanup**: `micromamba clean --all -y`, apt clean, remove logs; `sudo poweroff`.
-7. **Compress**: `qemu-img convert -c -O qcow2 -o compression_type=zstd vm/sage.qcow2 dist/sage-10.10.qcow2`
-8. **Package**: `dist/win64-qemu/` + `dist/sage-10.10.qcow2` + `run-sage-qemu.bat` + `README.md` → 7z volumes (≤1.9 GB each) → GitHub release.
+1. Ubuntu 24.04.5 cloud image (qcow2) → `vm/sage.qcow2` (resized 20 GB), cloud-init NoCloud seed (user ubuntu, SSH key, sudo), TCG boot (`-accel tcg,thread=multi -smp 4 -m 2048`, boot ~100–170 s).
+2. First pass: installed conda-forge Sage 10.10 (micromamba) — verified; later removed (the release is now 11.0rc0).
+3. 4 GB swapfile, `apt-get install -y wine64 p7zip-full` (Wine 9.0, ~1.2 GB). Use `/usr/lib/wine/wine64` directly (the `/usr/bin/wine` wrapper asks for wine32).
+4. **Base CPython for the portable venv**: `SageMath-11.0.rc0-win64` from the release is a venv whose `pyvenv.cfg` points to the build machine path
+   (`D:/Users/.../msys64/ucrt64/bin`). Copied the stdlib+exe from the build machine's `msys64/ucrt64` (lib/python3.14 without site-packages/test, bin python*.exe + libpython DLLs, all 255 ucrt64 DLLs)
+   into `~/ucrt64` in the VM, then changed `pyvenv.cfg` to `home = Z:\home\ubuntu\ucrt64\bin`, `executable = Z:\home\ubuntu\ucrt64\bin\python.exe`.
+   (payload archives were served to the VM from host via `python -m http.server 8000` → guest `http://10.0.2.2:8000/`).
+5. Downloaded `SageMath-11.0rc0-win64-portable.7z` (1,258,558,451 B) from the GitHub release via local HTTP → `7z x` → `~/SageMath-11.0.rc0-win64` (4.37 GB, 105,811 files).
+6. **`-cpu max` is required**: with the default QEMU TCG CPU (qemu64; no AVX2) FLINT crashes with illegal instruction
+   (`libflint-24 +0x429420` from `polynomial_rational_flint.cp314`). With `-cpu max` (exposes sse4/avx/avx2) `from sage.all import *` works.
+7. Wine stdio quirk: with stdout redirected to a **file**, CPython dies with `init_sys_streams: OSError [WinError 6] Invalid handle`;
+   piping the output (`... | tee log`) or using a tty/serial console works. Verified on the ttyS0 serial console.
+8. Autostart: `~/run-sage11.sh` = `WINEDEBUG=-all; cd ~/SageMath-11.0.rc0-win64; exec /usr/lib/wine/wine64 cmd /c sage.bat "$@"`;
+   added to `~/.profile` / `~/.bash_profile` for `/dev/ttyS0|/dev/tty1`; `serial-getty@ttyS0` uses `--autologin ubuntu` drop-in.
+9. Verified over serial (TCP serial for automation): `sage.bat --version` → `11.0.rc0`; `factor(123456)` → `2^6 * 3 * 643`; `SymmetricGroup(4).order()` → 24; `scipy 1.17.1`; `exit` → bash prompt; `sudo poweroff` → power down.
+10. Boot test: after poweroff, compressed image booted to the Wine Sage prompt again. Compressed: `qemu-img convert -c -O qcow2 -o compression_type=zstd vm/sage.qcow2 dist/sage-11.0rc0.qcow2` → 5,847,187,456 B.
+11. Packaged: `SageMath-11.0rc0-QEMU/` → `7za a -t7z -mx=3 -mmt=4 -v1900m SageMath-11.0rc0-QEMU.7z SageMath-11.0rc0-QEMU` → 4 volumes → release `sagemath-11.0rc0-qemu-2026-12-18`.
 
 ## Notes
 
-- The VM ships SageMath **10.10** — the newest Linux x86_64 prebuilt Sage available (conda-forge, 2026-12).
-  11.0rc0 Linux has no prebuilt package (only source) — Windows 11.0rc0 from the MinGW track is a Windows binary
-  and cannot run inside a Linux VM. To put 11.0rc0 into QEMU one would need a source build on Linux (hours).
-- No KVM/WHPX: QEMU runs in TCG software emulation mode (`-accel tcg,thread=multi`). It works on any x86_64 Windows.
-- Guest memory 2 GB is enough for Sage startup + small computations; launcher allows `SAGE_QEMU_MEM=4096`.
-- `vm/` also contains the SSH private key `id_sage` used during build (authorized in the guest) — harmless for a local VM.
+- The old 10.10 conda-forge QEMU release (`sagemath-10.10-qemu-2026-12-18`) was superseded and deleted.
+- QEMU CLI used in launcher: `qemu-system-x86_64 -cpu max -accel tcg,thread=multi -smp 4 -m 2048 -drive if=virtio,format=qcow2,file=sage-11.0rc0.qcow2 -nic user,model=virtio-net-pci -display none -serial stdio -monitor none -L win64-qemu\share -name sage-qemu`
+- Under Wine, numpy prints a harmless `CRASHES ARE TO BE EXPECTED - PLEASE REPORT THEM TO NUMPY DEVELOPERS` warning; computations are fine.
+- This is Wine compatibility, not a native Windows VM. The native Windows experience remains the 11.0rc0 MinGW wheels / portable / setup from `mingw/`.
