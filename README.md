@@ -9,10 +9,6 @@ WSL, Cygwin, MSYS2 or MinGW in the final build.
 
 **MinGW-w64 track (2026-12-16): SageMath 11.0.0.rc0 from-scratch MinGW-w64 build is complete** — single EXE installer, portable 7z, cp312/cp313/cp314/cp315 self-contained wheels, MinGW-native GAP 4.16.1 + full GAP package set, gfan, fpylll/pplpy/cvxopt, Maxima/PARI/Singular/FLINT. See [docs/MINGW64_SAGE_11.0rc0.md](docs/MINGW64_SAGE_11.0rc0.md) and release [mingw64-sage-11.0rc0-2026-12-16](https://github.com/liyiliuxingyu/sagemath-windows-build/releases/tag/mingw64-sage-11.0rc0-2026-12-16).
 
-**Round 426 update (2026-12-17): all Python versions are now MinGW CPython.** cp312 = MinGW CPython 3.12.12, cp313 = MinGW CPython 3.13.11, cp314 = MinGW CPython 3.14.11, cp315 = from-source MinGW CPython 3.15.3. New wheel tags are `cp312-cp312-mingw_x86_64_ucrt_gnu`, `cp313-cp313-mingw_x86_64_ucrt_gnu`, `cp315-cp315-mingw_x86_64_ucrt_gnu`; the old MSVC-CPython `*win_amd64.whl` assets were removed. Three self-contained MinGW CPython runtime zips (`mingw-python-3.12.12-ucrt64-runtime.zip`, `...3.13.11...`, `...3.15.3...`) plus updated `README-WHEELS.md`/`SHA256SUMS.txt` were added to the same release. **Round 427 update (2026-12-18): the MinGW cp312/cp313/cp315 wheels were rebuilt with the full optional dependency set (scipy 1.17.1, matplotlib 3.10.9, pillow 13.0.0, psutil, pyzmq, tornado, debugpy, contourpy, kiwisolver, markupsafe, fonttools, argon2-cffi-bindings; cp315 additionally fpylll/pplpy/primecountpy) plus a complete `sage/_runtime/bin` DLL set, re-verified from scratch (fresh MinGW CPython + pip + clean PATH + cmd), and re-uploaded with updated SHA-256 (see SHA256SUMS.txt in the release).**
-
-**Round 428 (2026-12-18):** the release now keeps both wheel families — the MinGW wheels (`*-mingw_x86_64_ucrt_gnu`) and the MSVC-CPython wheels (`*-win_amd64`) for 11.0.rc0. The complete portable build kit (scripts + patches + step-by-step guide) is committed under [`mingw/toolkit/`](mingw/toolkit/) and [`docs/MINGW_BUILD_HOWTO.md`](docs/MINGW_BUILD_HOWTO.md), so the whole build can be reproduced on another Windows machine.
-
 Status (2026-12-09, MSVC track): all porting tasks are complete (task board 94/94),
 full CI PASS, and the remaining known limitations are documented in
 `docs/LIMITATIONS.md`.
@@ -265,3 +261,19 @@ https://github.com/liyiliuxingyu/sagemath-windows-build/releases/tag/mingw64-sag
 
 MITï¼è§ `LICENSE`ï¼ï¼SageMathãGAPãSingularãGivaroãFFLAS-FFPACKãLinBox
 ç­ç¬¬ä¸æ¹ç»ä»¶ä¿çåèªè®¸å¯è¯ãæ¬ä»åºåªåå«æå»ºèæ¬ãè¡¥ä¸ä¸æ¥åã
+
+## QEMU portable VM (SageMath 10.10, Linux guest, 2026-12-18)
+
+A no-install QEMU VM edition is published in release **sagemath-10.10-qemu-2026-12-18**:
+
+https://github.com/liyiliuxingyu/sagemath-windows-build/releases/tag/sagemath-10.10-qemu-2026-12-18
+
+- 3 split 7z volumes: `SageMath-10.10-QEMU.7z.001` / `.002` / `.003`;
+- extract the `.001` volume, double-click `run-sage-qemu.bat`;
+- Ubuntu 24.04.5 LTS + conda-forge SageMath 10.10 auto-login straight to the `sage:` prompt;
+- no installation, no admin rights, no network needed;
+- build notes: `qemu/README.md`, user guide: `qemu/dist/README.md`, combined: `docs/QEMU_10.10_VM.md`.
+
+Note: the Linux guest ships SageMath 10.10 (latest prebuilt conda-forge Linux version); the
+Windows tracks ship 11.0.rc0 (MinGW) / 10.10 (MSVC) separately.
+
