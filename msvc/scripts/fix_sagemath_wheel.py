@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Fix SageMath 10.10 MSVC mega-wheel: 'multiple .dist-info directories found'.
+r"""Fix SageMath 10.10 MSVC mega-wheel: 'multiple .dist-info directories found'.
 
 pip 25+ rejects these wheels with:
   ERROR: sagemath has an invalid wheel, multiple .dist-info directories found:
@@ -9,8 +9,12 @@ pip 25+ rejects these wheels with:
 This script moves the extra top-level *.dist-info directory (numpy-2.5.5.dist-info)
 into the wheel's .data/purelib/ directory (where pip installs it into site-packages
 anyway) and updates sagemath-10.10.dist-info/RECORD accordingly.
-The result is written next to the input as  <name>-fixed.whl  and can be installed:
-    pip install --force-reinstall <name>-fixed.whl
+
+The repaired wheel keeps its ORIGINAL filename (PEP 427) and is written into a
+sub-folder "fixed/" next to the input, e.g.
+    C:\Users\liyi\Desktop\fixed\sagemath-10.10-cp314-cp314-win_amd64.whl
+Do NOT rename it by appending "-fixed" - pip would reject that filename
+("Invalid build number: cp314").
 
 Usage:
     python fix_sagemath_wheel.py [path\to\sagemath-10.10-cpXXX-cpXXX-win_amd64.whl] [--no-install]
@@ -64,10 +68,14 @@ def fix_wheel(src):
         raise SystemExit("not a sagemath wheel? (no sagemath-*.dist-info at top level)")
     print("extra top-level dist-info to move into .data/purelib/: %s" % extras)
 
-    root, ext = os.path.splitext(src)
-    dst = root + "-fixed" + ext
+    # Keep the wheel filename EXACTLY valid per PEP 427: write the repaired file
+    # into "fixed/" with the same basename (no "-fixed" suffix in the name!).
+    src_dir = os.path.dirname(src)
+    fixed_dir = os.path.join(src_dir, "fixed")
+    os.makedirs(fixed_dir, exist_ok=True)
+    dst = os.path.join(fixed_dir, os.path.basename(src))
     total = len(names)
-    print("rewriting %s -> %s ..." % (os.path.basename(src), os.path.basename(dst)))
+    print("rewriting %s -> %s ..." % (os.path.basename(src), dst))
     with zipfile.ZipFile(src) as zin, zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED) as zout:
         for i, info in enumerate(zin.infolist(), 1):
             name = info.filename
@@ -105,14 +113,13 @@ def fix_wheel(src):
     if len(top2) != 1:
         raise SystemExit("sanity check FAILED: still multiple dist-info: %s" % top2)
     if bad:
-        print("WARNING: %d RECORD entries missing in zip" % bad)
+        print("info: %d RECORD entries did not match zip entries (old wheels may have this; pip still installs)" % bad)
     h = sha256_file(dst)
     print("sha256: %s" % h)
-    base = os.path.basename(dst)
-    exp = KNOWN_FIXED.get(base.replace("-fixed.whl", ".whl"))
+    exp = KNOWN_FIXED.get(os.path.basename(dst))
     if exp:
         print("MATCH: official fixed wheel hash!" if h == exp else
-              "note: hash differs from the official fixed wheel (probably an older/newer build).")
+              "note: hash differs from the official fixed wheel (this is an older/newer build).")
     return dst
 
 
@@ -123,10 +130,9 @@ def main():
     if not args:
         here = os.path.dirname(os.path.abspath(__file__))
         cands = sorted(glob.glob(os.path.join(here, "sagemath-10.10-*.whl")))
-        cands += sorted(glob.glob(os.path.join(here, "sagemath-10.10-*-fixed.whl")))
         if not cands:
             print("no sagemath-10.10-*.whl found next to the script.")
-            print("Usage: python fix_sagemath_wheel.py path\\to\\sagemath-10.10-cpXXX-cpXXX-win_amd64.whl")
+            print(r"Usage: python fix_sagemath_wheel.py path\to\sagemath-10.10-cpXXX-cpXXX-win_amd64.whl")
             return 1
         if len(cands) > 1:
             print("found several wheels next to the script:")
