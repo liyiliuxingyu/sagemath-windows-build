@@ -1,0 +1,12 @@
+#cloud-config
+hostname: sage-qemu
+users:
+  - name: ubuntu
+    groups: [adm, dialout, cdrom, floppy, sudo, audio, dip, video, plugdev, lxd, netdev]
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    shell: /bin/bash
+    ssh_authorized_keys:
+      - ssh-rsa AAAA...YOUR_PUBLIC_KEY_HERE...
+ssh_pwauth: false
+runcmd:
+  - sh -c 'echo cloud-init-done > /tmp/cloud-init-done'
