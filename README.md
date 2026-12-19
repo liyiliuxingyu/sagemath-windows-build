@@ -7,11 +7,26 @@ engineering reports for building **SageMath 10.10 natively on Windows 10/11
 x64** with the MSVC toolchain (MSVC 19.29 / clang-cl, MSVC ABI), without
 WSL, Cygwin, MSYS2 or MinGW in the final build.
 
-**MinGW-w64 track (2026-12-16): SageMath 11.0.0.rc0 from-scratch MinGW-w64 build is complete** � single EXE installer, portable 7z, cp312/cp313/cp314/cp315 self-contained wheels, MinGW-native GAP 4.16.1 + full GAP package set, gfan, fpylll/pplpy/cvxopt, Maxima/PARI/Singular/FLINT. See [docs/MINGW64_SAGE_11.0rc0.md](docs/MINGW64_SAGE_11.0rc0.md) and release [mingw64-sage-11.0rc0-2026-12-16](https://github.com/liyiliuxingyu/sagemath-windows-build/releases/tag/mingw64-sage-11.0rc0-2026-12-16).
+**MinGW-w64 track (2026-12-16): SageMath 11.0.0.rc0 from-scratch MinGW-w64 build is complete** — single EXE installer, portable 7z, cp312/cp313/cp314/cp315 self-contained wheels, MinGW-native GAP 4.16.1 + full GAP package set, gfan, fpylll/pplpy/cvxopt, Maxima/PARI/Singular/FLINT. See [docs/MINGW64_SAGE_11.0rc0.md](docs/MINGW64_SAGE_11.0rc0.md) and release [mingw64-sage-11.0rc0-2026-12-16](https://github.com/liyiliuxingyu/sagemath-windows-build/releases/tag/mingw64-sage-11.0rc0-2026-12-16).
 
 Status (2026-12-09, MSVC track): all porting tasks are complete (task board 94/94),
 full CI PASS, and the remaining known limitations are documented in
 `docs/LIMITATIONS.md`.
+
+
+## GitHub Releases — classification guide (2026-12-19)
+
+Releases are grouped into three categories (plus two archive releases):
+
+| Category | Release | Contents | Use when |
+|---|---|---|---|
+| **MSVC** | [wheel-msvc-numpy255-2026-12-13](https://github.com/liyiliuxingyu/sagemath-windows-build/releases/tag/wheel-msvc-numpy255-2026-12-13) | SageMath 10.10 mega wheels for CPython 3.12 / 3.13 / 3.14 / 3.15 (`win_amd64`) + primecountpy | you use official python.org CPython |
+| **MinGW** | [mingw64-sage-11.0rc0-2026-12-16](https://github.com/liyiliuxingyu/sagemath-windows-build/releases/tag/mingw64-sage-11.0rc0-2026-12-16) | SageMath 11.0rc0: MinGW CPython 3.12/3.13/3.14/3.15 wheels, portable 7z, setup.exe, runtime zips | you want the newest (11.0rc0) build or MinGW-w64 UCRT64 Python |
+| **QEMU** | [sagemath-11.0rc0-qemu-2026-12-18](https://github.com/liyiliuxingyu/sagemath-windows-build/releases/tag/sagemath-11.0rc0-qemu-2026-12-18) | QEMU portable VM (Ubuntu 24.04 + Wine runs the 11.0rc0 MinGW full build) | you want zero-install / no Python setup |
+| Archive | [mingw64-sage-2026-12-11](https://github.com/liyiliuxingyu/sagemath-windows-build/releases/tag/mingw64-sage-2026-12-11) | old passagemath 10.8.15 portable | historical reference |
+| Archive | [backups-2026-12-09](https://github.com/liyiliuxingyu/sagemath-windows-build/releases/tag/backups-2026-12-09) | project backups (split 7z) | historical reference |
+
+`wheel-multiabi-msvc-2026-12-12` was a duplicate of the MSVC release and has been removed; the same for old pre-fix releases.
 
 ## Repository layout
 
@@ -160,6 +175,19 @@ clang-cl，MSVC ABI；最终构建不依赖 WSL/Cygwin/MSYS2/MinGW）所需的�
 
 状态（2026-12-09）：所有移植任务完成（任务板 94/94），完整 CI PASS；剩余已知
 限制见 `docs/LIMITATIONS.md`。
+
+
+## GitHub Releases 分类指南（2026-12-19 整理）
+
+| 类别 | Release | 内容 | 什么时候用 |
+|---|---|---|---|
+| **MSVC** | [wheel-msvc-numpy255-2026-12-13](https://github.com/liyiliuxingyu/sagemath-windows-build/releases/tag/wheel-msvc-numpy255-2026-12-13) | SageMath 10.10，CPython 3.12/3.13/3.14/3.15 的 `win_amd64` mega wheel（4 个 wheel + primecountpy） | 用 python.org 官方 CPython |
+| **MinGW** | [mingw64-sage-11.0rc0-2026-12-16](https://github.com/liyiliuxingyu/sagemath-windows-build/releases/tag/mingw64-sage-11.0rc0-2026-12-16) | SageMath 11.0rc0：MinGW CPython 3.12/3.13/3.14/3.15 wheels、portable 7z、setup.exe、runtime zip | 要最新版（11.0rc0）或 MinGW-w64 UCRT64 Python |
+| **QEMU** | [sagemath-11.0rc0-qemu-2026-12-18](https://github.com/liyiliuxingyu/sagemath-windows-build/releases/tag/sagemath-11.0rc0-qemu-2026-12-18) | QEMU 便携虚拟机（Ubuntu 24.04 + Wine 运行 11.0rc0 MinGW 完整版） | 不想安装/不想配 Python |
+| 归档 | [mingw64-sage-2026-12-11](https://github.com/liyiliuxingyu/sagemath-windows-build/releases/tag/mingw64-sage-2026-12-11) | 旧版 passagemath 10.8.15 便携包 | 历史参考 |
+| 归档 | [backups-2026-12-09](https://github.com/liyiliuxingyu/sagemath-windows-build/releases/tag/backups-2026-12-09) | 工程备份（7z 分卷） | 历史参考 |
+
+`wheel-multiabi-msvc-2026-12-12` 与 MSVC release 内容重复，已合并删除；旧的修复前 release 也已删除。
 
 ## 目录结构
 
